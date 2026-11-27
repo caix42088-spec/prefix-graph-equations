@@ -1,0 +1,168 @@
+$ python -X utf8 checks/p0/verify_fixed_width.py
+p=1.6 d=2 L=45.12 relative gap=0.017433 phase residual interval=[1.2192, 1.7021]
+p=1.6 d=2 L=100.54 relative gap=0.012544 phase residual interval=[1.1904, 1.7053]
+p=1.6 d=2 L=200.85 relative gap=0.005933 phase residual interval=[1.5108, 1.7016]
+p=2 d=3 L=45.12 relative gap=0.010097 phase residual interval=[0.5404, 0.7809]
+p=2 d=3 L=100.54 relative gap=0.005432 phase residual interval=[0.1498, 0.9314]
+p=2 d=3 L=200.85 relative gap=0.002504 phase residual interval=[0.6564, 0.6634]
+p=3 d=4 L=45.12 relative gap=0.004851 phase residual interval=[-0.7386, -0.6105]
+p=3 d=4 L=100.54 relative gap=0.001780 phase residual interval=[0.0752, 0.1213]
+p=3 d=4 L=200.85 relative gap=0.000992 phase residual interval=[-0.5708, -0.5593]
+Exit 0, 2.85 s.
+
+$ python -X utf8 checks/p0/verify_layer_response.py
+Entropy scan: 80 rational marginal pairs. Exact recursion: 15 finite direct comparisons.
+critical level 50: sqrt(k) product=0.7056153
+critical level 250: sqrt(k) product=0.7068140
+critical level 1000: sqrt(k) product=0.7070706
+critical level 5000: sqrt(k) product=0.7071407
+Exit 0, 0.31 s.
+
+$ python -X utf8 checks/p0/verify_layered_passage.py
+Exact T/J identities: 2048; both sharp-width examples checked.
+layer 18: max relative deviation 0.28714
+layer 38: max relative deviation 0.17817
+layer 72: max relative deviation 0.12494
+layer 112: max relative deviation 0.08466
+Finite hitting comparisons: 64.
+Exit 0, 0.54 s.
+
+$ python -X utf8 checks/p0/verify_observation_independent.py
+Exact rational lower bound: -83438358261681728869068952705029863046447/48828125000000000000000000000000
+Exact rational upper bound: -2085473215718710919985640336111531147907/1220703125000000000000000000000
+Outward integer enclosure of z_23: (-1708817578, -1708419658)
+Large-profile limiting derivative: 128
+Exit 0, 0.06 s.
+
+$ python -X utf8 checks/p0/verify_observation_inverse.py
+d=3, p=2: certified derivative lies in [-1708817577.19924, -1708419658.31677]
+Checked 273 distance / width cases in the sharp backward transfer bound.
+Exit 0, 0.06 s.
+
+$ python -X utf8 checks/p0/verify_parity_blocks.py
+720 exact rational block-energy inequalities passed (widths 2 to 9).
+Exit 0, 0.84 s.
+
+$ python -X utf8 checks/p0/verify_response_independent.py
+root j=100: j^2 log(residual ratio)=11.92864, after subtracting 2.25 log(j)=1.56700
+root j=400: j^2 log(residual ratio)=15.81677, after subtracting 2.25 log(j)=2.33598
+root j=1600: j^2 log(residual ratio)=19.28712, after subtracting 2.25 log(j)=2.68716
+root j=6400: j^2 log(residual ratio)=22.54211, after subtracting 2.25 log(j)=2.82299
+matching m=20: m * relative errors 0.70752, 0.78411, 0.28968
+matching m=40: m * relative errors 0.89202, 0.82209, 0.18981
+matching m=80: m * relative errors 1.00061, 0.86372, 0.13107
+matching m=160: m * relative errors 1.06591, 0.90330, 0.10357
+matching m=320: m * relative errors 1.10530, 0.93562, 0.09743
+matching m=640: m * relative errors 1.12912, 0.95935, 0.10460
+routes d=3, last factor=1024: pure-T coefficient=1.18599, square-layer rates with/without extra steps=0.54936/0.00107182
+routes d=3, last factor=4096: pure-T coefficient=1.12927, square-layer rates with/without extra steps=0.59952/0.00026815
+routes d=3, last factor=16384: pure-T coefficient=1.09437, square-layer rates with/without extra steps=0.63542/0.00006705
+routes d=3, last factor=65536: pure-T coefficient=1.07319, square-layer rates with/without extra steps=0.65883/0.00001676
+limits d=3: coefficient=1.04004, square-layer rate=0.69315
+routes d=4, last factor=1024: pure-T coefficient=1.12264, square-layer rates with/without extra steps=0.92772/0.00135248
+routes d=4, last factor=4096: pure-T coefficient=1.06008, square-layer rates with/without extra steps=0.99140/0.00033837
+routes d=4, last factor=16384: pure-T coefficient=1.02059, square-layer rates with/without extra steps=1.03410/0.00008461
+routes d=4, last factor=65536: pure-T coefficient=0.99525, square-layer rates with/without extra steps=1.06091/0.00002115
+limits d=4: coefficient=0.94281, square-layer rate=1.09861
+entropy: scan=0.542961119739, constrained minimum=0.542961119739
+critical m=64, sqrt(m+1) * product=0.71140892, nonlinear/product=0.989569406, 0.989569403
+critical m=128, sqrt(m+1) * product=0.70925717, nonlinear/product=0.994642822, 0.994642820
+critical m=256, sqrt(m+1) * product=0.70820107, nonlinear/product=0.997284380, 0.997284379
+critical m=512, sqrt(m+1) * product=0.70767804, nonlinear/product=0.998632719, 0.998632718
+critical m=1024, sqrt(m+1) * product=0.70741779
+critical m=2048, sqrt(m+1) * product=0.70728799
+critical m=4096, sqrt(m+1) * product=0.70722317
+critical m=8192, sqrt(m+1) * product=0.70719078
+Exit 0, 4.02 s.
+
+$ python -X utf8 checks/p0/verify_transition_formula.py
+p=1.5, layer=48, largest relative gap=0.045418
+p=1.5, layer=144, largest relative gap=0.016422
+p=1.5, layer=420, largest relative gap=0.006099
+p=2, layer=48, largest relative gap=0.017680
+p=2, layer=144, largest relative gap=0.006859
+p=2, layer=420, largest relative gap=0.002489
+p=3, layer=48, largest relative gap=0.009053
+p=3, layer=144, largest relative gap=0.003219
+p=3, layer=420, largest relative gap=0.001145
+Exit 0, 6.27 s.
+
+$ python -X utf8 checks/p0/parity_asymptotics.py
+Widths d, predicted rho, measured (d-1)[log||J_N||-log G(N)]/N^(1-1/d).
+Windows N = [4096, 16384, 65536, 262144]
+d=2  rho=1.000000000  measurements=1.6168911, 1.4250793, 1.2804202, 1.1788914
+d=3  rho=0.500000000  measurements=0.8298658, 0.6868625, 0.6004578, 0.5536300
+d=4  rho=1.000000000  measurements=1.0887380, 1.0133264, 0.9831854, 0.9749907
+d=5  rho=0.809016994  measurements=0.9193348, 0.8398569, 0.8083252, 0.7975046
+Exit 0, 6.39 s.
+
+$ python -X utf8 checks/verify_new_structures.py
+Dyadic bound, unweighted and rational column weights: 15306 exact prefixes.
+Strictly increasing construction, first pair of blocks: 990 exact edges, largest rank barrier ratio 3179/2048.
+Nonmonotone rank and strict self-loop bound: 318 exact rows, 248144 edges.
+Weighted minimax optimizer: 881 exact four-edge telescoping identities.
+Odd cuts with large jumps between them: exact positive determinants for three secant choices.
+Even cuts: top-degree sign confirmed with three large nondecreasing integer secant choices.
+Period-two matrix: m=  1024, log-squared coefficient=0.70846402, limit=0.65625000.
+Period-two matrix: m=  4096, log-squared coefficient=0.69753651, limit=0.65625000.
+Period-two matrix: m= 16384, log-squared coefficient=0.69045613, limit=0.65625000.
+Period-two matrix: m= 65536, log-squared coefficient=0.68545743, limit=0.65625000.
+Last two-window slope after dividing by log(m): 0.65046653.
+Exit 0, 3.09 s.
+
+$ python -X utf8 checks/verify_periodic_inverse.py
+masses (1, 3) signed False gamma 2.625 log_square 0.65625
+  background slope 4096 2.61604317
+  background slope 32768 2.62356238
+  background slope 131072 2.62458791
+  log-square doubled second difference 4096 0.65887598
+  log-square doubled second difference 8192 0.65784742
+  log-square doubled second difference 16384 0.65720398
+  log-square doubled second difference 32768 0.65681117
+masses (1, 2, 3) signed True gamma 3.5833333333333335 log_square 0.5972222222222222
+  background slope 4096 3.57211527
+  background slope 32768 3.58153624
+  background slope 131072 3.58281861
+  log-square doubled second difference 4096 0.59928380
+  log-square doubled second difference 8192 0.59848343
+  log-square doubled second difference 16384 0.59797888
+  log-square doubled second difference 32768 0.59766899
+  pair 10 lambda 2.26034E-10 amplification 1.01869E+10 min_gap 6.97080 alternating True six_block_scaled_difference 2.73781E-10
+  pair 15 lambda 1.19510E-18 amplification 2.26597E+18 min_gap 8.11229 alternating True six_block_scaled_difference 5.23233E-12
+  pair 20 lambda 8.50708E-28 amplification 3.52146E+27 min_gap 8.92303 alternating True six_block_scaled_difference 3.19598E-13
+Exit 0, 5.60 s.
+
+$ python -X utf8 checks/verify_referee_examples.py
+Constant-column example: original log x=-10, V=0; normalized log x=V=0.
+Path normalization: 1451 exact rational identities, including empty paths.
+Cut-width example: liminf(width)=3, escape classes=2; the 3×3 minor is singular.
+Exit 0, 0.09 s.
+
+$ python -X utf8 checks/p0-supplement/verify_observation_fold.py
+All x[0:24] positive throughout I. Each tail ratio r21,r22,r23 > 4.
+Uniform outward integer enclosure of f''(c): (-9313275078018525, -8688722103325225)
+At c=3932111/625000, outward thousandths of f(c): [145564324, 145564325] / 1000.
+At c=314568887/50000000, outward thousandths of f(c): [145651700, 145651701] / 1000.
+At c=62913779/10000000, outward thousandths of f(c): [145535602, 145535603] / 1000.
+For f(c)=145650, certified c intervals:
+('6.2913777203110812121', '6.2913777203110812122')
+('6.2913777592085924984', '6.2913777592085924985')
+Exit 0, 0.13 s.
+
+$ python -X utf8 checks/p12-p13/verify_plateau_derivative.py
+H=(1.0, 1.0), leaders=[0], largest lost column: 0.0000168
+H=(1.0, 2.0), leaders=[1], largest lost column: 0.0000202
+H=(1.0, 1.0, 2.0), leaders=[2], largest lost column: 0.0000374
+H=(1.0, 1.0, 1.5), leaders=[0, 2], largest lost column: 0.0000115
+H=(1.0, 1.25, 1.5, 2.0), leaders=[1, 2, 3], largest lost column: 0.0000146
+H=(1.0, 1.25, 1.5, 1.75), leaders=[0, 1, 2, 3], largest lost column: 0.0000000
+Splitting a plateau, max finite derivative column gaps: [0.11288435, 0.01641414, 0.00239262]
+Exit 0, 0.77 s.
+
+$ python -X utf8 checks/p12-p13/verify_plateau_power.py
+d=2, rank=2: gamma=1.6942419, last log-log slope=1.6942420, normalized=0.1300429
+d=3, rank=2: gamma=1.6942419, last log-log slope=1.6922434, normalized=0.2896382
+d=3, rank=3: gamma=2.1332525, last log-log slope=2.1332601, normalized=0.0820803
+d=4, rank=4: gamma=2.4593221, last log-log slope=2.4584226, normalized=0.0524018
+Exit 0, 0.15 s.
+

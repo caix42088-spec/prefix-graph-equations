@@ -1,0 +1,19 @@
+masses (1, 3) signed False gamma 2.625 log_square 0.65625
+  background slope 4096 2.61604317
+  background slope 32768 2.62356238
+  background slope 131072 2.62458791
+  log-square doubled second difference 4096 0.65887598
+  log-square doubled second difference 8192 0.65784742
+  log-square doubled second difference 16384 0.65720398
+  log-square doubled second difference 32768 0.65681117
+masses (1, 2, 3) signed True gamma 3.5833333333333335 log_square 0.5972222222222222
+  background slope 4096 3.57211527
+  background slope 32768 3.58153624
+  background slope 131072 3.58281861
+  log-square doubled second difference 4096 0.59928380
+  log-square doubled second difference 8192 0.59848343
+  log-square doubled second difference 16384 0.59797888
+  log-square doubled second difference 32768 0.59766899
+  pair 10 lambda 2.26034E-10 amplification 1.01869E+10 min_gap 6.97080 alternating True six_block_scaled_difference 2.73781E-10
+  pair 15 lambda 1.19510E-18 amplification 2.26597E+18 min_gap 8.11229 alternating True six_block_scaled_difference 5.23233E-12
+  pair 20 lambda 8.50708E-28 amplification 3.52146E+27 min_gap 8.92303 alternating True six_block_scaled_difference 3.19598E-13

@@ -1,0 +1,7 @@
+H=(1.0, 1.0), leaders=[0], largest lost column: 0.0000168
+H=(1.0, 2.0), leaders=[1], largest lost column: 0.0000202
+H=(1.0, 1.0, 2.0), leaders=[2], largest lost column: 0.0000374
+H=(1.0, 1.0, 1.5), leaders=[0, 2], largest lost column: 0.0000115
+H=(1.0, 1.25, 1.5, 2.0), leaders=[1, 2, 3], largest lost column: 0.0000146
+H=(1.0, 1.25, 1.5, 1.75), leaders=[0, 1, 2, 3], largest lost column: 0.0000000
+Splitting a plateau, max finite derivative column gaps: [0.11288435, 0.01641414, 0.00239262]

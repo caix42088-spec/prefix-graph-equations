@@ -1,0 +1,17 @@
+$ python -X utf8 checks/p0/verify_boundary_computability.py
+Strict interpolation: 4800 integer row checks across 60 inputs.
+Constant blocks: 240 balanced-prefix checks across 30 inputs.
+Exit 0, 0.08 s.
+
+$ python -X utf8 checks/p0/verify_effective_construction.py
+Critical: 40 rational inputs, 1080 interpolation probes.
+Subcritical: 4 jump positions, 60 interpolation probes.
+Exit 0, 0.15 s.
+
+$ python -X utf8 checks/p0/verify_effective_independent.py
+Finite maps and exponents 1911, E1 rows 85896, clipped roots 10737
+Critical recurrence steps 600, positive-backlog steps after initialization 228
+E4 inputs 3125, transitions 12500, all-offset row certificates 25504, constant-block balances 504
+Limsup finite projections 1024, post-cutoff prefix checks 4096
+Exit 0, 0.97 s.
+

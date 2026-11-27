@@ -1,0 +1,225 @@
+\section{有限观测与最优反演}
+\label{sec:inverse}
+
+取 $\ph(n)=n+d$、$B_m=[m,m+d-1]\cap\NN$。边界向量
+$H=(h(0),\ldots,h(d-1))$ 取值于
+$0\le H_0\le\cdots\le H_{d-1}\le pH_0$。固定步宽的端点级数可和，故定理 \ref{thm:classification} 中的 $b$ 为零。下文观测取对数坐标，未注明的范数为最大范数。
+
+\begin{theorem}[识别与反向有限转移]
+任意连续 $d$ 点唯一确定整个解，且 $d$ 是允许坐标观测时的最少数目。对 $0\le k<m$，从 $B_m$ 转到 $B_k$ 的最佳全局 Lipschitz 常数为
+$\beta^{\lfloor(m-k)/d\rfloor}$。
+$d=2$ 时任意两个不同坐标足够，$d\ge3$ 时则存在失效的 $d$ 点组。
+\end{theorem}
+\begin{proof}
+对两对数解的差 $w=u-v$，沿其连线积分行导数，得 $w=\beta Qw$，$Q$ 为每条合法边均为正的前缀随机核。在有限区域 $[0,m)$ 停于 $B_m$，
+\[
+ w_i=\E_i[\beta^{\tau}w(X_\tau)],\qquad
+ |w_i|\le \beta^{\lceil(m-i)/d\rceil}\norm{w}_{B_m},\qquad i<m.
+\]
+所有出界格的权都严格正，因为可以先到 $m-1$ 再直接到目标格。窗相等时左部相等，再由
+\begin{equation}
+ x_d=x_0^p-\sum_{j<d}x_j,\qquad
+ x_{n+d}=x_n^p-x_{n-1}^p\quad(n\ge1)
+ \label{eq:forward-recurrence}
+\end{equation}
+顺序向右。回推常数上界来自停止式，重叠的窗格直接取值。取齐次轮廓 $h(n)=p^{\lfloor(n-m)/d\rfloor}$，它在 $B_m$ 上恒为 $1$。由 $th\le u_{th}\le th+u_*$，当 $t\to\infty$ 时，两窗差的比趋于 $\max_{n\in B_k}h(n)=p^{-\lfloor(m-k)/d\rfloor}$。
+参数锥具有非空 $d$ 维内部，解对轮廓连续，少于 $d$ 个实值观测不能连续注入，由区域不变性 \cite{brouwer}。
+
+对 $d=2$，若两解差为零于 $i$ 而下一项为正，严格正的左部出界权给全部更低下标差为正。由 \eqref{eq:forward-recurrence}，原变量差满足
+$f_{n+2}=a_nf_n-a_{n-1}f_{n-1}$，$a_n>0$ 为幂函数的割线系数。$f_{i+2}<0$、$f_{i+3}>0$，此后严格交替。$i=0$ 时用 $f_2=-f_1$；下一项为负时整体反号。故不同解至多有一处相等。
+对 $d\ge3$，集合 $\{0,1,\ldots,d-2,d+1\}$ 的最后一项由首两项决定。连续 $d$ 元初值的像在参数内部是开集，故可固定前 $d-1$ 项而改变第 $d$ 项，得到实际不同的解。
+\end{proof}
+
+给任意实数窗值，左部有限方程的压缩率为 $\beta$。隐函数定理给左解关于窗值实解析，其 Jacobian 为
+$(I-\beta Q_{DD})^{-1}\beta Q_{DB}$，各项均正。向右作有限次 \eqref{eq:forward-recurrence} 也在真实数据的开邻域内实解析。
+更进一步，任何 $d-1$ 个来自同一连续窗的坐标，再加一个严格更早的坐标，仍可恢复整解。因为若遗漏项有非零差，更早格的正出界权会读到该差。
+
+恰好每个余数取一点也可能失效。取 $p=2,d=3$ 和观测 $(0,1,23)$。在首三个原坐标中，该观测的 Jacobian 行列式等于 $z_{23}=\partial x_{23}/\partial x_2$。此导数满足
+\[
+ z_0=z_1=0,\quad z_2=1,\quad z_3=-1,\qquad
+ z_{n+3}=2x_nz_n-2x_{n-1}z_{n-1}.
+\]
+最小解处 $z_{23}<-1.7\cdot10^9$。严格区间证书如下。取 $Q=10^5$，对 $0\le n\le77$ 设整数初界
+$L_n=Q$、$U_n=(n+6)Q$（$n+6$ 为正上解）。重复 $18$ 次，把可达行的 $L_n$、$U_n$ 分别替换为
+$\lfloor\sqrt{Q\sum_{j\le n+3}L_j}\rfloor$、
+$\lceil\sqrt{Q\sum_{j\le n+3}U_j}\rceil$，每轮删去最后三格。将最终前缀代入上面的有理区间导数递推。得到 $z_{23}$ 落在 $[-1708817578,-1708419658]$ 内。最小解附近的严格内方向仍给负导数。
+另一方面取大轮廓 $h(n)=A2^{n/3}$。相邻轮廓间距至少为 $cA$。每一行将非末项除以末项求和，所得几何级数上界为 $O(\ee^{-cA})$。故 $Fh-h=O(\ee^{-cA})$，在 $h$ 上加上 $\|Fh-h\|_\infty/(1-\beta)$ 即得上解，因而 $u_h=h+O(\ee^{-cA})$。记 $s_j=\partial u_j/\partial u_2$，则 $(s_0,s_1,s_2)=(0,0,1)$，且由首行 $s_3=-\ee^{u_2-u_3}\to0$。对每个固定的 $n\ge1$，对数递推中乘 $s_n,s_{n-1}$ 的系数趋于 $(2,0)$，故 $s_{23}\to2^7>0$。由 $s_{23}=(x_2/x_{23})z_{23}$，两种坐标给出同一导数符号。
+
+参数锥内部的首三坐标像是连通开集。若观测全局单射，在其中任一开盒上，固定底点 $a=(x_0,x_1)$ 后，连续函数 $z=x_2\mapsto x_{23}(a,z)$ 必严格单调。固定盒内两个高度 $z_1<z_2$，差 $x_{23}(a,z_2)-x_{23}(a,z_1)$ 在连通的底面上连续且处处非零，故整个盒内的单调方向一致。相交开盒的交集中也含一段竖直线段，故方向在整个开集中一致。这与内部两处导数异号矛盾。
+
+\subsection{前向最优放大的奇偶系数}
+
+\begin{theorem}[全局前向放大]
+\label{thm:parity}
+设 $d\ge2$、$q=p-1$。令
+\[
+ \rho_d=\begin{cases}
+ 1,&d\text{ 偶},\\
+ \cos(\pi/d),&d\text{ 奇}.
+ \end{cases}
+\]
+对任意固定连续窗 $B$，从 $B$ 到远窗 $B_N$ 的最优 Lipschitz 常数满足
+\begin{align}
+ \log\operatorname{Lip}(B\to B_N)
+  ={}&\frac Nd[\log(qN)-1]
+  +\frac{\rho_d}{(d-1)q^{1/d}}N^{1-1/d}\notag\\
+  &+O_{p,d,B}(N^{1-2/d}+\log^2 N).
+ \label{eq:window-amplification}
+\end{align}
+限制两解位于最小解的任意固定邻域时，仍有相同渐近。
+\end{theorem}
+
+\begin{proof}
+记 $q_n^*=P_*(n,n+d)$、$a_n^*=p/q_n^*$. 由 \eqref{eq:background}，
+$a_n^*=qn+O(\log n)$。任意解的行末项份额至少为 $q_n^*$，因为 $x/x_*$ 非降。
+将 \eqref{eq:forward-recurrence} 写成对数，
+$u_{n+d}=p u_n+\log[1-\ee^{p(u_{n-1}-u_n)}]$。
+在两解之间沿线段积分，得精确式
+\begin{equation}
+ w_{n+d}=A_nw_n-(A_n-p)w_{n-1},\qquad p\le A_n\le a_n^*.
+ \label{eq:secant-recurrence}
+\end{equation}
+任一插值点的 $\ee^{p(u_{n-1}-u_n)}$ 是两端指数的几何平均，故系数范围统一。
+首行的对数递推也有全局有界割线系数，因为 Hölder 使 $\sum_{j<d}\ee^{u_j-pu_0}$ 始终不超过 $1-q_0^*$。因此各固定窗的有限转换相互全局 Lipschitz。
+
+令 $G(n)=\exp\{(n/d)[\log(qn)-1]\}$，$y_n=w_n/G(n)$，取足够大的块下标 $k$，记
+$Y_k=(y_{dk},\ldots,y_{dk+d-1})^\mathsf{T}$，
+$R_k=y_{dk-1}-y_{dk+d-1}$、$\varepsilon_k=(qdk)^{-1/d}$、
+$b_k=\log(k+2)/k$。设 $S$ 为对向量的循环右移，$e_0$ 为第一单位向量。
+由 $G(n)/G(n+d)=(qn)^{-1}[1+O(1/n)]$ 和
+$G(n-1)/G(n)=\varepsilon_k[1+O(1/k)]$，式 \eqref{eq:secant-recurrence} 成为
+\[
+ V=(I-\varepsilon_k S)Y_k-\varepsilon_k e_0R_k,\quad
+ Y_{k+1}=D_k V+e_k,\quad
+ \norm{e_k}_2\le C b_k(\norm{Y_k}_2+\varepsilon_k|R_k|),
+\]
+其中 $D_k$ 是对角元 $\theta_j\in[0,1]$ 的矩阵（将 $A_nG(n)/G(n+d)$ 截在 $1$），误差统一。
+正规循环矩阵满足 $\norm{I-\varepsilon S}_2^2=1+2\rho_d\varepsilon+\varepsilon^2$。
+取能量 $E_k=\norm{Y_k}_2^2+R_k^2/8$。滞后坐标为
+\[
+ R_{k+1}=(1-\theta_{d-1})V_{d-1}+\varepsilon_k(Y_k)_{d-2}-(e_k)_{d-1}.
+\]
+写 $\theta=\theta_{d-1}$。用 $(a+b+c)^2\le2a^2+4b^2+4c^2$ 及 $(1-\theta)^2\le1-\theta^2$，得
+\[
+ R_{k+1}^2/8\le (1-\theta^2)V_{d-1}^2/4
+           +O(\varepsilon_k^2+b_k^2)E_k .
+\]
+又 $\|D_kV\|_2^2\le\|V\|_2^2-(1-\theta^2)V_{d-1}^2$，加 $e_k$ 只增加 $O(b_k)E_k$。在 $\|V\|_2^2$ 中用平方配方控制交叉项，对充分大的 $k$ 有
+\[
+ \|V\|_2^2\le[1+2\rho_d\varepsilon_k+O(\varepsilon_k^2)]\|Y_k\|_2^2+R_k^2/16 .
+\]
+合并得
+\[
+ E_{k+1}\le [1+2\rho_d\varepsilon_k+O(\varepsilon_k^2+b_k)]E_k.
+\]
+累加对数的半值并乘回 $G$。至 $k\le N/d$，$\sum\varepsilon_k=N^{1-1/d}/[(d-1)q^{1/d}]+O(1)$，累积误差 $\sum(\varepsilon_k^2+b_k)=O(N^{1-2/d}+\log^2N)$。任意 $B_N$ 至多跨两个相邻块，其上 $\log G(n)=\log G(N)+O(\log N)$，故得 \eqref{eq:window-amplification} 上界。
+
+下界用 $-S$ 实部最大的实谱空间。偶 $d$ 是一维交替模式，奇 $d$ 是共轭频率张成的二维平面，记其正交投影为 $\Pi$。在此空间，
+$I-\varepsilon S$ 的最小奇异值为 $\sqrt{1+2\rho_d\varepsilon+\varepsilon^2}$；
+余空间的最大值为 $1+(\rho_d-\gamma)\varepsilon+O(\varepsilon^2)$，$\gamma>0$。
+当两份对数前缀在 $n\le dL-C\log L$ 内离最小解至多 $2L^{-4}$ 时，插值点的 $1-\ee^{p(u_{n-1}-u_n)}$ 与 $q_n^*$ 的绝对差为 $O(L^{-4})$。因 $q_n^*\ge1/(n+d+1)$，有 $A_n/a_n^*=1+O(L^{-3})$。在这一范围可取 $D_k=I$，余量仍为 $O(b_k)(\|Y_k\|_2+\varepsilon_k|R_k|)$。
+
+选定足够大的初始块 $k_0$，在 $B_{dk_0}$ 指定 $Y_{k_0}=\lambda v$，其中 $v$ 是 $\Pi$ 像中的单位向量，$\lambda>0$。为估计初始滞后量，在上述接近最小解的范围取 $k=k_0$。只有边界前的 $d$ 行能进入 $B_{dk}$。每条出界边在背景核中的概率至多 $q_i^*$，而插值行的分子、分母相对背景各在 $\ee^{\pm2L^{-4}}$ 之间，故其概率至多 $\ee^{4L^{-4}}q_i^*=O(1/k)$。对所有时刻求折扣和，得到
+\[
+ |w_{dk-1}|\le (C/k)\|w\|_{B_{dk}} .
+\]
+由 $G(dk+d-1)/G(dk-1)=O(k)$，可知 $|R_k|\le C\|Y_k\|_2$，常数与初始块的选取无关。第一步的归一化输出与 $\lambda v$ 相差 $O(\varepsilon_k+b_k)\lambda$，故落入锥 $\|(I-\Pi)Y\|_2\le\|\Pi Y\|_2$。此时末行在 $D_k=I$ 下给 $R_{k+1}=\varepsilon_k(Y_k)_{d-2}-(e_k)_{d-1}$。由于 $\|Y_{k+1}\|_2\ge(1-O(\varepsilon_k+b_k))\|Y_k\|_2$，第一步后已有 $|R_{k+1}|\le C'\varepsilon_{k+1}\|Y_{k+1}\|_2$。同一末行公式按块保持该估计。
+
+从第二步起写 $\xi_k=\varepsilon_k^2+b_k=o(\varepsilon_k)$，则 $Y_{k+1}$ 与 $(I-\varepsilon_k S)Y_k$ 的差至多 $C\xi_k\|Y_k\|_2$。记 $P_k=\|\Pi Y_k\|_2$、$U_k=\|(I-\Pi)Y_k\|_2$。当 $U_k\le P_k$ 时，上述两个谱界给
+\[
+ \begin{aligned}
+ P_{k+1}&\ge(1+\rho_d\varepsilon_k-C\xi_k)P_k,\\
+ U_{k+1}&\le[1+(\rho_d-\gamma)\varepsilon_k+O(\varepsilon_k^2)]U_k+C\xi_kP_k .
+ \end{aligned}
+\]
+谱隙 $\gamma\varepsilon_k$ 大于两式误差之和，故锥归纳保持，主分量每块的对数增长至少为 $\rho_d\varepsilon_k-O(\xi_k)$。
+
+还须实现两份实际正解。取基准轮廓 $h(n)=p^{n/d}$ 和 $t=p^{-L}$。在 $n=dk_0+j$ 的初窗处把 $u_{th}(n)$ 改为 $u_{th}(n)+\lambda G(n)v_j$，左边作有限 Dirichlet 求解，再向右递推至 $m+d-1$，其中 $m=d\lceil L+\log_p\log L+C_1\rceil$。
+从 $\lambda=0$ 起，有限前缀在各原坐标为正的区间内连续。若该区间右端有限，初窗及其左解有有限极限，向右的原坐标由有限次幂和差决定，故至少一格趋零，其对数差越过 $L^{-4}$。若区间无界，初窗中 $v_j\ne0$ 的一格也会越过此值。因此能取前缀最大对数差首次达到 $L^{-4}$ 的振幅。左部的折扣停止式表明此最大值在 $B_m$ 上达到。对于 $n\le dL-C\log L$，取足够大的 $C$ 即有 $0\le u_{th}(n)-u_*(n)\le th(n)=O(L^{-6})$，两份前缀都符合上述谱估计的假设。
+
+在 $m-2$ 至 $m+d-1$ 的各格，$0\le u_{th}(n)-th(n)\le u_*(n)=O(\log L)$。而 $th(n)-th(n-1)=(1-p^{-1/d})p^{n/d-L}$，故取足够大的 $C_1$，基准与扰动两份前缀的间距 $g_n=u_n-u_{n-1}$ 在 $m-1\le n\le m+d-1$ 都至少为 $K=8\log L/p$。由对数递推，
+\[
+ g_{n+d}=p g_n+\ell(g_n)-\ell(g_{n-1}),\qquad \ell(g)=\log(1-\ee^{-pg}).
+\]
+当 $g\ge K$ 时，$0<-\ell(g)\le C L^{-8}$ 且 $pg+\ell(g)\ge g$。从 $n=m$ 起归纳即得 $g_{n+d}\ge g_n\ge K$，使对数递推逐格有定义。它与有限前缀的方程相接，给出无限正解。记两解的边界向量为 $H,\widetilde H$。对 $0\le a<d$ 沿 $m+a+dr$ 折扣求和，高窗对数差与 $p^{m/d}(H_a-\widetilde H_a)$ 的差至多 $2\sup_{g\ge K}|\ell(g)|/(p-1)$。由高窗的最大差得
+\begin{equation}
+ p^{m/d}\norm{H-\widetilde H}_{\infty}
+ =L^{-4}+O(L^{-8}).
+ \label{eq:realize-pairs}
+\end{equation}
+对给定的大 $N$，取 $L$ 使 $B_N$ 位于 $n\le dL-C\log L$ 内。令 $k=\lfloor N/d\rfloor$。$B_{dk}$ 中在 $B_N$ 左侧的格由固定 $B_N$ 的有限 Dirichlet 压缩控制，其余格直接落在 $B_N$ 内。因此 $\|w\|_{B_N}\ge\|w\|_{B_{dk}}\ge G(dk)\|Y_k\|_2/\sqrt d$。在任意固定观测窗 $B$ 有 $\|w\|_B\le C_B\lambda$，故初始振幅在取比时消去。因 $\log G(dk)=\log G(N)+O(\log N)$，累加谱下界即得所有 $N$ 的 \eqref{eq:window-amplification} 下界。基准轮廓趋零，另一轮廓由 \eqref{eq:realize-pairs} 也趋零，故两解最终都在最小解的任一固定邻域中。
+\end{proof}
+
+\subsection{最优逆模量}
+
+令
+$\Omega_B(\epsilon)=\sup\{\norm{H-G}_\infty:\norm{u_H-u_G}_B\le\epsilon\}$，
+$Y=\log(1/\epsilon)$，$L_\Omega=\log_p(1/\Omega_B(\epsilon))$。
+
+\begin{theorem}[固定步宽的最优逆模量]\label{thm:fixed-inverse-modulus}
+设 $\ph(n)=n+d$、$d\ge2$，$B$ 为任意固定的连续 $d$ 点观测窗。
+记 $q=p-1$，$\rho_d$ 为定理~\ref{thm:parity} 的奇偶系数。
+当 $\epsilon\downarrow0$ 时，
+\begin{equation}
+ Y=L_\Omega[\log(dqL_\Omega)-1]
+    +\frac{\rho_d d^{1-1/d}}{(d-1)q^{1/d}} L_\Omega^{1-1/d}
+    +O\bigl(L_\Omega^{1-2/d}+\log^2 L_\Omega\bigr).
+ \label{eq:inverse-modulus}
+\end{equation}
+两解限制在最小解的任一固定邻域内时，仍有同一渐近式。
+\end{theorem}
+\begin{proof}
+记 $f(L)$ 为 \eqref{eq:inverse-modulus} 右端的两项主式，$R(L)=L^{1-2/d}+\log^2L$。对满足观测误差约束的一对解，设 $\eta=\norm{H-G}_\infty>0$。在实现最大差的余数 $a$ 上，重建夹界给
+\[
+ |u_H(dk+a)-u_G(dk+a)|\ge p^k\eta-u_*(dk+a).
+\]
+给定 $\eta_0>0$，可固定 $k$ 使 $p^k\eta_0-\max_{a<d}u_*(dk+a)\ge1$，因为背景为 $O(\log k)$。有限窗 Lipschitz 界于是在 $\epsilon$ 充分小时排除所有 $\eta\ge\eta_0$。令 $L_\eta=\log_p(1/\eta)$，取 $k=\lceil L_\eta+\log_p L_\eta+C\rceil$，则远窗差至少为 $1$。由 \eqref{eq:window-amplification} 及 $k-L_\eta=O(\log L_\eta)$，
+\[
+ Y\le f(L_\eta)+O(R(L_\eta)).
+\]
+反向取定理 \ref{thm:parity} 证明中的实际解对，写 $\epsilon'=\|u_H-u_G\|_B$。在 $dL-C\log L$ 前的最后一个完整块上，谱下界给出远窗相对于初窗的放大，而整段前缀的最大差为 $L^{-4}$。该块离 $dL$ 为 $O(\log L)$，故将放大主项的下标换为 $dL$ 只损失 $O(\log^2 L)$。结合 \eqref{eq:realize-pairs}，对每个足够大的实 $L$ 都有一对解满足
+\[
+ \log(1/\epsilon')\ge f(L)-O(R(L)),\qquad
+ L_\eta=L+O(\log L).
+\]
+取充分大的实根 $L_0$ 使 $f(L_0)=Y$。由 $f'(L)\sim\log L$，第一侧不等式给每个合格解对 $L_\eta\ge L_0-C'R(L_0)/\log L_0$。在构造中取 $L=L_0+C''R(L_0)/\log L_0$，足够大的固定 $C''$ 使 $\epsilon'\le\epsilon$。此时 $L_\eta$ 的 $O(\log L)$ 偏移也被 $O(R(L_0)/\log L_0)$ 包含。对所有合格解对取 $L_\eta$ 的下确界，得 $|L_\Omega-L_0|=O(R(L_0)/\log L_0)$，由中值定理即得 \eqref{eq:inverse-modulus}。构造的两解趋向最小解，故同一论证适用于任一固定的最小解邻域。
+\end{proof}
+
+若 $d\ge2$ 且只与最小解比较，最坏方向有精确形式。记 $q=p-1$。在固定 $\norm{H}_\infty=t$ 时，逐项最小的方向为
+$t(p^{-1},\ldots,p^{-1},1)$。由于 $u_H-u_*$ 非降，窗的最大差出现在最后一格。因此相对于最小解的逆模量恰为这条固定射线的标量逆。式 \eqref{eq:fixed-response} 给其首个分数幂的系数为 $-d^{1-1/d}/[(d-1)q^{1/d}]$，与双点逆的正系数不同。
+两种逆的共同首阶是
+$\log(1/\Omega_B(\epsilon))\sim(\log p)Y/\log Y$，所以逆连续但不存在 Hölder 上界。对 $d=1$，由对 $t$ 的凸性，固定参数差的最小观测差在最小解处达到。凸性来自 $F^m(b+th)$ 对 $t$ 的凸性和迭代极限。故双点逆与单点逆相同，并由 \eqref{eq:one-step} 给相对首项。
+
+\subsection{非连续观测的一对可认证正解}
+
+\begin{proposition}[三项数据的两个解]\label{prop:observation-certified-pair}
+取 $p=2$、$\ph(n)=n+3$。固定 $x_0=4.87034602$、$x_1=5.59754257$。
+对任意 $y\in[145565,145651]$，恰有两个
+$c\in I=[6.29137760,6.29137790]$ 可作 $x_2$，使无限正解满足 $x_{23}=y$。
+当 $y=145650$ 时，两根的严格认证区间分别为
+\begin{align*}
+ &[6.2913777203110812121,\ 6.2913777203110812122],\\
+ &[6.2913777592085924984,\ 6.2913777592085924985].
+\end{align*}
+\end{proposition}
+\begin{proof}
+由 $x_3=x_0^2-x_0-x_1-c$ 及 $x_{n+3}=x_n^2-x_{n-1}^2$（$n\ge1$）
+生成前缀，记其多项式读数为 $f(c)=x_{23}$。
+随稿整数区间证书把 $I$ 三等分，用 $10^{-60}$ 网格向外取整，
+验证整段上 $x_0,\ldots,x_{23}>0$、$x_n>4x_{n-1}$（$n=21,22,23$），以及
+$f''(c)<-8.68\times10^{15}$。在三个有理点上，直接用分数得到
+\[
+\begin{array}{c|c}
+ c & f(c)\text{ 的外包区间}\\ \hline
+ 6.29137760 &[145564.324,\ 145564.325]\\
+ 6.29137774 &[145651.700,\ 145651.701]\\
+ 6.29137790 &[145535.602,\ 145535.603].
+\end{array}
+\]
+因 $x_n>2x_{n-1}>0$ 蕴含
+$x_{n+3}/x_{n+2}\ge(x_n/x_{n-1})^2-1>3$，三个连续的末端比值可归纳
+保证今后所有项为正。由首行和相邻行差式恢复全部方程。
+连续性从表中给两根，严格凹性排除第三根。所列两小区间由有理二分
+及端点符号复核。两根处导数均非零，且有限正性与末端比值条件均严格，
+故在三项观测作充分小扰动时，两组正解各自延续。
+\end{proof}

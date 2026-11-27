@@ -1,0 +1,4 @@
+grid=524288 iterations=48 fractional_bits=96
+kappa_lower=0.2557412928268704
+kappa_upper=0.2557412930998716
+seconds=35.357

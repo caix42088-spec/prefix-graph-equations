@@ -1,0 +1,171 @@
+\section{路径误差的最佳对数系数}\label{sec:sharp-path-gap}
+继续设 $\ph$ 非降、$p>1$，并采用定理~\ref{thm:paths} 的 $V$ 和 $u_*$。
+定义
+\[
+ \gamma_p=\frac{\beta}{1-\beta^2}=\frac{p}{p^2-1}.
+\]
+\begin{theorem}[最佳统一系数]\label{thm:sharp-path-gap}
+对每个 $p>1$，存在仅依赖于 $p$ 的常数 $C_p$，使每张可解的非降前缀图满足
+\[
+ 0\le u_*(i)-V(i)\le \gamma_p\log(1+V(i))+C_p
+ \quad(i\in\NN).
+\]
+给定任意 $p>1$，存在一张严格递增且处处 $\ph(i)>i$ 的图，原点端点指数严格小于 $p$。
+在其原点端点轨道的偶数步子列 $i_k=\ph^{2k}(0)$ 上，$V(i_k)\to\infty$ 且
+\[
+ u_*(i_k)-V(i_k)=\gamma_p\log(1+V(i_k))+O_p(1).
+\]
+因此同一个 $\gamma_p$ 在非降图、严格递增逃逸图及上述严格次临界子类中都是最佳前导系数。
+\end{theorem}
+
+\begin{lemma}[前缀质量在对数尺度上的总量]\label{lem:prefix-box}
+设 $y_j\ge1$ 非降，
+$M(n)=\max_{j\le n}(n+1-j)y_j$，$S(n)=\sum_{j\le n}y_j$。
+置
+\[
+ B_k=\sup_{2^k\le M(n)<2^{k+1}}\frac{S(n)}{M(n)},\qquad
+ \sup\varnothing=0 .
+\]
+则对每个整数 $K\ge0$ 有 $\sum_{k=0}^K B_k\le12(K+1)$。
+\end{lemma}
+\begin{proof}
+令 $n_k$ 为满足 $M(n)<2^{k+1}$ 的最后下标，空前缀贡献为零。
+由于 $M(n)\ge n+1$，这一下标存在于有限范围内。
+第 $k$ 项至多 $2^{-k}S(n_k)$。按 $2^\ell\le y_j<2^{\ell+1}$ 将 $y$ 分箱，
+每箱是连续下标区间。对前缀 $[0,n_k]$ 中任一箱，记已纳入的点数为 $L$，
+首点为 $j_0$，则其质量至多 $2L y_{j_0}\le2M(n_k)$。
+最右箱逐个 $k$ 提供至多 $4$ 的归一化质量。其余箱均已完整纳入。
+对一个完整箱，设其总质量为 $A$，首次被当作完整箱计入的级为 $k_0$，
+则 $A<2^{k_0+2}$。它在所有级的归一化贡献至多
+$A\sum_{k\ge k_0}2^{-k}\le8$。
+对 $k\le K$，只有 $\ell\in\{0,\ldots,K\}$ 的箱出现，由此得到所需界。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:sharp-path-gap} 的上界]
+取 $y=\ee^V$。路径拼接的 Bellman 等式给 $y_i^p=M(\ph(i))$。
+$V$ 非降，因为更长前缀包含所有旧边，而且增加旧边的秩。
+记 $D(n)=S(n)/M(n)$，由单调性 $D(n)\ge1$，并且
+\[
+ \ee^{(FV)(j)}=y_jD(\ph(j))^\beta.
+\]
+对固定的 $i$，在 $j\le\ph(i)$ 中按
+$k=\lfloor\log_2 M(\ph(j))\rfloor=\lfloor p\log_2 y_j\rfloor$ 分箱。
+箱内 $y$ 比值至多 $2^\beta$，故每箱质量至多 $2^\beta M(\ph(i))$。
+再由 $V(j)\le pV(i)$，这些箱满足 $0\le k\le p^2 V(i)/\log2$。
+因此用 $D^\beta\le D$ 及引理~\ref{lem:prefix-box} 得
+\[
+  (F^2V)(i)
+  \le V(i)+\beta\log\!\left[12\cdot 2^\beta
+                      \left(1+\frac{p^2V(i)}{\log2}\right)\right].
+\]
+令 $W=V+\gamma_p\log(1+V)+C_p$。任一两步后继的 $V$ 至多 $p^2V(i)$。
+利用 $F$ 加常数时只保留 $\beta$ 倍常数，以及
+$\log(1+p^2V)\le2\log p+\log(1+V)$，得
+\begin{align*}
+ F^2W(i)
+ &\le V(i)+(\beta+\beta^2\gamma_p)\log(1+V(i))\\
+ &\qquad+\beta^2 C_p+C'_p.
+\end{align*}
+其中 $C'_p$ 只依赖 $p$。选 $C_p\ge C'_p/(1-\beta^2)$ 且 $C_p\ge0$，
+有 $F^2W\le W$。由 $0\le W$ 迭代偶数次，令步数趋于无穷即得上界。
+\end{proof}
+
+\begin{proof}[严格次临界图达到上界]
+令 $\alpha=(p-1)/4$、$\rho=p^2-(p+1)\alpha=(3p^2+1)/4$，
+取 $\alpha/(p-\alpha)<\delta<\alpha$。这些选择保证
+$p<\rho<p^2$ 和 $(p+1)\alpha-p\delta<\delta\rho$。
+置 $t_k=\rho^k t_0$，$t_0$ 足够大。依序把 $\NN$ 划为
+$P_0,Q_0,P_1,Q_1,\ldots$，其中
+\[
+ \ell_k=|P_k|=\lceil\ee^{\delta t_k}\rceil,\qquad
+ m_k=|Q_k|=\lceil\ee^{\alpha t_k}\rceil.
+\]
+块内编号从零起。设 $Y=\ee^{t_k}$ 于 $P_k$，在 $Q_k$ 的第 $j$ 点置
+\[
+ Y(Q_k[j])=\frac{\ee^{pt_k}}{m_k-j+\ell_k}.
+\]
+因 $p-\alpha>1$ 和 $\rho>p$，取足够大的 $t_0$ 后 $Y$ 全局非降且至少为 $1$。
+定义
+\begin{align*}
+ \ph(P_k[s])&=Q_k[m_k-\ell_k+s],&
+ \ph(Q_k[j])&=P_{k+1}[c_j-1],\\
+ c_j&=j+\lceil z_j\rceil,&
+ z_j&=\frac{\ee^{(p+1)\alpha t_k}}{(m_k-j+\ell_k)^p}.
+\end{align*}
+有 $z_j\gtrsim_p m_k$，故 $c_j\asymp_p z_j$。
+最大 $c_j$ 至多常数倍 $\ee^{[(p+1)\alpha-p\delta]t_k}$，所以
+$1\le c_j\le\ell_{k+1}$。每个块内的映射严格递增，跨块的像落在依次更远的块，
+故 $\ph$ 严格递增且处处 $\ph(i)>i$。
+
+路径屏障来自对所有边的统一估计
+\[
+ (1+\ph(i)-j)Y(j)\le D_pY(i)^p\qquad(j\le\ph(i)).
+\]
+从 $P_k$ 到 $Q_k$ 中倒数位次 $r$ 的点，秩至多 $r$，故左端至多 $\ee^{pt_k}$。
+其它目标的 $Y$ 至多 $\ee^{t_k}$，总前缀长度是 $O_p(m_k)$，而 $1+\alpha<p$。
+从 $Q_k[j]$ 出发的行，长度是 $O_p(m_k+c_j)=O_p(z_j)$，
+所有目标的 $Y$ 至多 $\ee^{t_{k+1}}$，用 $z_j\ee^{t_{k+1}}=Y(Q_k[j])^p$ 即得。
+这里更早各块的总宽是 $O_p(m_k)$，因为 $\rho>1$ 且 $t_0$ 可固定取大。
+统一放大 $Y$ 为 $D_p^{1/(p-1)}Y$，使所有边的系数 $D_p$ 消失。
+沿有限路径累积可得 $V\le\log Y+O_p(1)$，故定理~\ref{thm:paths} 给出存在性。
+
+取 $X_k$ 为最小正解在 $P_k$ 首点的值，$T_k=\log X_k-t_k$。
+$Q_k[j]$ 的行看见 $P_{k+1}$ 的前 $c_j$ 个点，
+由最小解非降可得 $x_*(Q_k[j])\ge Y(Q_k[j])\ee^{\beta T_{k+1}}$。
+而 $P_k$ 首行看见 $Q_k$ 中倒数位次 $\ell_k\le r\le m_k$ 的点。于是
+\[
+ T_k\ge \beta\log\sum_{r=\ell_k}^{m_k}\frac1{r+\ell_k}+\beta^2T_{k+1}
+       \ge\beta\log t_k-O_p(1)+\beta^2T_{k+1}.
+\]
+迭代 $L$ 次时，尾项下界为 $-\beta^{2L}t_{k+L}\to0$，因为 $\rho<p^2$。
+于是 $T_k\ge\gamma_p\log t_k-O_p(1)$。
+对 $P_k$ 中任一点，$u_*$ 至少为 $\log X_k$，$V\le t_k+O_p(1)$。
+一步到零的路径又给 $V\gtrsim_p t_k$，所以
+$\log(1+V)=\log t_k+O_p(1)$。与已证上界合并即得等式。
+原点的第 $2k$ 个端点位于 $P_k$，其下一点落在 $Q_k$ 的最右 $\ell_k$ 格。
+两个子列的 $\log(1+\ph^j(0))$ 分别与相应的 $t_k$ 相差有界正倍数，
+由此端点指数为 $\sqrt\rho<p$。
+\end{proof}
+
+\begin{corollary}[临界指数等号时达到同一系数]\label{cor:critical-sharp-gap}
+对每个 $p>1$，有一张非降且处处前进的可解图，原点端点指数为 $p$，
+并在原点轨道的每个充足大的下标 $b_k=\ph^k(0)$ 上满足
+\[
+ u_*(b_k)-V(b_k)=\gamma_p\log(1+V(b_k))+O_p(1),
+ \qquad V(b_k)\longrightarrow\infty.
+\]
+\end{corollary}
+\begin{proof}
+用研究补记中的临界图构造。取 $m_0\ge 2$ 使 $m_0^{p-1}\ge2$，
+再令 $m_{k+1}=\lceil m_k^p\rceil$、$b_0=0$、$b_{k+1}=b_k+m_k$。
+对 $i=b_{k+1}-r$（$1\le r\le m_k$）置
+$c_i=\lceil (m_k/r)^p\rceil$、$\ph(i)=b_{k+1}+c_i-1$。
+每行包含本块和下一块开头的 $c_i$ 格，映射非降，且 $\ph(b_k)=b_{k+1}$。
+令 $y_k=m_k^{1/(p-1)}$，在本块置 $Y_i=m_k y_k/r$。
+则 $Y$ 非降，且 $m_ky_k\le y_{k+1}\le 2^{1/(p-1)}m_ky_k$。
+设 $z=(m_k/r)^p$，有 $z\le c_i\le2z$ 及 $Y_i^p=m_ky_k z$。
+
+对目标 $j$，记 $R=1+\ph(i)-j$。若 $j$ 在本块，倒数位次为 $s$，
+则 $RY_j=(s+c_i)m_ky_k/s\le3Y_i^p$。
+若 $j=b_{k+1}+t$ 在下一块，由
+$(c_i-t)/(m_{k+1}-t)\le c_i/m_{k+1}$ 得 $RY_j\le c_i y_{k+1}\lesssim_p Y_i^p$。
+若 $j<b_k$，则 $b_k\le m_k$ 且 $Y_j\le y_k$，故
+$RY_j\le(2m_k+c_i)y_k\le 3Y_i^p$。
+放大 $Y$ 一个常数后沿路径折扣，得 $V\le\log Y+O_p(1)$，所以图可解。
+块首自环的秩为 $m_k+1$，反复走自环给
+$V(b_k)\ge \log(m_k+1)/(p-1)$。
+
+令 $X_k=x_*(b_k)$，$T_k=\log(X_k/y_k)$，以及 $H_m=\sum_{r=1}^m1/r$。
+本块首行包含本块全部 $m_k$ 格，故 $X_k^p\ge m_k X_k$，即 $T_k\ge0$。
+从本块第 $i$ 行保留下一块的 $c_i$ 项，再在块首累加本块所有项，
+给 $X_k^p\ge m_k H_{m_k} X_{k+1}^{1/p}$。
+因 $m_ky_k=y_k^p$ 且 $y_{k+1}^{1/p}\ge y_k$，有
+\[
+ T_k\ge \beta\log H_{m_k}+\beta^2 T_{k+1}.
+\]
+迭代并利用 $T_{k+L}\ge0$ 和 $H_{m_{k+j}}\ge H_{m_k}$，
+得到 $T_k\ge\gamma_p\log H_{m_k}$。
+现在用 $V(b_k)=\log y_k+O_p(1)$ 与定理~\ref{thm:sharp-path-gap} 的上界夹逼。
+由于 $\log m_{k+1}=p\log m_k+O(1)$ 且 $m_{k-1}\le b_k\le2m_{k-1}$，
+端点指数为 $p$。
+\end{proof}

@@ -1,0 +1,335 @@
+\section{有界非恒定步宽的高阶反演}
+\label{sec:variable-inverse}
+
+先给一个识别上的限制。设 $D\ge2$，取 $\ph(i)=D$（$0\le i<D$）和 $\ph(i)=i+D$（$i\ge D$）。
+此图满足 $1\le\ph(i)-i\le D$，有 $D$ 个逃逸轨道类，但首 $D$ 个观测恒相等。
+由定理~\ref{thm:classification} 和区域不变性，一个连续实值观测在参数锥的内部不能单射。
+故这个窗有两份完全相同的数据对应不同参数，其双点逆误差甚至不趋于零。
+以下分别给出已能识别参数的两类图。
+
+\subsection{偶数个轨道类的块模型}
+
+把 $\NN$ 依次分成有限连续块 $C_n$，其大小 $m_n$ 满足 $1\le m_n\le W$。
+固定偶数 $d\ge2$，令 $\ph(i)=\max C_{n+d}$（$i\in C_n$）。物理下标的步宽介于 $1$ 与 $(d+1)W-1$。
+所有解在每个 $C_n$ 上取常值 $X_n$，并满足
+\[
+ S_n=\sum_{j=0}^n m_jX_j,\qquad X_n^p=S_{n+d},\qquad
+ m_{n+d}X_{n+d}=X_n^p-X_{n-1}^p\quad(n\ge1).
+\]
+齐次轮廓在块上满足 $h_{n+d}=p h_n$，边界向量 $H=(h_0,\ldots,h_{d-1})$ 的范围是
+$0\le H_0\le\cdots\le H_{d-1}\le pH_0$，具有 $d$ 维内部。
+写 $u_H(n)=\log X_{H,n}$，星号表示最小解。下文的观测窗 $B$ 从任意固定的连续 $d$ 块中各观测一格，
+定义
+\[
+ \Omega_B(\epsilon)=\sup_{\norm{u_H-u_G}_B\le\epsilon}\norm{H-G}_\infty,\qquad
+ L_\Omega=\log_p(1/\Omega_B(\epsilon)),\qquad Y=\log(1/\epsilon).
+\]
+
+定义仅由背景给定的系数及矩阵
+\[
+ A_n^*=\frac{pS^*_{n+d}}{m_{n+d}X_{*,n+d}},\qquad
+ T_n(v_0,\ldots,v_d)^\mathsf T
+  =(v_1,\ldots,v_d,(A_n^*-p)v_0+A_n^*v_1)^\mathsf T \quad(n\ge1).
+\]
+设 $P_m=T_{dm-1}\cdots T_1$，且 $D(m)=\log\norm{P_m}_\infty$，矩阵范数取最大行和。
+
+\begin{theorem}[任意有界块质量的偶数秩反演]
+\label{thm:bounded-mass-inverse}
+对上述任意质量序列，当 $\epsilon\downarrow0$ 时，
+\begin{equation}
+ Y=D\!\left(\left\lfloor L_\Omega+\log_p\log L_\Omega\right\rfloor\right)+O(\log L_\Omega).
+ \label{eq:bounded-mass-inverse}
+\end{equation}
+并且 $D(m+1)-D(m)=\log m+O(1)$、$D(m)=m\log m+O(m)$。
+误差常数只需依赖 $p,d,W$ 及固定观测窗。
+\end{theorem}
+
+\begin{proof}
+置 $r=1-1/p$、$s=1/(p-1)$、$U_n=(S_n^*)^r$。
+由 $X_{*,n}\ge(S_n^*)^{1/p}$ 及幂函数的凹性，$U_n-U_{n-1}\ge r m_n$。
+取充分大的 $c=c(p,d,W)$，$c(n+1)^s$ 为原变量上解。
+于是 $U_n\asymp n+1$，$X_{*,n}\asymp(n+1)^s$，
+且 $c_1(n+1)\le A_n^*\le c_2(n+1)$。有界物理步宽也给定理~\ref{thm:classification} 中的 $b=0$。
+
+任取两解，记其对数差为 $w$，$g_n=u(n)-u(n-1)>0$。
+对 $u_{n+d}=p u_n+\ell(g_n)-\log m_{n+d}$，其中 $\ell(g)=\log(1-\ee^{-pg})$，
+沿两组相邻对数的线段积分，得
+\begin{equation}
+ w_{n+d}=A_n w_n-(A_n-p)w_{n-1},\qquad p\le A_n\le A_n^* .
+ \label{eq:mass-secant}
+\end{equation}
+事实上 $A_n$ 是 $p/(1-\ee^{-pg_n})$ 沿线段的均值，而在任一精确解上
+\[
+ Q_n=1-\ee^{-pg_n}
+    =m_{n+d}\exp(u_{n+d}-p u_n).
+\]
+由 $X/X_*$ 非降，行末块的权重份额 $Q_n\ge p/A_n^*$，沿线段的 $g_n$ 介于两端之中。
+首行 $m_d X_d=X_0^p-\sum_{j<d}m_jX_j$ 的割线系数亦统一有界。
+沿首窗两组对数的线段，Hölder 不等式使 $\sum_{j<d}m_j\exp(u_j-pu_0)$
+不超过端点两值的最大数，后者至多 $1-m_dX_{*,d}/S_d^*<1$。
+因此首窗误差控制初始向量 $(w_0,\ldots,w_d)$，远窗的误差上界为 $C\norm{P_m}_\infty$ 倍首窗误差。
+任意固定连续商窗左侧的方程对固定边界是 $\beta$ 压缩，按最大范数回推不放大。
+再用有限步~\eqref{eq:mass-secant}，得到任意两个固定连续商窗间的双向 Lipschitz 界。
+
+对 $P_m\one$，状态的第一项是第 $dm-1$ 格，其在第 $dm+d-1$ 格的后继至少为其 $p$ 倍。
+故最大分量落在 $dm,\ldots,dm+d-1$ 中。下一块的 $d$ 项各引用当前块以及一格滞后，
+系数均为 $O(m)$，且最大分量的同余后继至少为其 $c_1 dm$ 倍。
+这给出 $D(m+1)-D(m)=\log m+O(1)$ 及所述总增长式。
+
+对边界差 $\theta=\norm{H-G}_\infty>0$，夹逼 $h\le u_H\le h+u_*$ 给出
+$\norm{w}_{[dm,dm+d)}\ge p^m\theta-O(\log(m+2))$。
+先固定 $\theta_0>0$，取 $m$ 使右侧在 $\theta\ge\theta_0$ 时至少为 $1$。
+上述前向界遂给 $\Omega_B(\epsilon)\to0$。
+再置 $L_\theta=\log_p(1/\theta)$，取
+$m=\lceil L_\theta+\log_p\log L_\theta+C\rceil$，其中 $C$ 充分大，
+便有 $Y\le D(m)+O(1)$。这给~\eqref{eq:bounded-mass-inverse} 的上侧。
+
+为得到另一侧，对每个大整数 $m$ 构造两份无限正解。
+取 $h_n=p^{n/d}$，以 $t=K(\log m)p^{-m}$ 的解 $u_{th}$ 作基准，$K$ 稍后固定。
+在首 $d$ 格依次加 $(-1)^j\lambda$，用首行及差分递推正向构造至 $dm+d-1$，其中 $\lambda\ge0$。
+从 $\lambda=0$ 连续增大，取前缀最大对数差首次等于 $\log m$ 的参数。
+若包含零的正性区间有有限右端，有限递推使原变量各有有限极限，
+至少一格趋于零，故在这以前已越过指定幅度。若区间无上界，首格自身会越过该值。
+
+记 $z_n=(-1)^n w_n$。首行沿 $\lambda$ 求导，分子
+$p\exp(pu_0)-\sum_{j<d}(-1)^j m_j\exp(u_j)$
+至少为 $p[\exp(pu_0)-\sum_{j<d}m_j\exp(u_j)]$，故 $z_d\ge p\lambda$。
+其余各行由 $d$ 为偶数及~\eqref{eq:mass-secant} 的等式得到
+\[
+ z_{n+d}=A_n z_n+(A_n-p)z_{n-1}\ge p z_n.
+\]
+这里每个 $A_n$ 存在，因为有限递推产生的正末项已蕴含 $g_n>0$。
+由此各 $z_n$ 都为正，最大差在末窗达到，且 $\sum_{j\le dm+d-1}|w_j|=O(\log m)$。
+基准满足 $0\le u_{th}-u_*\le th$，故两份前缀相对 $u_*$ 的绝对偏差之和分别为 $O(\log m)$。
+
+先确认这对数据确实可延拓。夹逼 $th\le u_{th}\le th+u_*$ 及背景的 $O(\log m)$ 界，
+给出基准最后 $dm-1,\ldots,dm+d-1$ 处的间隙至少为 $K c_{p,d}\log m-O(\log m)$。
+扰动至多再损失 $2\log m$。选 $K$ 足够大，使两份数据的这些间隙均大于 $2\log m$。
+间隙递推为
+\[
+ g_{n+d}=p g_n+\ell(g_n)-\ell(g_{n-1})
+                  +\log(m_{n+d-1}/m_{n+d}).
+\]
+对 $g_n\ge2\log m$，大的 $m$ 保证 $(p-1)g_n+\ell(g_n)\ge\log W$。
+故新的间隙仍至少为 $g_n$。归纳得到无限正解，差分连同首行还原每个前缀和方程。
+两解在相同余数链上回算时，$-\log m_{n+d}$ 逐项抵消，且 $|\ell(g)|=O(m^{-2p})$。
+用定理~\ref{thm:classification} 提取边界得到
+\begin{equation}
+ p^m\norm{H-G}_\infty=\log m+O(m^{-2p}).
+ \label{eq:mass-realization}
+\end{equation}
+
+对一份解的偏差 $\delta=u-u_*$，恒有 $\log(Q_n/Q_n^*)=\delta_{n+d}-p\delta_n$。
+此外，导数的第二个系数是 $(p/Q_n)\ee^{-p g_n}$。
+由于两种导数沿线段都介于端点值之间，存在非负 $e_n$ 使
+\[
+ A_n\ge \ee^{-e_n} A_n^*,\qquad
+ A_n-p\ge \ee^{-e_n}(A_n^*-p),\qquad
+ \sum_{1\le n<dm}e_n=O(\log m).
+\]
+可取 $e_n$ 为 $C_p$ 乘两份前缀在 $n-1,n,n+d$ 的绝对偏差之和。
+因符号校正后的转移逐项非负，且初态 $(z_0,\ldots,z_d)\ge\lambda\one$，
+矩阵乘积给 $\log m\ge\lambda\exp(D(m)-C\log m)$。
+固定观测窗误差于是至多为 $\exp[-D(m)+C'\log m]$。
+
+对给定的大 $Y$，取第一个充分大的 $m$ 使 $D(m)-C'\log m\ge Y$。
+由已证增量界，$D(m)=Y+O(\log m)$。式~\eqref{eq:mass-realization}
+使 $L_\Omega\le m-\log_p\log m+O(1)$。
+另一方面，对逼近 $\Omega_B(\epsilon)$ 的参数差用上侧不等式，并用 $D$ 在充分大时递增，
+得到 $Y\le D(\lfloor L_\Omega+\log_p\log L_\Omega\rfloor)+O(\log L_\Omega)$。
+两侧合并（$D(k)\sim k\log k$ 先给 $L_\Omega\sim m$），再次用增量界即得结论。
+\end{proof}
+
+\subsection{不等长的两个周期块}
+
+\begin{theorem}[周期二秩的对数平方项]
+\label{thm:period-two-mass}
+取 $d=2$、$m_{2k}=a<m_{2k+1}=b'$，记 $c=a+b'$、$q=p-1$、$s=1/q$，
+\[
+ \kappa=\frac{qc}{a},\qquad
+ \eta=s\!\left(1+\frac{a^2+(b')^2}{2c^2}\right).
+\]
+则在同一双点反演问题中，写 $L=L_\Omega$，有
+\begin{equation}
+ Y=L[\log(\kappa L)-1]+\frac{\eta}{2}(\log L)^2
+       +\frac{\log L\log\log L}{\log p}+O(\log L).
+ \label{eq:period-two-mass}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+在相距有限的格上，由 $U_n\asymp n$ 及局部和式，有
+$S^*_{n+2}/S_n^*=1+c/U_n+O(n^{-2})$。
+具体地，先由 $X_{*,n+j}\asymp n^s$ 得该比为 $1+O(1/n)$，
+再用 $X_{*,n+j}=(S^*_{n+j+2})^\beta=(S_n^*)^\beta[1+O(1/n)]$ 改进。
+对 $1-(1-m_nX_{*,n}/S_n^*)^r$ 展开得到
+\[
+ U_n-U_{n-1}=r m_n+
+     \frac{r\beta}{U_n}\left(cm_n+\frac{m_n^2}{2}\right)+O(n^{-2}).
+\]
+一次求和给 $U_n=r\sum_{j\le n}m_j+O(\log n)$。
+代回分母，利用周期零均值序列的调和和有界，再求和得
+\[
+ U_n=r\sum_{j\le n}m_j+\gamma\log n+O(1),\qquad
+ \gamma=\beta\left(c+\frac{a^2+(b')^2}{2c}\right).
+\]
+同一局部比值给 $S_n^*/X_{*,n}=U_n-\beta c+O(1/n)$。因此
+\[
+ A_{2k}^*=\kappa k+(p\gamma/a)\log k+O(1),\qquad
+ A_{2k+1}^*/A_{2k}^*=a/b'+O(1/k).
+\]
+后一个误差利用 $U_{2k+3}-U_{2k+2}=O(1)$ 得到。
+
+取 $(z_{2k},z_{2k+1},z_{2k-1})$ 为状态。两步背景矩阵除以 $A_{2k}^*$ 后为
+\[
+ \begin{pmatrix}1&0&1\\ t_0&t_0&0\\0&0&0\end{pmatrix}
+                  +O(1/k),\qquad t_0=a/b'\in(0,1).
+\]
+主矩阵具有三个相异的特征值 $1,t_0,0$，在其特征基的最大范数中算子范数为 $1$，
+故归一化乘积增长至多为 $m^{O(1)}$。对全正初值，
+$z_{2k+2}\ge A_{2k}^*z_{2k}$ 又给出逐块下界。于是
+\[
+ D(m)=\sum_{k=1}^{m-1}\log A_{2k}^*+O(\log m)
+ =m[\log(\kappa m)-1]+\frac{\gamma}{2rc}(\log m)^2+O(\log m).
+\]
+这里 $\gamma/(rc)=\eta$。将 $m=\lfloor L+\log_p\log L\rfloor$ 代入
+式~\eqref{eq:bounded-mass-inverse}，线性主式的导数为 $\log(\kappa L)$，即得~\eqref{eq:period-two-mass}。
+\end{proof}
+
+若 $a=b'$，置 $X_n=a^sY_n$，商方程恰化为固定步宽 $2$ 的方程。
+因此式~\eqref{eq:inverse-modulus} 给出非零的 $\sqrt L$ 项。
+取 $(a,b')=(1,3)$ 与 $(2,2)$，两图的物理步宽都非恒定，都有两个逃逸轨道类，
+物理端点每两商格前进 $4$ 个下标。第一张图的次线性首项为对数平方，第二张为平方根。
+
+\subsection{周期质量的唯一最小块}
+
+\begin{theorem}[周期质量与简单主特征值]
+\label{thm:period-mass-simple}
+设 $d\ge2$，$m_{n+d}=m_n$，且一个周期中最小质量 $a$ 只出现一次。
+置 $c=\sum_{r=0}^{d-1}m_r$、
+$\kappa=(p-1)c/a$ 及 $\eta=(p-1)^{-1}[1+\sum_{r=0}^{d-1}m_r^2/(2c^2)]$。
+对任意固定的连续 $d$ 个商格观测，式~\eqref{eq:period-two-mass} 成立，包括奇数 $d$。
+\end{theorem}
+
+\begin{proof}
+从最小质量的余数处开始组成 $d$ 格窗，保留这之前的全部行及其前缀质量。
+对同一观测，移相只置换轮廓向量并使跨过周期末端的坐标乘 $p$，故新旧 $L_\Omega$ 相差 $O(1)$，
+在结论中只产生 $O(\log L_\Omega)$。以下省去这个固定下标偏移，把窗首记为 $dk$。
+因每连续 $d$ 个质量的和均为 $c$，上一证明的 $U_n$ 增量展开与两次求和给出
+\[
+ U_n=(1-\beta)\sum_{j\le n}m_j+\gamma\log n+O(1),\qquad
+ \gamma=\beta\left(c+\frac{\sum_{r<d}m_r^2}{2c}\right).
+\]
+写 $a_k=A_{dk}^*$、$b_r=a/m_r$。有
+$a_k=\kappa k+(p\gamma/a)\log k+O(1)$，
+$A_{dk+r}^*/a_k=b_r+O(1/k)$，后式利用相邻有限格上 $U$ 的差有界。
+因此 $G(m)=\sum_{1\le k<m}\log a_k$ 的展开是
+$m[\log(\kappa m)-1]+(\eta/2)(\log m)^2+O(\log m)$。
+
+将两份解的差写成块向量 $W_k=(w_{dk},\ldots,w_{dk+d-1},w_{dk-1})$，
+称最后一格为 $v_{\rm old}$。最小解处的线性化块矩阵除以 $a_k$ 得 $B+O(1/k)$，其中
+\[
+ (Bv)_0=v_0-v_{\rm old},\qquad
+ (Bv)_r=b_r(v_r-v_{r-1})\ (1\le r<d),\qquad (Bv)_{\rm old}=0.
+\]
+逐项取绝对值得 $|B|$。两者的特征值均是 $1,b_1,\ldots,b_{d-1},0$。
+其中 $1$ 单重，其余特征值均小于 $1$。在 $|B|$ 的主空间取绝对值范数，
+在不变余空间取一个使算子范数严格小于 $1$ 的等价范数，再取两者的最大值。
+背景的逐项绝对转移矩阵除以 $a_k$ 为 $|B|+O(1/k)$，故归一化乘积的范数至多为 $m^{O(1)}$。
+任意割线由~\eqref{eq:mass-secant} 逐项受该非负矩阵积支配，遂得全局前向放大上界
+$\exp[G(m)+O(\log m)]$。
+
+为证明下界，记 $J_k=[dk,dk+d-1]\cap\NN$。固定足够大的 $k_0$，
+取前证明的基准解 $u_{th}$、$t=K(\log m)p^{-m}$。
+在 $J_{k_0}$ 的首格加 $\lambda\ge0$，其余 $d-1$ 格取基准值，向左用有限 Dirichlet 方程，
+向右用原变量差分算至 $dm+d-1$。仍取最大对数差首次达到 $\log m$ 的 $\lambda$。
+正性区间有限时，前缀在右端有一格趋零，否则可由首格的 $\lambda$ 越过目标。
+两份前缀的对数差在 $dm$ 左侧满足 $w=\beta Qw$，$Q$ 是沿对数线段平均的随机行。
+停止于 $J_m$ 得 $\norm{w}_{J_k}\le p^{k-m}\norm{w}_{J_m}$（$k\le m$），故 $\norm{w}_{J_m}=\log m$。
+两份前缀相对背景的绝对偏差在 $J_k$ 内都至多为 $R_k=C(\log m)p^{k-m}$，
+因为基准偏差至多为 $th$。末端大间隙的正延拓及回算~\eqref{eq:mass-realization}
+只用这个幅度界与质量有界，故在这里同样成立。
+
+取 $K_m=m-\lceil C_0\log\log m\rceil$，$C_0>1/\log p$。
+由精确端点的 $Q_n=m_{n+d}\exp(u_{n+d}-p u_n)$
+及乘 $w_{n-1}$ 的导数系数的绝对值 $(p/Q_n)\exp(-p g_n)$，
+实际有符号块转移除以 $a_k$ 在 $k_0\le k<K_m$ 上等于 $B+E_k$，其中
+\[
+ \norm{E_k}\le C(k^{-1}+R_{k+1})=e_k,\qquad \sum_{k_0\le k<K_m}e_k=O(\log m).
+\]
+这是因为两个割线系数分别介于其端点值之间，而实际端点的两个系数与背景对应系数的对数差均为 $O(R_{k+1})$。
+
+主左特征泛函恰为 $\ell_0(v)=v_0-v_{\rm old}$。初始窗只升一格，
+有限左部的折扣停止式给 $0\le w_{dk_0-1}\le\beta\lambda$，
+故 $\ell_0(W_{k_0})\ge(1-\beta)\lambda$。
+取主右特征向量 $v_*$ 使 $\ell_0(v_*)=1$，记
+$P=|\ell_0(v)|$、$U=\norm{v-\ell_0(v)v_*}$，
+其中余空间 $\ker\ell_0$ 的范数使背景算子范数至多 $\theta<1$。
+存在与 $m,k_0$ 无关的固定 $M_0$ 使初态满足 $U\le M_0 P$。归一化一步给
+\[
+ P'\ge P-C e_k(P+U),\qquad U'\le\theta U+C e_k(P+U).
+\]
+先取 $k_0$ 足够大，再取 $m$ 足够大，全部 $e_k$ 均小于保持上述锥所需的固定阈值。
+故恢复标量后，第 $K_m$ 块主分量至少为
+$\lambda\exp[-O(\log m)]\prod_{k_0\le k<K_m}a_k$。
+滞后格的绝对值至多为当前窗范数的 $\beta$ 倍，块范数可由当前窗读出。
+
+最后 $m-K_m$ 块用逆向的首达估计。由 $J_k$ 首次进入 $J_{k+1}$ 的最后一跳必从 $J_k$ 出发。
+对于这些行，背景落在 $J_{k+1}$ 的总质量为 $O(1/k)$。
+割线随机行是两端对数插值所得的归一化指数权重的积分，
+在所有相关坐标上两份解离背景均至多 $R_{k+1}$。
+故任一相关割线行落在下一窗的总质量至多 $C\exp(2R_{k+1})/k$。
+按最后一跳的时刻对折扣几何和求和，得到
+\[
+ \norm{w}_{J_k}\le C k^{-1}\exp(2R_{k+1})\norm{w}_{J_{k+1}}\qquad(K_m\le k<m).
+\]
+因 $a_k\asymp k$，该段相对于 $\prod_{K_m\le k<m}a_k$ 的总对数损失至多为
+$O(m-K_m+\sum_{K_m\le k<m}R_{k+1})=O(\log m)$。
+合并两段并用 $\norm{w}_{J_m}=\log m$，得固定观测误差至多为
+$\exp[-G(m)+O(\log m)]$。结合~\eqref{eq:mass-realization} 和全局上界，
+按定理~\ref{thm:bounded-mass-inverse} 的整数对齐论证即有
+$Y=G(\lfloor L_\Omega+\log_p\log L_\Omega\rfloor)+O(\log L_\Omega)$。
+代入 $G$ 的展开，便得所述三项。
+\end{proof}
+
+\subsection{单轨道类的双点逆与线性振荡}
+
+若 $1\le\ph(n)-n\le D$ 且只有一个逃逸轨道类，令 $h(0)=1$ 归一化唯一非零射线。
+给定非空有限观测集 $B$，令
+$\Omega_B(\epsilon)=\sup\{|s-t|:s,t\ge0,\ \norm{u_{sh}-u_{th}}_B\le\epsilon\}$，
+并记 $Y=\log(1/\epsilon)$、$L_\Omega=\log_p(1/\Omega_B(\epsilon))$。
+则 $\Omega_B$ 恰为 $t\mapsto(u_{th}-u_*)(\max B)$ 的标量逆。
+事实上 $t\mapsto u_{th}(j)$ 连续凸，因为 $b=0$ 且 $F^\ell(th)$ 逐坐标凸并趋于该解。
+参数差固定时，每格观测差在较小参数取零时同时最小，而 $u_{th}-u_*$ 随下标非降。
+该标量函数严格增加，因为严格有序的轮廓在足够晚的可达格上严格分开，严格性沿正权边传回。
+它又由 $u_{th}\ge th$ 而无界。
+
+令 $M=\lfloor L_\Omega\rfloor$，记 $Z_M$ 为定理~\ref{thm:variable-width} 中夹在两个全一向量间的矩阵乘积。
+直接在上述标量逆代入该定理，得到
+\[
+ Y=\sum_{k=1}^{M-1}\log[(p-1)(1+g_k)]-\log Z_M+O((\log M)^2).
+\]
+\begin{corollary}[单轨道类逆误差的线性项聚点]\label{cor:single-orbit-clusters}
+给定整数 $d_0\ge2$ 与 $0\le\alpha\le\gamma\le1$。
+存在非降的有界步宽图，原点端点轨道为 $g_k=d_0 k$，且恰有一个逃逸轨道类。
+对任意非空有限观测集 $B$，其双点逆模量满足
+\begin{equation}
+ \operatorname{Clust}_{\epsilon\downarrow0}
+ \frac{Y-L_\Omega\log L_\Omega}{L_\Omega}
+ =
+ [\,\log(d_0(p-1))-1-\gamma\log d_0,\ 
+    \log(d_0(p-1))-1-\alpha\log d_0\,].
+ \label{eq:single-orbit-clusters}
+\end{equation}
+\end{corollary}
+\begin{proof}
+在固定轨道 $g_k=d_0k$ 上使用定理~\ref{thm:variable-width} 后构造的整块层 $J$
+与平移层 $T$。每逢 $J$ 层，当层的全部端点轨道会合。
+取该节的阶段构造，使 $J$ 层占比的聚点集为 $[\alpha,\gamma]$。
+若 $\alpha=\gamma=0$，取编号为完全平方数的阶段为 $J$，其累计长度占比趋零。
+这样 $J$ 在所有情形下都能无限出现，故恰有一个逃逸轨道类。
+在上式代入路线率 $\log Z_M=b_M\log d_0+o(M)$ 与 Stirling 公式，
+其中 $b_M$ 是 $J$ 层数，得到 \eqref{eq:single-orbit-clusters} 的区间。
+标量逆连续且遍历小参数，故每个占比聚点都可由某个观测精度序列实现。
+\end{proof}
+

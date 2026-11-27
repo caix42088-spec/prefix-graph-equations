@@ -1,0 +1,136 @@
+\section{带权前缀方程}\label{sec:weighted}
+设 $\ph:\NN\to\NN$ 任意。每条允许边 $i\to j$（$0\le j\le\ph(i)$）给定有限正权 $a_{ij}$，
+方程为
+\[
+ x_i^p=\sum_{j\le\ph(i)}a_{ij}x_j,\qquad p>1.
+\]
+此处允许权重随两端变化。所有行都含权重为正的第零列，由此得到逐坐标的正下界。
+设 $b_0=a_{00}^{1/(p-1)}$、$b_i=(a_{i0}b_0)^{1/p}$，并令
+$d_{ij}=a_{ij}b_j/b_i^p$。任一正上解满足 $x_0\ge b_0$，再由第零列得 $x_i\ge b_i$。
+记 $u_i=\log(x_i/b_i)$，则 $u\ge0$，其迭代算子为
+\[
+  (F_a u)(i)=\beta\log\sum_{j\le\ph(i)}d_{ij}\ee^{u(j)},\qquad \beta=1/p.
+\]
+由于 $d_{i0}=1$，零为下解。
+
+\begin{theorem}[带权路径判据与最小解]\label{thm:weighted-entropy}
+每行取满支撑概率 $Q(i,\cdot)$。对从 $i$ 开始的有限合法路径 $v_0,\dots,v_L$，
+定义其代价为 $\sum_{s=0}^{L-1}\beta^{s+1}\log[d_{v_s,v_{s+1}}/Q(v_s,v_{s+1})]$，
+记上确界为 $W_Q(i)$，包含零步路径。
+方程有逐项有限正解当且仅当存在一个这样的 $Q$ 使所有 $W_Q(i)$ 有限。
+此时 $u_*=\lim_m F_a^m0$，且对于所有坐标同时有
+\[
+ u_*(i)=\min_{Q:\,W_Q\text{ 逐项有限}} W_Q(i).
+\]
+同一个 $Q_*(i,j)=d_{ij}\exp(u_*(j)-p u_*(i))$ 在所有坐标达到极小。
+\end{theorem}
+\begin{proof}
+若 $u$ 是真解，则 $Q_u(i,j)=d_{ij}\exp(u(j)-pu(i))$ 各行的和为 $1$。
+其路径代价望远镜消去中间项，所得为 $u(i)-\beta^L u(v_L)\le u(i)$。
+反过来，由路径拼接，
+$pW_Q(i)\ge W_Q(j)+\log[d_{ij}/Q(i,j)]$。取指数后求和得
+$\sum_j d_{ij}\ee^{W_Q(j)}\le\ee^{pW_Q(i)}$。
+因 $W_Q\ge0$，从零迭代得单增且逐项有界的列。每行有限，极限为最小解。
+它对所有可用的 $Q$ 满足 $u_*\le W_Q$。将上界构造用于 $u_*$ 得
+$W_{Q_*}\le u_*$，两侧合并即得同时达到的极小值。
+\end{proof}
+
+\begin{theorem}[任意正权的边界逆极限]\label{thm:weighted-inverse-limit}
+令 $M(N)=\max\{N,\max_{i\le N}\ph(i)\}$，$B_N=[N+1,M(N)]\cap\NN$。
+取严格递增的 $N_k$ 满足 $N_{k+1}\ge M(N_k)$。
+给定任意实边界向量 $z\in\mathbb R^{B_{N_k}}$，在 $[0,N_k]$ 固定边界求对数方程，
+有唯一的有限解 $U_k(z)$。定义
+$R_k(z)=U_{k+1}(z)|_{B_{N_k}}$。
+全部正解在逐点拓扑下同胚于
+\[
+ \{(z_k):\ z_k\in\mathbb R^{B_{N_k}},\ z_k=R_k(z_{k+1})\text{ 对所有 }k\}.
+\]
+空边界的向量空间取单点。
+\end{theorem}
+\begin{proof}
+在有限前缀内，固定所有出界项后，对数算子的上确界范数 Lipschitz 常数不超过 $\beta$。
+每个正权有限，因而算子在整个有限实空间有定义且是压缩，所以唯一的有限解存在。
+同一比较表明
+$\norm{U_k(z)-U_k(\tilde z)}_\infty\le\beta\norm{z-\tilde z}_\infty$。
+确实，对全体输入的误差取内、边界两者的最大值，再乘 $\beta$ 即控制行误差。
+若 $z_k=R_k(z_{k+1})$，两个相邻有限解在 $[0,N_k]$ 一致，
+因为后一有限解满足同一个给定边界的压缩问题。对所有 $k$ 拼接得到真解。
+反之全解限制到各边界显然相容，并由有限问题的唯一性恢复。
+正向由投影连续，逆向每个坐标由某有限 $U_k$ 连续恢复。
+\end{proof}
+
+\begin{theorem}[列权下的秩判据与显式分类]\label{thm:column-weights}
+设 $\ph$ 非降且 $a_{ij}=a_j$，其中 $\inf_j a_j>0$。
+定义尾秩 $R_i^a(j)=\sum_{\ell=j}^{\ph(i)}a_\ell$，并对从 $i$ 出发的
+合法路径 $v_0,\ldots,v_L$ 取
+\[
+ R^a(v)=\sum_{k=1}^L\beta^k\log R_{v_{k-1}}^a(v_k),
+ \qquad V_a(i)=\sup_{v_0=i}R^a(v).
+\]
+零步路径的得分为 $0$。
+方程有正解当且仅当 $V_a$ 逐项有限。
+可解时，相对端点轮廓
+$h(i)=\lim_k\beta^k\log[(x/x_*)(\ph^k(i))]$
+给出定理~\ref{thm:classification} 的保序同胚。
+
+对定量界，固定任意归一化尺度 $0<c\le\inf_j a_j$，置
+\[
+ \tilde a_j=a_j/c\ge1,\qquad
+ \tilde u_*=\log(c^{-1/(p-1)}x_*),\qquad
+ \widetilde V=V_{\tilde a}.
+\]
+则存在仅依赖 $p$ 的常数 $C_p$，使
+\begin{equation}
+ 0\le \tilde u_*(i)-\widetilde V(i)
+ \le\frac{p}{p^2-1}\log(1+\widetilde V(i))+C_p .
+ \label{eq:normalized-column-gap}
+\end{equation}
+其中 $p/(p^2-1)$ 是最佳统一前导系数。特别地，原列权满足 $a_j\ge1$ 时
+可取 $c=1$，用原对数解与原尾秩直接估计。
+\end{theorem}
+\begin{proof}
+令 $x=c^{1/(p-1)}\tilde x$，则 $\tilde x$ 满足以 $\tilde a$ 为列权的方程。
+记 $\tilde u=\log\tilde x$。
+记 $C=\log c/(p-1)$。对每条长度为 $L$ 的合法路径 $v$，原权与归一化路径
+得分之差为
+\[
+ R^a(v)-R^{\tilde a}(v)=\log c\sum_{k=1}^{L}\beta^k=C(1-\beta^L).
+\]
+两种路径值同时逐项有限。下文用归一化变量，令
+$(F_{\tilde a}v)(i)=\beta\log\sum_{j\le\ph(i)}\tilde a_j\ee^{v(j)}$。
+归一化正解非降，各项至少为 $1$，故每条边有
+$p\tilde u(i)\ge\tilde u(j)+\log R_i^{\tilde a}(j)$。
+沿路径给 $\widetilde V\le\tilde u$，得到必要性。
+为证充分性，取 $q>1$，在端点为 $m$ 的一行内记 $R_j=R_i^{\tilde a}(j)$。
+对 $j<m$ 有 $\tilde a_jR_j^{-q}\le\int_{R_{j+1}}^{R_j}t^{-q}\,\dd t$。
+由于 $R_m=\tilde a_m\ge1$，末项 $\tilde a_m^{1-q}\le1$，
+故 $\sum_{j\le m}\tilde a_jR_j^{-q}\le1+(q-1)^{-1}$。
+结合路径拼接，$q\widetilde V+\log[1+(q-1)^{-1}]/(p-1)$ 是上解。
+从零单调迭代得到最小对数解 $\tilde u_*$。
+
+为得到 \eqref{eq:normalized-column-gap}，置 $Y_j=\ee^{\widetilde V(j)}$。
+归一化尾秩至少为 $1$，故在路径递推中，零步得分已被一步续接的最大值控制，
+给出 $Y_i^p=\max_{j\le\ph(i)}R_i^{\tilde a}(j)Y_j$。
+因 $\ph$ 非降，右端随 $i$ 非降，故 $Y$ 非降。
+在引理~\ref{lem:prefix-box} 中改用
+$S(n)=\sum_{j\le n}\tilde a_jY_j$、
+$M(n)=\max_{j\le n}Y_j\sum_{\ell=j}^n\tilde a_\ell$。
+箱首处用总权代替点数，每箱质量仍至多 $2M(n)$，且 $M(n)\ge n+1$。
+沿原证明得到相同的 $12(K+1)$。外行按 $p\log_2Y_j$ 分箱时，质量也只需以总权代替点数，
+所以两步上解估计适用，常数只依赖 $p$。系数的锐性由定理~\ref{thm:sharp-path-gap}
+的单位权子类给出。
+
+分类中，$\exp[p(F_{\tilde a}v-F_{\tilde a}w)]$ 是 $e^{v-w}$ 的加权前缀平均，
+权为 $\tilde a_j e^{w_j}$，故保持相对差的非降性。
+由 $\tilde a_j\ge1$，沿任意合法路径，折扣后的 $\tilde u$ 单调下降，
+且由端点轨道支配，给出路径刚性。记 $b=g_{\tilde u_*}$，在
+$F_{\tilde a}(b+h)$ 保留端点项得下解，在 $F_{\tilde a}(\tilde u_*+h)$ 中用
+$h(j)\le ph(i)$ 得上解。由此按定理~\ref{thm:classification} 得到双向迭代、
+提取误差及逐点连续性。原变量的对数只比 $\tilde u$ 多常数 $C$，
+解与最小解的对数差相同。把归一化的重建结果加回 $C$ 即得原问题的对数解。
+\end{proof}
+
+量化式 \eqref{eq:normalized-column-gap} 的归一化不可省略。
+例如取 $p=2$、$\ph(i)=0$、$a_j=c=\ee^{-10}$，唯一正解恒为 $x_i=c$。
+按含零步路径的定义，原路径值 $V_a(i)=0$，此时 $\log x_*(i)-V_a(i)=-10$。
+缩放后 $\tilde u_*=\widetilde V=0$。

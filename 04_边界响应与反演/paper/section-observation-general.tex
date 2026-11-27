@@ -1,0 +1,269 @@
+\section{一般前缀图上的坐标观测}
+\label{sec:general-observation}
+
+本节假定正解存在。称固定下标集 $S\subseteq\NN$ 识别一族解，是指两解在
+$S$ 上逐点相等即在全域相等。可观测 $x(i)$ 或 $u(i)=\log x(i)$，两者的
+识别集相同。下面的误差估计均使用对数观测，向量范数取最大范数。
+
+\begin{proposition}[深层截面与逃逸类数]
+\label{prop:section-width}
+设 $a$ 逃逸，$g_m=\ph^m(a)$，$D_m=[g_m,g_{m+1}]\cap\NN$。逃逸轨道类数 $d$
+满足
+\[
+ r_m=\lim_{k\to\infty}\bigl(|\ph^k(D_m)|-1\bigr),\qquad
+ r_m\le r_{m+1},\qquad d=\sup_m r_m .
+\]
+每个内层极限在有限步后稳定。若 $d<\infty$，则所有充分晚的 $r_m$ 均等于 $d$。
+并且 $d\le\liminf_{n\to\infty}(\ph(n)-n)$，右端允许为无穷。
+\end{proposition}
+\begin{proof}
+在 $D_m$ 上把同步迭代后相等的点等同。等价类是有序的连续块。因 $D_m$ 有限，
+所有能会合的点对在某一共同的有限时刻前已会合；稳定的像点数恰为块数。
+在定理~\ref{thm:classification} 的同步直极限中，这些块落在
+$[\sigma^m[a,0],\sigma^{m+1}[a,0]]$ 内。两端相差一次平移。
+除这对端点外，闭区间内没有不同的两点能互为平移。因此 $r_m$ 是 $D_m$ 实现的异步类数。
+映射 $\ph$ 把已实现的类保留到 $D_{m+1}$。反之，写 $A=[a,0]$。
+对半开截面 $[A,\sigma A)$ 的任意内点 $z=[i,k]$，当 $m\ge k$ 时
+$\sigma^m z=[\ph^{m-k}(i),0]$。有序性给
+$g_m<\ph^{m-k}(i)<g_{m+1}$；截面首点由 $g_m$ 实现。
+故每个类终能出现，且任何有限组类在同一晚层出现。
+
+再从任意 $s$ 个不同的逃逸类各取一条端点轨迹。对大于所有起点的门槛 $n$，
+每条轨迹首次达到 $\ge n$ 时都落在 $[n,\ph(n-1)]$ 中，因为前一步至多为 $n-1$。
+不同轨迹在此取到不同下标。故所有充分大的 $n$ 均有
+$s\le\ph(n-1)-(n-1)$。对 $s$ 取上确界即得。
+\end{proof}
+
+\begin{proposition}[全体解上的基数界]
+\label{prop:general-observation-count}
+$d=0$ 时空集已足够。$d=1$ 时最少一个坐标，单个坐标识别全部解当且仅当它逃逸。
+$1<d<\infty$ 时任何识别集至少有 $d$ 个坐标。
+$d=\infty$ 时最少可数无穷个，而且识别集可以任意稀疏。
+\end{proposition}
+\begin{proof}
+$d=0$ 的断言来自唯一性。若 $d=1$，两份不同的轮廓严格有序，
+定理~\ref{thm:classification} 给出相应解的逐点次序。若在一个逃逸坐标相等，
+该行所有项的非负差之和为零，故其全部后继相等。逐边传播覆盖全部自然数。
+若端点轨道有界，其可达集合有限且闭于后继；该集合上的对数方程有压缩率
+$\beta<1$，故此坐标在全部解上取同一值。
+
+有限 $d$ 的参数锥有非空 $d$ 维内部，坐标观测在此连续，区域不变性给出下界。
+无限 $d$ 时固定尺度截面中含任意有限维单形，同一论证排除任意有限识别集。
+为得上界，从各类各选一个 $a_j$，让 $j_m$ 遍历这些编号且每个无限次出现。
+对任意预设门槛 $T_m$，逐次选取 $k_m\ge m$ 使
+$n_m=\ph^{k_m}(a_{j_m})>\max\{T_m,n_{m-1}\}$（首步忽略 $n_{m-1}$）。
+两解若在所有 $n_m$ 相等，沿每个固定 $j$ 的子列用
+\eqref{eq:reconstruction} 抽取得 $h(a_j)$ 相等，故两解相等。
+\end{proof}
+
+上证的等号传播不依赖类数。因此在任意由轮廓逐项次序全序排列的解族中，
+任一逃逸坐标都可单独识别，特别是从锥顶起的整条非零射线。
+
+\begin{proposition}[位置界与有限查询选点的不可能性]
+\label{prop:observation-delayed-split}
+任给 $d\ge2$ 和有限 $N$，有可解的非降图具有恰 $d$ 个逃逸类，但即使
+观测整个 $[0,N]\cap\NN$，仍有不同正解完全符合这些数据。
+更强地，即使事先告知 $d$、$\ph(n)\le n+d$ 及 $\ph$ 终于等于
+$n+d$，也不存在总能由有限次查询 $\ph(n)$ 选出一个有限识别集的算法。
+\end{proposition}
+\begin{proof}
+给定 $M\ge N$，置 $q=M+d$，令
+\[
+ \ph_M(n)=
+ \begin{cases}q,&M<n<q,\\ n+d,&\text{其余下标}.\end{cases}
+\]
+此映射非降。所有轨道进入固定步宽尾段，故恰有 $d$ 类；
+又 $\ph_M^k(n)\le n+kd$，端点级数可和，图可解。
+对 $n<q$ 有 $\ph_M(n)\le q$。固定单个边界值 $u(q)$ 后，
+$[0,q)$ 上的有限对数方程是压缩映射，整段值随之唯一确定。
+$d$ 维参数内部不能由连续的单个读数 $u(q)$ 识别，故其左侧任何观测也不能。
+
+若有上述选点算法，在 $\ph_0^{\rm ref}(n)=n+d$ 上运行至停机。令 $M$
+大于全部查询下标及输出的全部观测下标。$\ph_M$ 与参考图在所有查询上一致，
+满足同一组先验条件，故算法输出相同，而这个输出已被前一段排除。
+每个构造出来的图在充分晚处都存在仅有 $d$ 项的识别集。
+\end{proof}
+
+设 $1\le d<\infty$。在命题~\ref{prop:section-width} 的一个全截面层选择
+$s_1=g_m<s_2<\cdots<s_d<g_{m+1}$，每个直极限相位取一个实际代表。
+用 $H_j=h(s_j)$ 记参数，则其精确值域是
+\[
+ C=\{0\le H_1\le\cdots\le H_d\le pH_1\}.
+\]
+记 $u_H$ 为对应解，$u_*$ 为最小解的对数，定义
+\begin{align}
+ S_k&=\{\ph^k(s_j):1\le j\le d\},\notag\\
+ E_{k,j}(H)&=\beta^k(u_H-u_*)(\ph^k(s_j)),&
+ \epsilon_k&=\max_{1\le j\le d}
+       \{\beta^k u_*(\ph^k(s_j))-b(s_j)\}.
+ \label{eq:general-observation-readout}
+\end{align}
+不同相位的代表在同步迭代下始终互异，故各 $S_k$ 都恰有 $d$ 项。
+
+\begin{theorem}[全锥分辨率与远离锥壁时的最少精确观测]
+\label{thm:general-observation-interior}
+有 $\epsilon_k\downarrow0$，且对任意 $H,G\in C$，
+\begin{equation}
+ \bigl\|(E_k(H)-E_k(G))-(H-G)\bigr\|_\infty\le\epsilon_k .
+ \label{eq:observation-absolute-resolution}
+\end{equation}
+特别地，在全锥上，$S_k$ 观测相同的两组参数相距至多 $\epsilon_k$。
+给定 $r>0$，令
+$C_r=\{H:H+[-r,r]^d\subseteq C\}$。对 $H,G\in C_r$ 更有
+\begin{equation}
+ \bigl\|(E_k(H)-E_k(G))-(H-G)\bigr\|_\infty
+       \le\frac{\epsilon_k}{r}\|H-G\|_\infty .
+ \label{eq:observation-interior-resolution}
+\end{equation}
+一旦 $\epsilon_k<r$，观测 $S_k$ 在整个 $C_r$ 上精确识别参数，并以
+$1-\epsilon_k/r$ 和 $1+\epsilon_k/r$ 为双侧 Lipschitz 界（对归一化读数 $E_k$）。
+此族上所需固定坐标的最少数目为 $d$。
+\end{theorem}
+\begin{proof}
+由 \eqref{eq:readout}，各 $e_{k,j}(H)=E_{k,j}(H)-H_j$ 均落在
+$[-\epsilon_k,0]$ 内。由 $b$ 的定义及端点折扣的单调性，$\epsilon_k\downarrow0$。
+同一区间内两个误差之差至多 $\epsilon_k$，得到 \eqref{eq:observation-absolute-resolution}。
+
+对任意原下标，$h$ 均为 $H$ 的线性函数；在有界轨道上此函数为零。
+对数和指数函数 $v\mapsto\log\sum_j\exp v_j$ 联合凸且逐坐标非降。
+从 $b+h$ 迭代并逐点取极限，得 $u_H(i)$ 关于 $H$ 凸。
+因此除去仿射项后 $e_{k,j}$ 仍凸。取 $H\ne G$，置
+$L=\|G-H\|_\infty$、$v=(G-H)/L$。从 $H-rv$ 到 $G+rv$
+的整段都在 $C$ 中。直线上凸函数的割线斜率非降，且函数总振幅至多
+$\epsilon_k$，故 $H$ 至 $G$ 的斜率介于 $-\epsilon_k/r$ 与
+$\epsilon_k/r$。逐坐标合并得 \eqref{eq:observation-interior-resolution}。
+$C$ 有严格内点，将其作足够大的正倍伸缩可使 $C_r$ 含开球，
+从而区域不变性仍给出 $d$ 的下界。
+\end{proof}
+
+上述割线证明也适用于 $C$ 的任意正维面 $L$，把立方体改为其仿射包中的
+最大范数球。若 $s=\dim L$，可在面上选择 $s$ 个坐标使它们的最大范数
+等于全向量的最大范数。具体地，把面上被强制相等的相邻分量分组，每组取一个；
+若 $H_d=pH_1$ 也被强制，则取末组并删去首组，因为首组分量等于末组的
+$1/p$。故对距该面相对边界至少 $r$ 的全族，$\epsilon_k<r$ 时仅需这
+$s$ 个代表的第 $k$ 次迭代，且 $s$ 也为最少数。
+这里 $k$ 的条件取决于该图的背景误差 \eqref{eq:general-observation-readout}。
+
+\begin{theorem}[块端点恒定时的最优观测]
+\label{thm:general-observation-blocks}
+把某个尾段依次分成非空有限区间 $C_0,C_1,\ldots$。设有整数 $d\ge1$，
+使每个块 $C_k$ 的端点恒等于 $C_{k+d}$ 中的某个 $t_k$。
+任取从 $C_m$ 开始的 $d$ 个连续块，其中 $m\ge1$。每块任选一个原坐标，
+所得 $d$ 项便识别全体解，且 $d$ 最少。
+\end{theorem}
+\begin{proof}
+块 $C_k$ 内各行右端相同，各正解在该块上常值，记为 $y_k$。
+不同剩余类 $k\bmod d$ 的轨道永不相遇，相同剩余类的点经适当步数后会合，
+而每个逃逸起点都进入该尾段，故逃逸类数恰为 $d$。写
+$M_j=|C_j|$，$c_k=|\{i\in C_{k+d}:i\le t_k\}|\ge1$。
+已知 $d$ 项便知道这 $d$ 个整块。在 $C_m$ 以前，所有行的后继
+至多到 $t_{m-1}\in C_{m+d-1}$；固定观测块，对有限左区间迭代
+对数方程，其压缩率为 $\beta$，因而左边全部确定。相邻两行相减给出
+\[
+ c_k y_{k+d}
+  =y_k^p-y_{k-1}^p-(M_{k+d-1}-c_{k-1})\,y_{k+d-1}
+       \qquad(k\ge m).
+\]
+从 $k=m$ 起顺序恢复所有右块。命题~\ref{prop:general-observation-count}
+给出最优性。
+\end{proof}
+
+此定理容许块长无界。例如 $\ph(2k)=\ph(2k+1)=2k+4$ 时有两个
+逃逸类，两个连续块各取一处足够，尽管最小原切宽 $\min_n(\ph(n)-n)=3$。
+若原图在尾段严格递增且 $1\le d<\infty$，则每个充分晚的 $D_m$ 都无同步合并。
+命题~\ref{prop:section-width} 遂给 $g_{m+1}-g_m=d$。整数映射在
+$[g_m,g_{m+1}]$ 上严格递增，两端像之差也是 $d$，所以该段每一步增量
+恰为 $1$，即 $\ph(n)=n+d$ 终于成立。单点块即覆盖此情形。
+
+\begin{theorem}[奇数个逃逸类与反复出现的最小宽度]
+\label{thm:observation-odd-cuts}
+设非降前缀图有正解，其逃逸轨道类数 $d$ 是有限奇数，且
+$\liminf_{i\to\infty}(\ph(i)-i)=d$。
+对任意充分晚的 $m$，若 $\ph(m-1)=m+d-1$，则固定观测窗
+$[m,m+d-1]\cap\NN$ 识别全体解，故其基数最优。
+\end{theorem}
+\begin{proof}
+从 $d$ 个类各取一条逃逸端点轨迹，选 $m$ 大于全部起点。每条轨迹
+首次达到 $\ge m$ 时必落入 $[m,m+d-1]$；这 $d$ 个进入点互异，恰好覆盖该窗。
+同理，对任意 $n\ge m+d$ 且 $\ph(n-1)=n+d-1$，这 $d$ 条轨迹从左窗
+出发继续走到右窗，恰抵达右窗的全部下标，途中始终不相交。
+
+设两正解在左窗相同，记原坐标差为 $f_j=x_j-y_j$。有限左区间的
+对数 Dirichlet 压缩给出 $f_j=0$ 对 $j<m$ 成立。取正割线系数
+$A_i=(x_i^p-y_i^p)/(x_i-y_i)$，在 $x_i=y_i$ 时取 $p x_i^{p-1}$。
+对行 $i=m,\ldots,n-1$，只剩列 $j=m+d,\ldots,n+d-1$ 有待确定。
+二者同为 $n-m$ 项，差方程写成 $L f=0$，其中
+\[
+ L_{ij}=\one_{\{j\le\ph(i)\}}-A_i\one_{\{i=j\}}.
+\]
+按取自第二项的指标集 $I\subseteq[m+d,n-1]\cap\NN$ 展开行列式。
+同一物理下标在行序和列序中相差 $d$ 个位置，故相应项为
+$(-1)^{(d+1)|I|}\prod_{i\in I}A_i$ 乘删去 $I$ 后的前缀矩阵子式。
+有序前缀矩阵每个方形子式均为 $0$ 或 $1$：将每行减去它的前一行，
+所得各行的支集是互不相交且顺序排列的区间，行列式非零时对角全为 $1$。
+因 $d$ 为奇数，展开中各项均非负。
+
+令 $P$ 为上述 $d$ 条有限端点路径上所有尚未到达右窗的顶点集合。
+取 $I=([m,n-1]\cap\NN)\setminus P$；左窗全在 $P$ 中，故此选择合法。
+剩余列恰是每个 $i\in P$ 的后继 $\ph(i)$：
+左窗内的路径起点从列中排除，窗间的路径内点及右窗的终点全部计入。
+这些后继两两互异。按序排列后，其相应前缀子式是对角为 $1$ 的下三角矩阵。
+该项严格正，故 $\det L>0$，所有待定差为零。
+整数值的下极限假设提供任意远的上述 $n$，从而 $f$ 处处为零。
+\end{proof}
+
+\begin{theorem}[任意奇偶下的有界间隔窄窗]
+\label{thm:observation-frequent-cuts}
+设非降前缀图有正解，其逃逸轨道类数满足 $1\le d<\infty$。
+若宽度 $\ph(m-1)-m+1=d$ 的门槛有无穷多，
+且相邻此类门槛之间的距离有界，则任意充分晚的此类窗都是含 $d$ 项的全局最优观测集。
+\end{theorem}
+\begin{proof}
+定理~\ref{thm:classification} 中的有序直极限由长为 $d$ 的有限截面及其
+平移组成，可用整数编号，使 $\sigma$ 加 $d$。命题~\ref{prop:section-width}
+表明，从某层起，每个这样的编号都由实际下标实现。故尾部下标按同步会合
+分成依次非空的有限连续块 $D_r$，写 $\ell_r=\min D_r$，有
+$\ph(D_r)\subseteq D_{r+d}$。置 $\psi(j)=\min\{i:\ph(i)\ge j\}$，则
+$\psi(\ell_{r+d})=\ell_r$ 对所有充分晚的 $r$ 成立，因为前一块的像
+止于 $\ell_{r+d}$ 左侧，当前块的像全部达到该门槛。
+每个充分晚的窄窗 $[m,m+d-1]$ 含来自 $d$ 条不同逃逸轨迹的点，所以
+依次来自 $d$ 个连续块。又 $\ph(m-1)=m+d-1$ 属于这组块的末块，
+故 $m-1$ 属于首块的前一块，窗中每格都是相应块的首点。
+
+取不重叠的两个此类窗，起点为 $m,n$，沿用前一定理的差矩阵 $L$。
+对于行列式中任一个非零项，设其所取对角指标为 $I$，令
+$b_1<\cdots<b_t$ 为两窗及窗间没有被 $I$ 删去的全部格。两窗分占前后
+各 $d$ 格；余下的行与列分别是删去最后 $d$ 格与删去最前 $d$ 格的序列。
+相应前缀子式非零给出 $b_{j+d}\le\ph(b_j)$，即
+$b_j\ge\psi(b_{j+d})$。取窗间只保留块首的序列
+$b_1^*<\cdots<b_{t_*}^*$，记其对角指标集为 $I_*$。因
+$\psi(b_{j+d}^*)=b_j^*$，对应的子式下三角且对角为 $1$，该项确实出现。
+从共同的右窗倒推，任一序列从右数第 $h$ 格均不早于块首序列的相应格
+（当两者均存在）。若 $t<t_*$，上述不等式要求首格 $m$ 不小于
+一个大于 $m$ 的块首，矛盾。因此 $t\ge t_*$，且每个后缀中
+所保留的格数不少于块首序列。取补得 $I_*$ 在每个后缀中的个数均不少于 $I$。
+
+实际割线 $A_i=p\int_0^1((1-s)x_i+s y_i)^{p-1}\,ds$ 关于 $i$ 非降。
+又 $x_m^p,y_m^p\ge1+\ph(m)$，所以
+$A_m\ge p(1+\ph(m))^{(p-1)/p}\to\infty$。
+在每个后缀中比较个数，便可从大下标往小下标将 $I$ 中的各项
+配到 $I_*$ 中不小于它的各项；
+若 $|I|<|I_*|$，得到
+$\prod_{i\in I} A_i\le A_m^{-1}\prod_{i\in I_*} A_i$。
+最高次数的各项具有同一符号。令 $L_0$ 为两窗起点差的一个上界，
+总项数至多 $2^{L_0}$，所以 $A_m>2^{L_0}$ 时低次项的绝对值总和
+严格小于已给出的一个最高次项，从而 $\det L\ne0$。
+由门槛间隔有界，可从任一充分晚的窄窗出发，逐次选取第一个与当前窗
+不重叠的后续窄窗，得到一个固定的间隔上界 $L_0$。逐段传递零差即得结论。
+\end{proof}
+
+门槛宽度的下极限可以严格大于逃逸轨道类数。
+例如 $\ph(3k)=\ph(3k+1)=3k+4$、$\ph(3k+2)=3k+5$ 时，
+步宽循环取 $4,3,3$，而余数 $0$ 与 $1$ 同步会合，余数 $2$ 单独成类。
+此图只有两个逃逸轨道类。把宽度 $3$ 代入定理~\ref{thm:observation-odd-cuts} 的割线矩阵，
+对 $m=3k+3$，最前两行在所有待定列上相同，行列式为零。
+
+对一般非降图，\eqref{eq:observation-absolute-resolution} 对任意有限 $k$
+给出绝对分辨率，\eqref{eq:observation-interior-resolution} 则给出远离锥壁时
+的精确识别。若仅知 $1<d<\infty$，对包含所有面与锥顶的全体参数，
+是否始终存在 $d$ 个一次选定的精确识别坐标，仍待证明。

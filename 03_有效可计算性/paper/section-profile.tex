@@ -1,0 +1,45 @@
+\subsection{相对端点轮廓}
+
+\begin{theorem}[相对端点轮廓]\label{thm:classification}
+假定有正解。对每个对数解 \(u\)，极限
+\(g_u(i)=\lim_k\beta^k u(\ph^k(i))\) 存在，且 \(b=g_{u_*}\)。
+该解的相对轮廓 \(h=g_u-b\) 属于
+\[
+ \mathcal H=\{h:\NN\to[0,\infty): h\text{ 非降且 }h\circ\ph=ph\}.
+\]
+在逐点拓扑下，\(u\mapsto h\) 是从对数解空间到 \(\mathcal H\) 的保序同胚。
+对应关系和误差估计为
+\begin{align}
+ h(i)&=\lim_{k\to\infty}\beta^k(u-u_*)(\ph^k(i)),\notag\\
+ F^k(b+h)&\uparrow u_h,\qquad
+ F^k(u_*+h)\downarrow u_h, \label{eq:reconstruction}\\
+ 0&\le h(i)-\beta^k(u_h-u_*)(\ph^k(i))
+  \le\beta^k u_*(\ph^k(i))-b(i).\label{eq:readout}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+沿合法边 \(i\to j\) 有 \(pu(i)\ge u(j)\)。端点折扣值因而非增且非负，
+其极限非降并满足 \(g_u\circ\ph=p g_u\)。
+若 \(v-w\) 非降，\(\exp[p(Fv-Fw)]\) 是 \(\exp(v-w)\) 的加权前缀平均，
+故 \(Fv-Fw\) 也非降。将这个比较用于 \(u\) 和 \(F^k0\)，得 \(u-u_*\) 非降。
+用行内最大项比较相对差得到 \(p(u-u_*)(i)\le(u-u_*)(\ph(i))\)，
+所以其折扣值从下逼近 \(h\in\mathcal H\)。
+
+沿任意合法无限路径 \(X_0,X_1,\ldots\)，量
+\(a_u=\lim_k\beta^ku(X_k)\) 同样存在。由 \(\ph\) 非降，
+\(X_{k+\ell}\le\ph^\ell(X_k)\)。故
+\(a_u\le\beta^kg_u(X_k)\le\beta^ku(X_k)\)，
+使 \(\beta^kg_u(X_k)\to a_u\)。
+若 \(u(i)>v(i)\)，行和比较给
+\(p(u-v)(i)\le\max_{j\le\ph(i)}(u-v)(j)\)。
+逐步选择达到最大差的后继，便有一条路径使 \(a_u-a_v\ge u(i)-v(i)>0\)。
+因此 \(g_u\le g_v\) 蕴含 \(u\le v\)。
+
+给定 \(h\in\mathcal H\)，在 \(F(b+h)\) 中保留端点项得到下解 \(b+h\)。
+由 \(h(j)\le ph(i)\) 对 \(j\le\ph(i)\) 成立，\(u_*+h\) 是上解。
+两侧迭代的极限都在 \(b+h\) 与 \(u_*+h\) 之间，具有同一绝对轮廓 \(b+h\)。
+前一段的比较给出唯一性。相对量的单调性与夹界给出 \eqref{eq:readout}。
+有限迭代对输入的逐点连续性与双向夹逼证明重建连续，
+而 \eqref{eq:readout} 在每一坐标的误差与 \(h\) 无关，故提取也连续。
+\end{proof}

@@ -1,0 +1,13 @@
+{
+  "levels": 19,
+  "cells_per_ring": 65536,
+  "nodes": 1245186,
+  "iterations_limit": 65,
+  "ordinate_denominator": "1237940039285380274899124224",
+  "multiplier_denominator": "73786976294838206464",
+  "lower_multiplier_numerator": "73786976293746401280",
+  "upper_multiplier_numerator": "73786976301606855879",
+  "K_lower": "0.25574129249333",
+  "K_upper": "0.25574129319763",
+  "elapsed_seconds": 17.724
+}

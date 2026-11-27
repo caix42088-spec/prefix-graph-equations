@@ -1,0 +1,2 @@
+# Keep the released bytes stable across Git working trees.
+* -text

@@ -1,0 +1,50 @@
+$ python -X utf8 checks/p0/verify_prefix_paths.py --verify
+Verified both bounds against exact path products in 24975 cases.
+p=2, start=2. Same maximal orbit 2,4,16,256,...
+H | B_H, no marked layers | B_H, all layers marked
+ 2 |                   1/2 | 1
+ 4 |                   3/4 | 2
+ 6 |                   7/6 | 11/3
+ 8 |                   7/8 | 4
+10 |                   3/2 | 36/5
+12 |                   5/4 | 23/3
+The finite table checks the algorithm. The paper proves the two existence outcomes.
+Exit 0, 0.47 s.
+
+$ python -X utf8 checks/p0/verify_layer_envelopes.py
+9330 marked-layer instances checked exactly.
+300 general monotone layer maps checked exactly.
+160 exact forward queue and moment scans checked.
+Exit 0, 1.02 s.
+
+$ python -X utf8 checks/p0-supplement/verify_path_gap.py
+p=2, widths=[2, 4, 16, 256]: all 821 finite edges satisfy the barrier.
+p=3, widths=[2, 8, 512]: all 707 finite edges satisfy the barrier.
+p=4, widths=[2, 16, 65536]: all 71241 finite edges satisfy the barrier.
+p=3/2, widths=[4, 8, 23, 111, 1170]: all 20334 finite edges satisfy the squared barrier.
+p=2, finite prefix, width 2: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 4: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 16: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 256: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+Exit 0, 3.93 s.
+
+$ python -X utf8 checks/verify_new_structures.py
+Dyadic bound, unweighted and rational column weights: 15306 exact prefixes.
+Strictly increasing construction, first pair of blocks: 990 exact edges, largest rank barrier ratio 3179/2048.
+Nonmonotone rank and strict self-loop bound: 318 exact rows, 248144 edges.
+Weighted minimax optimizer: 881 exact four-edge telescoping identities.
+Odd cuts with large jumps between them: exact positive determinants for three secant choices.
+Even cuts: top-degree sign confirmed with three large nondecreasing integer secant choices.
+Period-two matrix: m=  1024, log-squared coefficient=0.70846402, limit=0.65625000.
+Period-two matrix: m=  4096, log-squared coefficient=0.69753651, limit=0.65625000.
+Period-two matrix: m= 16384, log-squared coefficient=0.69045613, limit=0.65625000.
+Period-two matrix: m= 65536, log-squared coefficient=0.68545743, limit=0.65625000.
+Last two-window slope after dividing by log(m): 0.65046653.
+Exit 0, 3.17 s.
+
+$ python -X utf8 checks/verify_referee_examples.py
+Constant-column example: original log x=-10, V=0; normalized log x=V=0.
+Path normalization: 1451 exact rational identities, including empty paths.
+Cut-width example: liminf(width)=3, escape classes=2; the 3×3 minor is singular.
+Exit 0, 0.11 s.
+

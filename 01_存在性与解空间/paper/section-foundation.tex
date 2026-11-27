@@ -1,0 +1,121 @@
+\section{方程、存在性与全部正解}
+\label{sec:foundation}
+
+令 $\NN=\{0,1,2,\ldots\}$。全文固定实数 $p>1$，记 $\beta=1/p\in(0,1)$。
+除第~\ref{sec:weighted}、\ref{sec:nonmonotone}~节中另有说明的情形外，设
+$\ph:\NN\to\NN$ 非降。正解指满足 $x_i^p=\sum_{0\le j\le\ph(i)}x_j$ 且
+每个 $x_i$ 都有限并严格为正的数列。定义对数迭代
+\begin{equation}
+ (Fv)(i)=\beta\log\sum_{0\le j\le\ph(i)}\ee^{v(j)}.
+ \label{eq:log-map}
+\end{equation}
+正解的对数是 $F$ 的逐项有限不动点。任意正超解的第零项至少为 $1$，因为其第零行包含自身。因此各项也至少为 $1$。从零对数列出发，$F^m0$ 单调上升。如果有正超解，这些迭代逐项有上界，极限与每一行的有限和相容，得到所有正超解的逐点下界 $u_*=\log x_*$。由于 $\ph$ 非降，第 $i$ 行的前缀随 $i$ 扩大，每个精确解因而非降。
+
+\begin{theorem}[路径秩]
+\label{thm:paths}
+取所有长度 $L\ge0$ 的有限合法路径 $v_0=i,v_1,\ldots,v_L$，每步满足
+$v_{k+1}\le\ph(v_k)$。记
+\[
+ R(v)=\sum_{k=1}^L\beta^k\log(1+\ph(v_{k-1})-v_k),
+ \qquad V(i)=\sup_{v_0=i}R(v).
+\]
+零步路径的得分为 $0$。存在正解当且仅当每个 $V(i)$ 有限。此时对任意 $q>1$，
+\begin{equation}
+ V(i)\le u_*(i)\le qV(i)+\frac{\log\zeta(q)}{p-1}.
+ \label{eq:path-sandwich}
+\end{equation}
+\end{theorem}
+\begin{proof}
+设 $u$ 为任一正解。对合法边 $i\to j$，前缀从 $j$ 到右端都有至少 $\ee^{u(j)}$ 的权重，故
+$p u(i)\ge\log(1+\ph(i)-j)+u(j)$。沿路径迭代并用 $u(v_L)\ge0$ 得下界。
+反过来，将 $i\to j$ 接在从 $j$ 出发的任意路径前，得
+$pV(i)\ge\log(1+\ph(i)-j)+V(j)$。
+令 $c_q=\log\zeta(q)/(p-1)$。在第 $i$ 行将 $\ee^{qV(j)+c_q}$ 用上式估计，按秩求和至多 $\ee^{qpV(i)+c_q}\zeta(q)$。这正是 $\ee^{p(qV(i)+c_q)}$，所以 $qV+c_q$ 是对数上解。单调迭代即得结论。
+\end{proof}
+
+若 $V(i)>0$，取 $q=1+[(p-1)V(i)]^{-1}$ 并用 $\zeta(q)\le1+(q-1)^{-1}$，得
+\[
+0\le u_*(i)-V(i)\le\frac{1+\log(1+(p-1)V(i))}{p-1}.
+\]
+$V(i)=0$ 时令 $q\to\infty$。对无界非降 $\ph$，$V(i)\ge\beta\log(1+\ph(i))\to\infty$，故 $u_*(i)\sim V(i)$。
+
+对逃逸起点 $a$，置 $g_k=\ph^k(a)$、$I_k=(g_{k-1},g_k]\cap\NN$（$k\ge1$），从 $a$ 出发每步刚好进入下一层所得的上确界记 $K(a)$。以 $E(a)$ 记只取严格递增路径的上确界。令 $B(a)=\sup_k\beta^k\log(1+g_k)$。有
+\begin{equation}
+ K(a)\le E(a)\le V(a)\le\frac{K(a)+B(a)}{1-\beta},
+ \qquad K(a)<\infty\ \Longrightarrow\ B(a)<\infty.
+ \label{eq:layer-reduce}
+\end{equation}
+沿端点走到 $g_{k-1}$，再走到下一层左首，给
+$\beta^k\log(g_k-g_{k-1})\le K(a)$。若 $K(a)<\infty$，由
+$1+g_k=1+a+\sum_{r=1}^k(g_r-g_{r-1})$ 得
+\[
+ \beta^k\log(1+g_k)
+ \le \beta^k\log(k+1)
+      +\max\{\beta^k\log(1+a),K(a)\}.
+\]
+对一般路径，把所有下标不超过 $a$ 的点放在第 $0$ 层。在时间 $t$ 到达
+第 $\ell$ 层时令 $d=t-\ell$。层号每步最多加一，故 $d$ 非减。
+从固定的 $d$ 开始，先有一段逐层前进，再至多有一步不增层。
+沿端点来到逐层段首所在层的右端，随后复制该段。由 $\varphi$ 非降，
+第一条复制边合法且秩不减，其余边相同。该段原得分至多 $\beta^dK(a)$。
+不增层的一步从第 $\ell'$ 层出发，秩至多 $1+g_{\ell'+1}$，
+因此其得分至多 $\beta^d B(a)$。对 $d$ 求和得到上界。
+若端点轨道有界，所有可达下标及秩均有统一上界，故 $V$ 有限。
+若 $a$ 逃逸，则任意固定下标 $i$ 都可由 $a$ 经有限条边到达。
+在这条路径后拼接从 $i$ 出发的任意路径，得到 $V(a)<\infty$ 蕴含 $V(i)<\infty$。
+
+沿固定起点定义
+\[
+ H(i)=\sum_{k\ge1}\beta^k\log(1+\ph^k(i)),\qquad
+ \rho=\limsup_k[\log(1+g_k)]^{1/k}.
+\]
+若 $H$ 有限，则它非降且满足 $H(i)=\beta[\log(1+\ph(i))+H(\ph(i))]$，从而是上解。若 $p>\rho$，根值判别给 $H(a)<\infty$，其它坐标由端点支配。若 $p<\rho$，沿端点到某层再取第零项使路径得分无界。临界 $p=\rho$ 见第 \ref{sec:critical} 节。
+
+\begin{theorem}[相对端点轮廓]
+\label{thm:classification}
+假定有解。对每个精确对数解 $u$，定义
+\[
+ g_u(i)=\lim_{k\to\infty}\beta^k u(\ph^k(i)),\qquad b=g_{u_*}.
+\]
+全部正解与
+\[
+ \mathcal H=\{h\ge0:\ h\text{ 非降且 } h\circ\ph=ph\}
+\]
+保序双射。对应关系、重建与提取误差为
+\begin{align}
+ h(i)&=\lim_k\beta^k(u-u_*)(\ph^k(i)),&
+ F^k(b+h)&\uparrow u_h,& F^k(u_*+h)&\downarrow u_h, \label{eq:reconstruction}\\
+ 0&\le h(i)-\beta^k(u_h-u_*)(\ph^k(i))
+   \le\beta^k u_*(\ph^k(i))-b(i). \label{eq:readout}
+\end{align}
+在逐点收敛拓扑下，两映射均连续。若 $H$ 处处有限，则 $b=0$。
+\end{theorem}
+\begin{proof}
+当 $v-w$ 非降时，$\exp(p(Fv-Fw))$ 是 $\exp(v-w)$ 的加权前缀平均，增加前缀只会增大它。因此对精确解取 $v=u,w=F^k0$，得 $u-u_*$ 非降。行内端点至少有一项，故 $\beta^k u(\ph^k(i))$ 从上下降。相对差的方程又给 $p(u-u_*)(i)\le(u-u_*)(\ph(i))$，故相对量从下上升，极限属于 $\mathcal H$。
+
+沿任一合法路径 $X_0=i,X_1,\ldots$，行和包含 $\ee^{u(X_{k+1})}$，
+故 $a_u=\lim_k\beta^ku(X_k)$ 是非负单调列的极限。
+由 $X_{k+j}\le\ph^j(X_k)$ 及 $u$ 非降，先令 $j\to\infty$ 得
+$a_u\le\beta^k g_u(X_k)\le\beta^k u(X_k)$，再令 $k\to\infty$ 得
+$\beta^k g_u(X_k)\to a_u$。若两解 $u,v$ 在某点有正差，比较该行给
+$p(u-v)(i)\le\max_{j\le\ph(i)}(u-v)(j)$。依次选择最大差点得到一条合法路径，沿路径的折扣差始终不少于起始正差。于是 $g_u\le g_v$ 时必有 $u\le v$，也证明了刚性。
+
+给定 $h$，在 $F(b+h)$ 中保留端点得下解，在 $F(u_*+h)$ 中用 $h(j)\le p h(i)$ 得上解。两极限都在 $b+h$ 与 $u_*+h$ 之间，原始轮廓同为 $b+h$。刚性即得重建等式。由点态上下界及相对量单增得 \eqref{eq:readout}。有限迭代的连续性和上下夹逼证明由 $h$ 到 $u_h$ 的连续性，\eqref{eq:readout} 证明逆连续性。若 $H$ 可和，$\beta^k u_*(\ph^k(i))$ 被 $H(i)$ 的第 $k$ 项后尾和控制，故 $b=0$。
+\end{proof}
+
+逃逸集上可按「分别迭代有限步后会合」划分轨道类。一个有序参数截面可这样取得。记 $[i,k]$ 为对逃逸点作同步直极限得到的元素，$[i,k]=[j,\ell]$ 当且仅当将两者推进到同一时刻后相等。比较推进后的下标定义其全序。平移 $\sigma[i,k]=[\ph(i),k]$ 保序双射。任选逃逸锚 $a$，它的相邻轨道点在此序中截出半开区间
+$J=\{z:[a,0]\le z<\sigma[a,0]\}$。每个 $\sigma$ 轨道在 $J$ 恰有一个代表。确实，任意逃逸轨道最终到达 $\ge a$，并能被任意晚的 $a$ 轨道超过；将两点向正负两个方向比较即可夹出相邻两端。于是轮廓是 $J$ 上的非降值表，值在 $[\lambda,p\lambda]$ 内且首点取 $\lambda$，再按平移乘 $p$ 延拓。有界轨道上的轮廓为零。
+
+若有 $d$ 个逃逸轨道类，$1\le d<\infty$，固定 $\lambda>0$ 的截面由
+相邻差及末值与 $p\lambda$ 之差给出闭单形 $\Delta^{d-1}$。
+它们共有 $d$ 个非负坐标，总和为 $(p-1)\lambda$。令 $\lambda$ 自由变化即可得到
+整个 $d$ 维非负正交象限，含 $\lambda=0$ 对应的顶点。
+无逃逸类时只有最小解。若逃逸类无限，任取固定 $\lambda>0$，
+将可数值表的各坐标乘可和的正权后嵌入 $\ell^2$。
+有界性给出平方和尾部的一致控制，故此映射在逐点拓扑下连续。
+约束为闭线性不等式，固定 $\lambda$ 的值表在乘积拓扑下紧，嵌入像是紧凸集。
+对任意有限组异于首点的排序点，终段指示函数可取于其处形成三角阵，
+故紧凸集仿射无限维。Klee 的定理~(1.2)给出该截面同胚于 Hilbert 立方体。\cite{klee}
+该截面含任意有限维单形。若用 $m$ 个坐标识别全部解，限制到一个 $(m+1)$
+维单形的内部并把输出嵌入 $\mathbb R^{m+1}$，会得到像落在真坐标平面的
+连续单射，与区域不变性矛盾。\cite{brouwer}

@@ -1,0 +1,10 @@
+Verified both bounds against exact path products in 24975 cases.
+p=2, start=2. Same maximal orbit 2,4,16,256,...
+H | B_H, no marked layers | B_H, all layers marked
+ 2 |                   1/2 | 1
+ 4 |                   3/4 | 2
+ 6 |                   7/6 | 11/3
+ 8 |                   7/8 | 4
+10 |                   3/2 | 36/5
+12 |                   5/4 | 23/3
+The finite table checks the algorithm. The paper proves the two existence outcomes.

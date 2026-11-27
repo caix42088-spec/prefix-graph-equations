@@ -1,0 +1,8 @@
+All x[0:24] positive throughout I. Each tail ratio r21,r22,r23 > 4.
+Uniform outward integer enclosure of f''(c): (-9313275078018525, -8688722103325225)
+At c=3932111/625000, outward thousandths of f(c): [145564324, 145564325] / 1000.
+At c=314568887/50000000, outward thousandths of f(c): [145651700, 145651701] / 1000.
+At c=62913779/10000000, outward thousandths of f(c): [145535602, 145535603] / 1000.
+For f(c)=145650, certified c intervals:
+('6.2913777203110812121', '6.2913777203110812122')
+('6.2913777592085924984', '6.2913777592085924985')

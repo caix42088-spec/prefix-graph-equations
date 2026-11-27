@@ -1,0 +1,44 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+SHA256 PathCriterion.lean 178b11bfc07932c74e4735e082122a0e65cc2687228d79ae4af4d7322b5f0967
+'PrefixPaths.solution_iff_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 LeastSolution.lean 5d802561f48da3e0a31f2c31b98caccf93f8d079ffa50c623795d86b3e0c86da
+'PrefixPaths.leastSolution_is_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths.leastSolution_le_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths.pathValue_le_log_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths.leastSolution_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths.leastSolution_log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 StrictChains.lean 3a5aa7b8d6a323209889ca9edc440459d87610cdb72e6d7be0677ffecb28c439
+'PrefixPaths.paths_iff_strict_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths.solution_iff_strict_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 MainTheorem.lean c11e9272335326324176b420b0d16214731bb2148cc5522db6c2e04fe2bb551c
+'PrefixPaths.positive_prefix_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 P1Core.lean 38f4dbabc7836c5a5495f51be993aa691c9685383b09cd04601e52e56474797a
+'PrefixClassification.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 LeastRatio.lean a4afa5b4d1c838e7c5d4e4e1d1fe57103578595ec96d5034c44f5b2e887669f8
+SHA256 ProfileConstruction.lean 6ecfa74554d999f3c531bd60893ac890cae964fe1db04b36af2632ea2bbac683
+'PrefixClassification.log_solution_realizes_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 TraceRigidity.lean 334e5b7e0cd9ce48f681d682b2cfebcf036d83d4269fdda6effa086eafe0e283
+'PrefixClassification.trace_order_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 P1Main.lean 60959f1d7d1c93251167720615bd9b9499952628c04855d1069751abd9e8ccd4
+'PrefixClassification.log_normalized_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixClassification.all_positive_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 StrictComparison.lean fc2e44abe62337a930cec28c59c2d9dfe5321cf9be249059a9c34684672484f2
+'PrefixClassification.strict_on_unbounded_orbit_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixClassification.log_ratio_monotone_iff_trace_difference_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SHA256 EnvelopeNormalization.lean 56a643c08b0756cd23cb6a429df00fa6be4db1c350c200a49fd44a4c9eb0ef44
+'PrefixEnvelope.raw_eq_accumulated_mul_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEnvelope.accumulated_eq_stopping_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEnvelope.normalized_finite_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEnvelope.normalized_path_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEnvelope.summable_iff_bounded_path_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 ForwardEdgeBound.lean f84f0a2e96f869a82dfa20025a5d1377177267d99ad92e04f754a620000080f8
+SHA256 UpperReconstruction.lean 990254616ac56dffe4cdf78287f15dee21a4a33b140c211d0fe8bcff6162e30d
+'IndependentAudit.reconstruction_from_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentAudit.readout_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 DiscountAccumulation.lean bff6f180c018683bff8f5724885cafc9fdb23406b6ad53f441e1eff265c665df
+'PrefixGap.accumulate_on_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 Audit.lean e222eca47b269d76374e9993e4c14856cd2153df1807291d1631b43bafc8dcc5
+'PrefixForward.forward_scan_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 15 Lean modules from source.

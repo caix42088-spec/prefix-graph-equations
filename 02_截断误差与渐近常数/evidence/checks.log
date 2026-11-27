@@ -1,0 +1,51 @@
+$ python -X utf8 checks/p0/verify_truncation_formulas.py
+12 finite model/discount pairs passed the horizon recurrence,
+stationary KL identity and relative hard-cutoff bounds.
+Exit 0, 0.09 s.
+
+$ python -X utf8 checks/square/verify_finite_cutoffs.py
+N=  127 n=2  [0.255801100847, 0.255801100848]
+N=  127 n=3  [0.255781627589, 0.255781627590]
+N=  127 n=5  [0.255786923808, 0.255786923809]
+N=  997 n=2  [0.255737506016, 0.255737506017]
+N=  997 n=3  [0.255737190196, 0.255737190197]
+N=  997 n=5  [0.255733603244, 0.255733603245]
+N= 8192 n=2  [0.255741427664, 0.255741427665]
+N= 8192 n=3  [0.255741422986, 0.255741422987]
+N= 8192 n=5  [0.255741531825, 0.255741531826]
+N=32768 n=2  [0.255741286742, 0.255741286743]
+N=32768 n=3  [0.255741286449, 0.255741286450]
+N=32768 n=5  [0.255741284029, 0.255741284030]
+Exit 0, 2.23 s.
+
+$ python -X utf8 checks/square/verify_dyadic.py --levels 19 --cells 65536 --iterations 65
+{
+  "levels": 19,
+  "cells_per_ring": 65536,
+  "nodes": 1245186,
+  "iterations_limit": 65,
+  "ordinate_denominator": "1237940039285380274899124224",
+  "multiplier_denominator": "73786976294838206464",
+  "lower_multiplier_numerator": "73786976293746401280",
+  "upper_multiplier_numerator": "73786976301606855879",
+  "K_lower": "0.25574129249333",
+  "K_upper": "0.25574129319763",
+  "elapsed_seconds": 24.159
+}
+Exit 0, 24.28 s.
+
+$ python -X utf8 checks/square/verify_trapezoid.py --grid-exp 19 --iterations 48 --bits 96
+grid=524288 iterations=48 fractional_bits=96
+kappa_lower=0.2557412928268704
+kappa_upper=0.2557412930998716
+seconds=36.951
+Exit 0, 37.12 s.
+
+$ node checks/square/verify_trapezoid.cjs
+M=524288  U=70368744177664  iterations=45
+U*C in [55002285236231, 55002285236357]
+I in [0.11950574156193997, 0.11950574475498768]
+K in [0.255741292587496, 0.255741293488559]
+K rounded to nine decimals = 0.255741293
+Exit 0, 8.08 s.
+

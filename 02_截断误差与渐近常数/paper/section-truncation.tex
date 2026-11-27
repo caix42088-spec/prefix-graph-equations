@@ -1,0 +1,263 @@
+\section{两种截断的误差}\label{sec:truncation}
+
+沿用第~\ref{sec:foundation}~节的记号，设方程有正解，记 $u=u_*$、$\beta=1/p$。
+从零开始的 $m$ 步迭代给出时域误差 $D_m=u-F^m0$。
+在 $B_N=\{0,\ldots,N\}$ 上把行端点改成 $\min(\ph(i),N)$，
+所得有限算子的 Lipschitz 常数至多为 $\beta$，其唯一不动点记为 $u^{[N]}$。
+记下标误差 $\Delta_N(i)=u(i)-u^{[N]}(i)$。
+两种误差均逐点非增趋零。事实上，若 $g_k=\ph^{\circ k}(i)$，
+且 $N\ge\max_{0\le k\le m}g_k$，则前 $m$ 次从零迭代在 $i$ 处完全相同，
+故 $0\le\Delta_N(i)\le D_m(i)$。在固定坐标处，原解的相对误差
+$1-\exp(-D_m(i))$ 与 $D_m(i)$ 渐近等价，$\Delta_N$ 亦然。
+
+\subsection{精确误差与小外流估计}
+
+定义概率行 $P(i,j)=\exp(u(j)-pu(i))\,\mathbf1_{\{j\le\ph(i)\}}$。
+记 $X_t$ 为状态链，$\mathbf E_i^P$ 表示从 $i$ 出发按 $P$ 转移的期望。
+对支持在合法后继上的概率行 $a$，记
+$\operatorname{KL}(a\Vert P_i)=\sum_{a_j>0}a_j\log(a_j/P(i,j))$。
+
+\begin{proposition}\label{prop:trunc-entropy}
+在有限时域上有精确的变分表示
+\begin{equation}\label{eq:trunc-entropy}
+ D_m(i)=\inf_\pi\mathbf E_i^\pi\left[
+    \beta^m u(X_m)+\sum_{s=0}^{m-1}\beta^{s+1}
+       \operatorname{KL}\bigl(\pi_s\Vert P(X_s,\cdot)\bigr)\right].
+\end{equation}
+这里 $\pi_s$ 可依赖截至 $s$ 的路径，且每一步均取合法后继。对下标截断，
+令 $K(i,j)=\exp(u^{[N]}(j)-p u^{[N]}(i))$ 于 $j\le\min(\ph(i),N)$，
+在其余位置取零，令 $d_i=\operatorname{KL}(K(i,\cdot)\Vert P_i)$。则
+\begin{equation}\label{eq:trunc-index-resolvent}
+ \Delta_N=\beta(I-\beta K)^{-1}d .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+相减得 $D_{m+1}(i)=-\beta\log\sum_j P(i,j)\exp(-D_m(j))$。
+对任一有限概率行 $P_i$ 及函数 $v$，
+$-\log\sum_j P(i,j)\ee^{-v(j)}
+=\min_a\{\sum_j a_jv(j)+\operatorname{KL}(a\Vert P_i)\}$。
+两边之差由 $a$ 相对于归一化行 $P(i,j)\ee^{-v(j)}$ 的相对熵给出。
+由 $D_0=u$ 反向代入即得~\eqref{eq:trunc-entropy}，各步最小值均可达到。
+对 $i\in B_N$ 同理有
+$\Delta_N(i)=-\beta\log\sum_{j\in B_N}P(i,j)\ee^{-\Delta_N(j)}$。
+此行的归一化恰为 $K$，故 $\Delta_N=\beta(d+K\Delta_N)$。
+同一变分式逐步迭代，表明 $\Delta_N$ 也是所有始终留在 $B_N$ 的策略中
+累积折扣相对熵 $\mathbf E_i^\pi\sum_{s\ge0}\beta^{s+1}\operatorname{KL}(\pi_s\Vert P_{X_s})$ 的最小值。
+有限前缀上的终端误差有界，其折扣余项趋零。平稳策略 $K$ 达到该值。
+有限概率矩阵 $K$ 的折扣几何级数收敛，给出~\eqref{eq:trunc-index-resolvent}。
+\end{proof}
+
+\begin{proposition}\label{prop:trunc-time-dichotomy}
+若 $\ph^{\circ k}(0)\to\infty$，则存在 $A\in[u(0),+\infty]$，
+使所有固定坐标都满足 $p^mD_m(i)\to A$。若 $P$ 为暂态或零常返核，则 $A=+\infty$。
+若 $P$ 正常返，平稳分布为 $\nu$，则
+\begin{equation}\label{eq:trunc-stationary}
+ A=\lim_{m\to\infty} -p^m\log\sum_i\nu_i\ee^{-D_m(i)} .
+\end{equation}
+右端单调递增。特别地，$\sum_i\nu_i u(i)<\infty$ 时 $A$ 有限且严格为正，
+从而 $D_m(i)\sim A p^{-m}$。
+\end{proposition}
+
+\begin{proof}
+$D_0=u$ 非降。若 $D_m$ 非降，则 $\exp(-D_m)$ 非增，对它以权 $\ee^{u(j)}$
+作前缀加权平均，平均值随端点非增。故误差行式给出 $D_{m+1}$ 非降。
+记 $v_m=p^mD_m$、$a_m=v_m(0)=\min_i v_m(i)$。同一行式给
+$v_{m+1}(i)\ge a_m$，所以 $a_m\uparrow A$。若 $A=+\infty$，逐点极限随即成立。
+若 $A<\infty$，从已知 $v_m(i)\to A$ 的一点 $i$ 出发，对任一合法的 $j$ 有
+\[
+ P(i,j)\bigl[1-\ee^{-\beta^m(v_m(j)-a_m)}\bigr]
+ \le 1-\ee^{-\beta^m(v_{m+1}(i)-a_m)}=o(\beta^m).
+\]
+因 $P(i,j)>0$，对上式取对数即得 $v_m(j)-a_m\to0$。
+从 $i=0$ 沿有限路径传播。端点逃逸保证每一点均可达，而且 $u(0)\ge\beta\log 2$。
+
+设 $w_m=\ee^{-D_m}$，有 $w_{m+1}=(Pw_m)^\beta$。利用 $z^\beta$ 的凹性逐次代入，
+\[
+ p^{m+k}D_{m+k}(i)\ \ge\ -p^m\log(P^kw_m)(i).
+\]
+此核不可约，且因 $P(0,0)>0$ 而非周期。由马尔可夫链收敛定理
+\cite[定理~1.8.3、1.8.5]{norris}，暂态或零常返时 $P^k(i,j)\to0$。
+结合 $u(j)\ge\beta\log(1+\ph(j))\to\infty$，有 $(P^kw_0)(i)\to0$，从而 $A=+\infty$。
+正常返时，$(P^kw_m)(i)\to\sum_j\nu_j w_m(j)$，每个 $m$ 因此给出 $A$ 的一个下界。
+平稳性和凹性使这些下界非降。另一方面，
+$p^m(1-\ee^{-D_m(i)})\to A$，因为 $D_m(i)\to0$。结合 Fatou 引理和
+$-\log z\ge1-z$，得~\eqref{eq:trunc-stationary}。最后，由变分公式取
+$\pi=P$ 得 $v_m\le P^m u$，以 $\nu$ 求和并用 Fatou 引理得 $A\le\sum_i\nu_i u(i)$。
+\end{proof}
+
+设 $\tau_N=\inf\{t\ge1:X_t>N\}$，取 $\beta^\infty=0$，
+记 $e_i=\mathbf E_i^P\beta^{\tau_N}$。
+单步外流概率为 $q_i=\sum_{j>N}P(i,j)$，令 $\varepsilon=\max_{i\le N}q_i$。
+
+\begin{theorem}\label{thm:trunc-leak}
+若 $0<\varepsilon<1$，则对所有 $i\le N$ 同时有
+\begin{equation}\label{eq:trunc-small-leak}
+ -\log(1-e_i)\ \le\ \Delta_N(i)\
+ \le\frac{-\log(1-\varepsilon)}{\varepsilon}
+       \left(1+\frac{\beta\varepsilon}{1-\beta}\right)e_i .
+\end{equation}
+因此当 $\varepsilon\to0$ 时，$\Delta_N(i)=e_i[1+O_p(\varepsilon)]$，
+相对误差界对所有 $e_i>0$ 的坐标一致。若 $e_i=0$，则 $\Delta_N(i)=0$。
+若 $\varepsilon=0$，整个前缀上的误差均为零。
+\end{theorem}
+
+\begin{proof}
+记 $Q(i,\cdot)=P(i,\cdot\mid B_N)$、$\ell_i=-\log(1-q_i)$，
+并约定向量乘法 $(1-q)Qe$ 按行进行。首次转移给
+$e=\beta[q+(1-q)Qe]$。对 $v=1-\exp(-\Delta_N)$，
+误差行式和 $1-(1-z)^\beta\ge\beta z$ 给
+$v\ge\beta[q+(1-q)Qv]$。迭代即得 $v\ge e$。
+另一方面，Jensen 不等式给 $\Delta_N\le\beta(\ell+Q\Delta_N)$。
+置 $C=\max_{q_i>0}\ell_i/\{q_i[1-(Qe)_i]\}$，则
+$Ce\ge\beta(\ell+QCe)$，比较得 $\Delta_N\le Ce$。
+由首次转移式，$\|e\|_\infty\le\beta\varepsilon/(1-\beta+\beta\varepsilon)$。
+又 $-\log(1-z)/z$ 随 $z$ 递增，代入 $C$ 即得上界。
+\end{proof}
+
+\subsection{严格次临界的最优阶}
+
+若 $i$ 为逃逸起点，记 $\rho=\limsup_{k\to\infty}[\log(1+g_k)]^{1/k}$。
+由~\eqref{eq:trunc-entropy} 取 $\pi=P$，得
+$D_m(i)\le\beta^m\mathbf E_i^P u(X_m)\le\beta^m u(g_m)$。
+从零迭代时，每行取最大项再乘项数，得到
+$u(i)\le\sum_{k\ge1}\beta^k\log(1+g_k)$。于是
+\begin{equation}\label{eq:trunc-subcritical}
+ D_m(i)\le\sum_{k>m}\beta^k\log(1+g_k),\qquad
+ \limsup_{m\to\infty}D_m(i)^{1/m}\le\rho/p\quad(\rho<p).
+\end{equation}
+对 $\rho<r<p$，右端尾和为 $O((r/p)^m)$。若 $g_m\le N<g_{m+1}$，
+则 $\log(1+N)=O(r^{m+1})$，故对任意 $s<\log p/\log\rho-1$ 有
+$\Delta_N(i)=O((\log N)^{-s})$。若 $\rho=1$，可取任意有限 $s>0$。
+
+为检验这些指数，置 $g_0=0$、$g_j=\sum_{k=1}^j L_k$，
+用 $I_0=\{0\}$、$I_j=(g_{j-1},g_j]\cap\NN$ 分层，在 $I_j$ 上令
+$\ph(i)=g_{j+1}$。每个解在各层恒定，以下始终取最小解 $U_j=u_*(g_j)$。
+令 $\alpha_k=L_k/(1+g_k)$。保留下一整层或以行内最大项控制全和，分别给出
+\begin{equation}\label{eq:trunc-block-bounds}
+ \sum_{k>j}\beta^k\log L_k\ \le\ \beta^j U_j\
+ \le\sum_{k>j}\beta^k\log(1+g_k).
+\end{equation}
+右端在可和时也保证正解存在，因为它逐点控制了从零开始的迭代。
+凡行权由非降对数列归一化得到，从 $I_j$ 进入 $I_{j+1}$ 的概率至少为
+$\alpha_{j+1}$，因为末层的每项权重都不小于其前各项。
+若 $v,w$ 均非降，令 $z_t=(1-t)w+tv$，在每个完整前缀行上有
+\[
+  (Fv-Fw)(i)=\beta\sum_j \widehat P(i,j)(v(j)-w(j)),\qquad
+  \widehat P(i,j)=\int_0^1
+    \frac{\mathbf1_{\{j\le\varphi(i)\}}\ee^{z_t(j)}}
+         {\sum_{\ell\le\varphi(i)}\ee^{z_t(\ell)}}\,dt .
+\]
+积分中的每个概率行都满足同一末层质量下界，故 $\widehat P$ 也满足。
+这里的下标截断比较只在前缀完整保留的行上使用此式。
+
+取 $L_k=\lceil\exp(r^k)\rceil$、$1<r<p$。此时
+$\log(1+g_k)\sim\log L_k\sim r^k$，且 $\prod_k\alpha_k>0$，
+因为 $(1+g_{k-1})/L_k=O(k\exp(-(1-1/r)r^k))$。
+由~\eqref{eq:trunc-block-bounds}，
+$\beta^m U_m\sim[r/(p-r)](r/p)^m$。对 $N=g_m$，
+末层行包含自身整层，且其值在有限图上最大，故截断末层值介于
+$\log L_m/(p-1)$ 和 $\log(1+g_m)/(p-1)$ 之间。因此
+\[
+ \beta^m\Delta_{g_m}(g_m)\sim
+ \left(\frac{r}{p-r}-\frac1{p-1}\right)(r/p)^m .
+\]
+括号内严格为正。从根到末层至少需要 $m$ 步，连续向前的路径概率至少为
+$\prod_{k=1}^m\alpha_k$。对时间误差逐行积分，终端值为 $U_{J_m}$
+且 $J_m\le m$。对下标误差把同一公式用至首次到达末层，终端值为
+$\Delta_{g_m}(g_m)$。两种根误差均以上述相应折扣终端值为上界，
+又以该上界乘 $\prod_{k=1}^m\alpha_k$ 为下界。
+在相邻 $g_m$ 之间利用截断单调性，遂得
+\begin{equation}\label{eq:trunc-sharp-orders}
+ D_m(0)\asymp(r/p)^m,\qquad
+ \Delta_N(0)\asymp(\log N)^{\,1-\log p/\log r}.
+\end{equation}
+
+\subsection{临界点的任意慢收敛与共同常数}
+
+\begin{theorem}\label{thm:trunc-common}
+固定 $p>1$。给定非增正数列 $R_m\downarrow0$，满足 $R_{m+1}/R_m\to1$，
+存在上述整层图，端点指数 $\rho=p$，端点级数可和，最小解的端点轮廓 $b=0$，且有常数
+$0<\kappa_j\le1$ 使每个固定 $j$ 满足
+\begin{equation}\label{eq:trunc-common-rate}
+ D_t(g_j)\sim p^j\kappa_j R_{t+j},\qquad
+ \Delta_N(g_j)\sim p^j\kappa_j R_{m(N)},\qquad
+ m(N)=\max\{m:g_m\le N\}.
+\end{equation}
+根部常数可以保证 $\kappa_0\ge1/2$。
+\end{theorem}
+
+\begin{proof}
+取 $1<s<p$，置 $b_k=(s-1)(R_{k-1}-R_k)/s$，令
+$a_1=B+b_1$、$a_{k+1}=a_k/s+b_{k+1}$，并取
+$L_k=\lceil\exp(p^k a_k)\rceil$，其中 $B>0$ 稍后选取。
+由 $R_{k+1}/R_k\to1$ 知 $b_k=o(R_k)$。对任意 $1<\gamma<s$，
+充分大的 $k\le m$ 满足 $R_k/R_m\le\gamma^{m-k}$。
+将 $a_m$ 展开为几何卷积，早期有限项为 $O(s^{-m})=o(R_m)$，
+后段用可和的 $(\gamma/s)^{m-k}$ 控制，故 $a_m=o(R_m)$。求和递推式得
+\[
+ \sum_{k>m}a_k=R_m+\frac{a_m}{s-1},\qquad
+ Z_m:=\sum_{k>m}\beta^k\log L_k\sim R_m .
+\]
+第二式用到取整带来的误差为 $O(\beta^m)$。
+又 $p^k a_k$ 每步至少增长 $p/s$ 倍，故
+$(1+g_{k-1})/L_k\le(2k+1)\exp[-(1-s/p)p^k a_k]$。
+取仅依赖 $p,s$ 的 $B$ 足够大，得 $\prod_k\alpha_k\ge1/2$。
+由 $\beta^m\log(1+g_m)\le a_m+\beta^m\log(2m+1)=o(Z_m)$，
+以及~\eqref{eq:trunc-block-bounds} 两尾和之差
+$\sum_{k>m}\beta^k(-\log\alpha_k)=O(\beta^m)$，有
+\begin{equation}\label{eq:trunc-terminal}
+ \beta^m U_m\sim Z_m,\qquad
+ \beta^m\Delta_{g_m}(g_m)\sim Z_m .
+\end{equation}
+这里再用了有限图末层值的上界 $\log(1+g_m)/(p-1)$。
+端点级数可和，且 $\beta^mU_m\to0$，故每一层都有 $b=0$。
+由 $R_m^{1/m}\to1$ 和上面的尾和恒等式知
+$\limsup a_k^{1/k}=1$，所以 $\rho=p$。
+
+在原核 $P$ 下只记录层号 $J_t$，从 $J_0=j$ 出发。
+迟到的层数 $L'_t=j+t-J_t$ 非负且非降。
+从任意层开始，以后每步均向前的条件概率至少为 $\prod_k\alpha_k$。
+在每次未前进后重新使用这个估计，至少 $h$ 次未前进的概率至多为
+$(1-\prod_k\alpha_k)^h$。因此 $L'_t$ 最终取有限常值 $L'_\infty$。
+定义
+\[
+ \kappa_j=\mathbf E_j^P\,\beta^{L'_\infty}
+       \in\left[\prod_{k>j}\alpha_k,1\right].
+\]
+时间误差的 Jensen 上界为 $\beta^t\mathbf E_j^P U_{J_t}$。
+将其除以 $p^jZ_{t+j}$，由~\eqref{eq:trunc-terminal} 及
+$Z_{m+1}/Z_m\to1$，被积函数几乎处处趋于 $\beta^{L'_\infty}$，
+且由 $\beta^{t+j}U_{t+j}/Z_{t+j}$ 一致控制。
+为证下界，在第 $\ell$ 步对 $u$ 和剩余时域迭代 $F^{t-\ell-1}0$ 之间的行导数积分，
+逐步代入，将 $D_t(g_j)$ 精确写为此非齐次链的 $\beta^t\mathbf E U_{J_t}$。
+固定前 $h$ 步，这些行随 $t\to\infty$ 在其有限可达集上趋于 $P$。
+此后仅保留每步前进的事件，其条件概率至少为 $\prod_{k>J_h}\alpha_k$，
+而终端的归一化值趋于 $\beta^{L'_h}$。故下极限至少为
+$\mathbf E_j^P[\beta^{L'_h}\prod_{k>J_h}\alpha_k]$。
+令 $h\to\infty$，有 $J_h\to\infty$，即得时间公式。
+
+对于截断 $N=g_m$，第 $m$ 层以前的各行均完整保留。
+对 $u^{[N]}$ 和 $u$ 的行导数积分所得核记为 $K_m$。
+若 $\sigma_m$ 为首次到达第 $m$ 层的时间，则
+$\Delta_{g_m}(g_j)=\mathbf E_j^{K_m}[\beta^{\sigma_m}]\Delta_{g_m}(g_m)$。
+此式由有限步迭代得到，未命中时的余项至多为有限前缀的最大误差乘 $\beta^t$。
+固定 $h<m-j$，恒有 $\sigma_m-(m-j)\ge L'_h$，而从 $J_h$ 起连续向前时取等号。
+$K_m$ 在前 $h$ 步趋于 $P$，故
+$\mathbf E_j^{K_m}\beta^{\sigma_m-(m-j)}$ 的上下极限分别由
+$\mathbf E_j^P\beta^{L'_h}$ 从上及
+$\mathbf E_j^P[\beta^{L'_h}\prod_{k>J_h}\alpha_k]$ 从下控制。
+令 $h\to\infty$，再用~\eqref{eq:trunc-terminal} 得端点下标公式。
+当 $g_m\le N<g_{m+1}$ 时，$\Delta_N$ 介于相邻端点截断的误差之间，
+而 $Z_{m+1}/Z_m\to1$，从而~\eqref{eq:trunc-common-rate} 对全部 $N$ 成立。
+\end{proof}
+
+对任意指定的 $\eta_m\downarrow0$，可取
+$R_m=4(1+\sum_{k=0}^{m}\eta_k)/(m+1)$。它满足定理的相邻比条件且
+$R_m\ge4\eta_m$。由 $\kappa_0\ge1/2$ 及 $m(N)\le N$，
+同一张可解图同时满足 $D_m(0)\ge\eta_m$ 和 $\Delta_N(0)\ge\eta_N$
+于所有充分大的 $m,N$。构造还说明小外流条件对折扣首达近似的重要性。
+例如 $R_m=1/(m+1)$ 时，从根越过 $g_m$ 至少要 $m+1$ 步，
+而连续 $m+1$ 步前进的概率至少为 $\prod_{k\ge1}\alpha_k>0$。
+于是 $\mathbf E_0^P\beta^{\tau_{g_m}}\asymp p^{-m}$，
+而 $\Delta_{g_m}(0)\sim\kappa_0/(m+1)$。

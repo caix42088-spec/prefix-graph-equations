@@ -1,0 +1,185 @@
+\subsection{有界非恒定步宽的路线修正}
+
+\begin{theorem}[两层转移矩阵]
+\label{thm:variable-width}
+若 $1\le\ph(n)-n\le D$，固定观测点 $i$ 和非零方向 $h\in\mathcal H$。取 $g_k=\ph^k(0)$、$I_k=(g_{k-1},g_k]$。
+令 $A_k(i,j)=\one_{\{j\le\ph(i)\}}$（$i\in I_k,j\in I_{k+1}$），$c_k(j)$ 为列和，
+$a_k=1/[(p-1)(1+g_k)]$，$M=\lfloor\log_p(1/t)\rfloor$。则
+\[
+ \log\delta_t(i)=\sum_{k=1}^{M-1}\log a_k
+ +\log\!\left[\one^\mathsf{T}
+ \prod_{k=1}^{M-1}(A_k+a_k\one c_k^\mathsf{T})\one\right]+O((\log M)^2).
+\]
+这里 $t\downarrow0$。将矩阵的第二项换成 $J_k/k$（$J_k$ 为全一矩阵）使右端的对数改变 $o(M)$。
+\end{theorem}
+\begin{proof}
+有界步宽给 $T_n=rn+O(\log n)$，证明同 \eqref{eq:background} 的首阶。
+对相距有限的合法边，$\beta P(i,j)=a_k[1+O(\log k/k)]$，在相邻层内一致。
+每个 $I_k$ 中的状态可访问整个本层。初次到达下一层，一步贡献为 $a_k A_k$，恰两步的中间点只能在本层，贡献为 $a_k^2\one c_k^\mathsf{T}$，均乘 $1+O(\log k/k)$。
+若首达时刻 $n\ge3$，每步向右至多 $D$，因此最后三次跳转的终点都在
+$[g_k-2D+1,g_k+D]$，各起点也在 $[g_k-3D+1,g_k]$。
+从这些起点选中区间中 $O(D)$ 个点的概率为 $O(1/k)$。先对前 $n-3$ 步消去条件，再逐步估计最后三次跳转，按 $n$ 求折扣和，余量逐项为 $O(k^{-3})$。
+每列有端点直接边，故两步主项逐项至少为常数倍 $k^{-2}$。逐项相对误差为 $O(\log k/k)$。
+各因子非负，首达矩阵沿层相乘时累计对数误差为 $O((\log M)^2)$。初始第一层入口向量各项为正，只贡献 $O(1)$。
+
+在第 $M+\log_p\log M+O(1)$ 层用 \eqref{eq:response-bounds} 停止，将 $\log\delta_t$ 与折扣首达对数夹到 $O(\log M)$。逐层行和至少 $c/k^2$，故改回第 $M$ 层只损 $O(\log M\log\log M)$。固定其它观测点与 $0$ 的响应相差常数倍，由差的非降性及沿有限端点路径使用 Jensen 得出。
+最后展开矩阵积中选择附加项的位置集合。有 $\ell$ 个附加位置的权重至多 $C^\ell/\ell!$，全部带标记路径数至多 $(2D)^{M+1}$。故 $\ell\ge C'M/\log M$ 的总贡献指数小，全端点直接权却至少为 $1$。其余项把固定倍数从 $c/k$ 换至 $C/k$ 最多改变 $\exp[O(M/\log M)]$。用 $a_k\asymp1/k$、$1\le c_k(j)\le D$ 即得结论。
+\end{proof}
+
+固定 $g_k=dk$ 时，基准为 $-M\log M+[1-\log(d(p-1))]M+O(\log M)$，路线修正介于 $0$ 和 $M\log d+o(M)$。
+平移层的直接矩阵为下三角全一矩阵 $T$，整块前进层为 $J=\one\one^\mathsf{T}$。
+将一串直接矩阵写成 $T^{\ell_0}JT^{\ell_1}J\cdots JT^{\ell_b}$，首、尾两段均计，且允许 $\ell_i=0$。
+夹在两个全一向量之间的最快路径数恰为
+\[
+ \prod_{i=0}^{b}\binom{\ell_i+d}{d-1}.
+\]
+这是因为 $J$ 使相邻段的取值独立，$\one^\mathsf{T}T^\ell\one$ 计数从 $d$ 个秩中选出的长度 $\ell+1$ 的弱降序列。
+在定理~\ref{thm:variable-width} 的 $J/k$ 表达中，标记某个 $T$ 相当于在该处用 $J$ 切段。
+对于 $\ell=O(M/\log M)$ 个标记，每个原段中最大的子段因子至多为原因子，其余因子的对数和由凹性至多为
+$O_d(\ell\log(2+M/\ell))=o(M)$。标记集合的总数也为 $\exp(o(M))$，因为
+$\sum_{j\le C M/\log M}\binom{M}{j}=\exp(o(M))$。更多标记的贡献已在定理证明中控制，故仅计最快路线即给线性对数项。
+
+令阶段长度依次为 $1,2,3,\ldots$，在每阶段整取 $J$ 或 $T$。至第 $M$ 步至多有 $O(\sqrt M)$ 个非空 $T$ 段，
+所以最快路线数的对数除以 $M$，与 $J$ 的层数除以 $M$ 再乘 $\log d$ 之差为 $O_d(M^{-1/2}\log M)$。
+对含同层停步的路线，记定理~\ref{thm:variable-width} 对数中的矩阵乘积总权为 $Z_M$、$J$ 层数为 $b_M$。有
+\[
+ 0\le\frac{\log Z_M-b_M\log d}{M}
+ \le C_{p,d}\bigl(M^{-1/2}\log M+M^{-1/d}\bigr).
+\]
+下界由直接矩阵中 $T\ge\operatorname{Id}$ 得出。对上界，置 $v_k(r)=k^{(r-1)/d}$（$1\le r\le d$）。
+平移层的因子逐项至多 $T+CJ/k$。由于第 $r$ 行的直接边只用前 $r$ 项，且 $k^{-1}\sum_{j=1}^d v_{k+1}(j)=O(k^{-1/d})$，
+有 $(T+CJ/k)v_{k+1}\le(1+C'k^{-1/d})v_k$。每个连续 $T$ 段两端用 $\one\le v_k\le M^{(d-1)/d}\one$
+比较，只产生 $O_d(\log M)$ 的额外对数。整块层的行和是 $d(1+O_{p,d}(1/k))$。对 $O(\sqrt M)$ 个平移段求和即得上界。
+因此两种路线率有相同聚点。全取 $T$ 且 $d>2$ 时，由 \eqref{eq:fixed-response} 和定理~\ref{thm:variable-width} 在 $t=p^{-M}$ 的比较，
+\[
+ \frac{\log Z_M}{M}\sim \frac{s^{1/d}d^{1-1/d}}{d-1}\,M^{-1/d}.
+\]
+这说明含停步的路线率确实会出现上界中的第二个尺度。
+若指定占比区间 $[\alpha,\gamma]\subset[0,1]$、$\alpha<\gamma$，依次连续选择 $T$、$J$ 直到占比接近两端，把容许距离逐轮缩至零。
+每一阶段改变占比至多 $O(M^{-1/2})$，足以得到该闭区间的全部聚点。对单点区间，每阶段按现有占比的偏差选择 $T$ 或 $J$ 即可。
+
+通用模型中最快路线数会失效。固定 $d\ge3$，普通层的前 $d-1$ 行允许下一层前 $d-1$ 点，末行允许全层。
+在平方数层令非末点的像等于本层末点，末点的像仍为次层末点。这给出非降的有界步宽图。
+最快路径要通过下一道平方数层，只能从前一道起一直取各层末点。最后一个未完成区间长 $O(\sqrt M)$，故最快路径数的对数率为零。
+在 $J/k$ 矩阵积中标记所有平方数层，其它层都可在前 $d-1$ 个点中任选。所得对数下界为
+$(M-O(\sqrt M))\log(d-1)-O(\sqrt M\log M)$。
+记普通矩阵为 $B$。对任意 $\varepsilon>0$，所有充分晚的因子逐项至多 $B+\varepsilon J$，其积的上对数率至多
+$\log\rho(B+\varepsilon J)$，这里 $\rho$ 表示谱半径。$B$ 的对角块为 $(d-1)$ 阶全一矩阵及标量 $1$，故
+$\rho(B+\varepsilon J)\to d-1$。因此真实路线率恰为 $\log(d-1)$，而该图与纯平移图有同一端点轨道和相同最快路线率。
+
+\subsection{无界宽度的一阶响应}
+
+取逃逸锚 $a$，令 $g_k=\ph^k(a)$。第零层为 $[0,a]\cap\NN$，
+第 $k\ge1$ 层为 $I_k=(g_{k-1},g_k]\cap\NN$。由端点单调性，沿任一路径层号每步至多增加一，
+故「步数减层号」非降。对 $h\ne0$，在第 $k\ge1$ 层有
+$p^{k-1}h(a)\le h\le p^k h(a)$ 且 $h(a)>0$。故有界非增量 $\beta^m h(X_m)$ 的极限为正恰当且仅当某时后每一步都进入下一层。
+由 \eqref{eq:response-bounds}，$\delta_t(i)\ge\E_i[\beta^m\delta_t(X_m)]$。
+由定理~\ref{thm:classification}~证明中的路径极限，把两解各自换为轮廓后，
+$\lim_m\beta^m\delta_t(X_m)=t\lim_m\beta^m h(X_m)$，且各有限步被 $t h(i)$ 支配，故
+$\delta_t(i)/t\ge\E_i\lim_m\beta^m h(X_m)$。
+又有 $u_{th}\le F^m(u_*+th)$，固定 $m$ 的有限链式求导给上侧导数 $(\beta P)^m h(i)$。令 $m\to\infty$，得到
+\begin{equation}
+ \partial_{t+}u_{th}(i)\big|_{t=0}=\E_i\lim_m\beta^m h(X_m).
+ \label{eq:boundary-derivative}
+\end{equation}
+故正性恰当于某个可达状态具有永远逐层前进的正概率。正性一旦出现便传给所有逃逸起点及非零方向。
+
+给相邻两层边际 $\mu,\nu$，写 $S_j=\sum_{\ell\le j}x_{*,\ell}$。设 $U_j=\mu\{i:\ph(i)\ge j\}$、$V_j=\sum_{\ell\ge j}\nu_\ell$、
+$T_j=U_j-V_{j+1}$。若某处 $V_j>U_j$，置成本 $+\infty$。否则最小转移成本为
+\begin{equation}
+ {\cal A}(\mu,\nu)=\sum_j T_j
+ D_{\rm Ber}\!\left(\frac{\nu_j}{T_j}\,\middle\|\,\frac{x_{*,j}}{S_j}\right),
+ \label{eq:entropy-layers}
+\end{equation}
+零质量项取零，求和遍历目标层。按目标由右到左扫描，给定耦合 $\pi$，在可达 $j$ 的源行 $i$ 中剩余质量为
+$t_{ij}=\mu_i-\sum_{\ell>j}\pi_{i\ell}$。已送往 $j$ 右侧的质量全部来自这些行，故 $\sum_{i:\,\ph(i)\ge j}t_{ij}=T_j$。
+原行在仍可选择 $j$ 时的条件选择率为 $x_{*,j}/S_j$。链式相对熵将第 $j$ 步成本写为
+\[
+ \sum_{i:\,\ph(i)\ge j} t_{ij}
+ D_{\rm Ber}\!\left(\frac{\pi_{ij}}{t_{ij}}\,\middle\|\,\frac{x_{*,j}}{S_j}\right)
+ \ \ge\ T_j D_{\rm Ber}\!\left(\frac{\nu_j}{T_j}\,\middle\|\,\frac{x_{*,j}}{S_j}\right).
+\]
+上尾约束给 $\nu_j\le T_j$，故在每个尚有质量的合格行取 $\pi_{ij}=t_{ij}\nu_j/T_j$ 就能逐项取等。
+列边际总和为 $1$，完成后所有行质量也恰好用尽。
+固定起点 $i\in I_s$（锚点单列为初层），初始边际取 $\mu_s=\delta_i$。
+对从此格起连续前进 $n$ 层的事件 $E_n$，条件路径律达到最小相对熵 $-\log\Prob_i(E_n)$，
+因为任一支持在 $E_n$ 上的律对原路径律的熵等于它对条件律的熵加该常数。零概率时取 $+\infty$。
+链式法则及按当前状态的凸性将路径成本下界为各步耦合成本之和，而用最小耦合的条件行组成马尔可夫链即达到下界。
+用 \eqref{eq:entropy-layers} 消去每步耦合，遂可仅对各层边际取下确界。
+令 $n\to\infty$，有限层极小值单调上升。若它们有界，对近极小边际作对角子列提取，每个定长前缀由有限单纯形紧性及成本的下半连续性继承同一上界。
+反向将任意无限边际截断即可。于是无限生存的负对数概率等于总成本下确界。结合 \eqref{eq:boundary-derivative}，一阶为正恰当于从某个可达格开始存在一串总成本有限的层边际。
+
+\begin{theorem}[整块宽度与临界响应]
+\label{thm:width-response}
+令 $0=g_0<g_1<\cdots$，$I_0=\{0\}$，$I_k=(g_{k-1},g_k]\cap\NN$（$k\ge1$）。
+令 $\ph(i)=g_{k+1}$ 对每个 $i\in I_k$ 成立。记 $W_k=|I_k|$、
+$V_k=\sum_{m\ge1}\beta^m\log W_{k+m}$、$A_k=W_k\ee^{V_k}$。
+有正解恰为 $\sum_k\beta^k\log W_k<\infty$。在此条件下，一阶响应为正恰为
+$\sum_{k\ge0}A_k/A_{k+1}<\infty$。
+若 $W_k=\lceil(k!)^{1-\beta}\rceil$，沿 $h|_{I_k}=p^k$ 有
+\[
+ \delta_t(0)\sim C t[\log_p(1/t)]^{-(1-\beta)},\qquad 0<C<\infty.
+\]
+\end{theorem}
+\begin{proof}
+任一正解在各层为常值，且该层的对数值 $u'_k$ 满足
+$p u'_k\ge\log W_{k+1}+u'_{k+1}$。沿层迭代且用 $u'_k\ge0$，
+得宽度级数可和的必要性。反向由
+$\log(1+g_k)\le\log(k+1)+\sum_{j=1}^k\log W_j$ 和几何求和知端点级数有限。
+由第~\ref{sec:foundation}~节可解且 $b=0$。
+层解为常值，设最小解的层对数为 $u_k$，第 $k$ 层末累计和为 $S_k$，
+向前概率 $q_k=W_{k+1}\ee^{u_{k+1}}/S_{k+1}$。端点递推和 $b=0$ 给
+$u_k-V_k=\sum_{m\ge0}\beta^{m+1}(-\log q_{k+m})$。
+一阶为正恰当于 $\prod q_k>0$。若成立，$u_k-V_k\to0$，
+因而 $A_k/A_{k+1}\sim W_k\ee^{u_k}/(W_{k+1}\ee^{u_{k+1}})\sim 1-q_k$。反向若 $R_k=A_k/A_{k+1}$ 可和，$A_k$ 最终至少几何增长，$\sum_{j\le k}A_j\le C A_k$。用 $pV_k=\log A_{k+1}$ 得
+$V_k$ 为下解、$V_k$ 加常数为上解，故 $1-q_k=O(R_k)$。
+
+同一比较也表明 $R_k\to0$ 时 $\epsilon_k=1-q_k=O(R_k)$：此时 $A_k$ 仍最终至少几何增长。
+令 $D_k=u_k-V_k$。上面的折扣和给 $D_k\to0$，而
+$\epsilon_k/R_k=\exp(D_k-D_{k+1})q_k/q_{k-1}\to1$。
+从第 $k$ 层到第 $k+1$ 层的折扣首达值 $G_k$ 满足
+$G_{-1}=\beta$、$G_k=\beta q_k/[1-(1-q_k)G_{k-1}]$，因为第 $k$ 行条件退回旧前缀时正好是第 $k-1$ 行。在 $m-\ell$ 停止 \eqref{eq:response-bounds}，其中 $m=\lfloor\log_p(1/t)\rfloor$、$\ell$ 固定。
+置 $n=m-\ell$、$z=tp^n\in(p^{-\ell-1},p^{-\ell}]$。在扰动解的每行只保留下一整层，迭代并用原始轮廓得 $u_{th}(n)\ge V_n+tp^n$。
+因此 $z-D_n\le\delta_t(n)\le z$。至层 $n$ 的折扣首达权 $H$ 等于 $\prod_{k<n}G_k$。
+由 \eqref{eq:response-bounds} 停止得
+\[
+ H(z-D_n)\le\delta_t(0)\le w_t(0)\le H(\ee^z-1).
+\]
+这里 $Hz=t\prod_{k<n}(G_k/\beta)$。固定 $\ell$ 令 $t\downarrow0$，则 $D_n/z\to0$，由 $q_k\to1$ 知最后 $\ell$ 个 $G_k/\beta$ 的乘积趋于 $1$。
+上侧因子 $(\ee^z-1)/z\le1+O(p^{-\ell})$，再令 $\ell\to\infty$，得
+$\delta_t(0)\sim t\prod_{k<m}(G_k/\beta)$。
+首达递推给 $\log(G_k/\beta)=-(1-\beta)\epsilon_k+O(\epsilon_k^2+\epsilon_k\epsilon_{k-1})$。
+若 $\sum R_k^2<\infty$，由折扣卷积 $u_k-V_k\in\ell^2$，而
+\[
+ \log(\epsilon_k/R_k)=(u_k-V_k)-(u_{k+1}-V_{k+1})
+                 +\log q_k-\log q_{k-1}.
+\]
+上式右端属于 $\ell^2$，因此 $|\epsilon_k-R_k|\le C R_k|\log(\epsilon_k/R_k)|$ 和 Cauchy--Schwarz 给 $\sum|\epsilon_k-R_k|<\infty$。
+临界层宽的取整对 $\log W_k$ 的影响至多为 $(k!)^{-(1-\beta)}$。由 $A_k$ 的定义，
+\[
+ \log R_k=-(1-\beta)\sum_{m\ge0}\beta^m\log(k+m+1)+O\bigl((k!)^{-(1-\beta)}\bigr)
+ =-\log k+O(1/k).
+\]
+故 $R_k=1/k+O(k^{-2})$，且 $\log(G_k/\beta)+(1-\beta)\log((k+2)/(k+1))$ 绝对可和。其和的指数就是所求的有限正常数 $C$。
+\end{proof}
+
+固定端点轨道 $0=g_0<g_1<\cdots$。任一非降填充 $\ph$ 在 $I_k$ 上至多为 $g_{k+1}$，
+故由迭代比较，其最小解至多为上述整块图的最小解。若 $W_{k+1}\ge W_k$（$k\ge1$），
+写 $i=g_{k-1}+r$（$1\le r\le W_k$）。左贴严格填充把非末点送到 $g_k+r$，末点送到 $g_{k+1}$。
+右贴严格填充把每个点送到 $g_{k+1}-W_k+r$。两者都取 $\ph(0)=g_1$。
+
+对最终对数凸且非降无界的 $W_k$，在 $\sum\beta^k\log W_k<\infty$ 时，存在某种同轨填充使一阶为正，也恰为 $\sum R_k<\infty$。
+这里非降无界及最终对数凸使 $W_{k+1}/W_k$ 在尾部至少为某个 $\gamma>1$。
+因此 $R_k$ 最终非增并有固定小于 $1$ 的上界，$\sum_{j\le k} A_j=O(A_k)$。
+任一行的失层率至少 $\exp[p(U_{k-1}-U_k)]$，其中 $U_k=u_*(g_k)$，且由极大图比较有 $U_k\le V_k+C$。令 $b_k'=U_k-V_k$，则
+$\exp[p(U_{k-1}-U_k)]\ge R_k[1-p(b_k'-b_{k-1}')]$。
+若有一直前进的正概率，逐层失层率的上述共同下界 $\exp[p(U_{k-1}-U_k)]$ 必可和，否则各步成功概率上界之积为零。
+从固定尾部 $K$ 起，对 $R_k(b'_k-b'_{k-1})$ 作 Abel 求和，上界由
+$R_M b'_M-R_K b'_{K-1}+\sum_{k=K}^{M-1}(R_k-R_{k+1})b'_k$ 给出，使用 $b'_k\le C$ 即得与 $M$ 无关的界。
+这就推出 $\sum R_k<\infty$。
+充分性用右贴严格填充。在每个晚层，每行覆盖下一层至少 $\alpha W_{k+1}$ 个点，其中 $\alpha=1-\gamma^{-1}>0$。
+保留这些点并用下一层 $u_*$ 的最小值，迭代得到 $u_*\ge V_k+\beta\log\alpha/(1-\beta)$。
+结合极大图上界 $u_*\le V_k+C$，旧前缀质量为 $O(A_k)$，下一层可见质量至少是 $A_{k+1}$ 的固定正比例。
+故失层率一致为 $O(R_k)$，其尾和有限保证一直前进的正概率。
+同轨的左贴严格图始终零响应，因为纯前进路径离开末点后秩非增并最终固定，所以这类路径可数。若一条有正概率，其逐步 $-\log P$ 可和。由零边界沿路径回算 $u_*$，会使路径上的 $u_*\to0$，与 $u_*\ge\beta\log(1+\ph(n))\to\infty$ 矛盾。
+所以 $W_k=\lceil(k!)^a\rceil$ 的普遍为零与可共存的精确分界是 $a=1-\beta$。

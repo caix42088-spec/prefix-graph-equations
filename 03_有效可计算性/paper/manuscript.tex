@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper,UTF8,fontset=fandol]{ctexart}
+\usepackage[a4paper,top=24mm,bottom=25mm,left=27mm,right=27mm,headheight=15pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+% Use the scalable outline for the blackboard-bold subscripts.
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={前缀图正解的有效可计算性},
+  pdfauthor={Codex（Open AI AI model）和MEDIUM5·Shian},
+  pdfsubject={Effective Computability of Positive Solutions on Prefix Graphs},
+  pdfkeywords={computable analysis, Weihrauch reducibility, monotone convergence, closed choice},
+  bookmarksdepth=2,
+  bookmarksnumbered=true
+}
+\ctexset{
+  section={format=\Large\bfseries,beforeskip=2.8ex plus .5ex minus .2ex,afterskip=1.25ex plus .2ex},
+  subsection={format=\large\bfseries,beforeskip=2.1ex plus .4ex minus .2ex,afterskip=.7ex plus .2ex}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 前缀图正解的可计算性}
+\fancyhead[R]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.32pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{\thesection\quad #1}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\newcommand{\papersection}[1]{%
+  \section*{#1}%
+  \markboth{#1}{#1}%
+  \addcontentsline{toc}{section}{#1}%
+}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\newcommand{\NN}{\mathbb N_0}
+\newcommand{\ph}{\varphi}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\begin{document}
+\input{front-matter}
+\input{section-introduction}
+\input{section-preliminaries}
+\input{section-profile}
+\input{section-effective}
+\input{section-conclusion}
+\input{references}
+\end{document}

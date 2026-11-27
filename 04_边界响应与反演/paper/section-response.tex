@@ -1,0 +1,188 @@
+\section{边界扰动从远端回到起点}
+\label{sec:response}
+
+以下写 $u=u_*$、$P(i,j)=\exp[u(j)-pu(i)]$（$j\le\ph(i)$）以及
+$\delta_t=u_{th}-u$、$w_t=\ee^{\delta_t}-1$。两条全局不等式为
+\begin{equation}
+  \delta_t\ge\beta P\delta_t,\qquad
+  w_t=(1+Pw_t)^\beta-1\le\beta Pw_t .
+  \label{eq:response-bounds}
+\end{equation}
+第一条由 Jensen，第二条由凹性。它们允许在有限状态区域内停止。由于未停止项被有限最大值乘 $\beta^k$ 控制，折扣停止不需要额外的击中时间可积假设。
+
+\subsection{固定步宽的背景核}
+
+先取 $\ph(n)=n+d$，$d\ge1$。令 $s=1/(p-1)$、$r=1-\beta$、$S_n=\sum_{j\le n}x_{*,j}$、$T_n=S_n^r$。用 $C(n+1)^s$ 作上解，并用
+$x_{*,n}=S_{n+d}^\beta\ge S_n^\beta$、$T_n-T_{n-1}\ge r$ 作下界，得 $x_{*,n}\asymp(n+1)^s$。在固定平移范围内，
+\[
+ \frac{x_{*,n}}{S_n}=T_n^{-1}+\beta d T_n^{-2}+O(n^{-3}),\qquad
+ T_n-T_{n-1}=r+\frac{r\beta(d+1/2)}{T_n}+O(n^{-2}).
+\]
+第一式用 $S_{n+d}/S_n=1+d/T_n+O(n^{-2})$，第二式展开 $S_n^r-(S_n-x_{*,n})^r$。先求和得到 $T_n=rn+O(\log n)$，再代回并求和可得
+\begin{equation}
+ T_n=rn+\beta(d+1/2)\log n+C_{p,d}+O(\log n/n).
+ \label{eq:background}
+\end{equation}
+
+令 $H_N(i)=\E_i\beta^{\tau_{[N,\infty)}}$。设从 $i$ 出发的折扣占据量为 $\mu_j=\sum_{k\ge0}\beta^kP^k(i,j)$，
+$v_j=\mu_j/x_{*,j}$。对 $j>i$、$j\ge d$，将相邻占据方程相减，得到
+\[
+ v_j-v_{j+1}=\frac{\beta}{T_j}v_{j-d}.
+\]
+记 $\bar T_j=rj+\beta(d+1/2)\log j+C_{p,d}$，取小正根
+\[
+ z_j^d(1-z_j)=\frac{\beta}{\bar T_j}\left(1-\frac{d-1}{2j}\right).
+\]
+若 $f_j/f_{j-1}=z_j$，则
+\[
+ \frac{f_j-f_{j+1}}{f_{j-d}}
+ =(1-z_{j+1})\prod_{a=0}^{d-1}z_{j-a}
+ =\frac{\beta}{T_j}\bigl[1+O(j^{-1-1/d}+\log j/j^2)\bigr].
+\]
+这里用到 $z_{j-a}/z_j=1+a/(dj)+O(j^{-1-1/d}+\log j/j^2)$，它由根式的对数导数
+$d\log z/d\log[z^d(1-z)]=(d-z/(1-z))^{-1}$ 得到。根定义中的因子消去一阶乘积偏差。
+置 $e_j=j^{-1-1/d}+(\log j)/j^2$，用 $z_j^\pm=z_j\exp(\pm K e_j)$ 生成 $f^\pm$。
+对固定 $K$，上述差分商的对数改变量为
+\[
+ \pm K\sum_{a=0}^{d-1}e_{j-a}
+ +\log\frac{1-z_{j+1}\exp(\pm K e_{j+1})}{1-z_{j+1}}
+ =\pm K[d+o(1)]e_j .
+\]
+取 $K$ 足够大，再增大起始下标，就得到差分商的上下界。对 $d=1$，置 $c=\beta(d+1/2)$，由增量展开有
+$\Delta(T_j-rj-c\log j)=-(c^2/r)(\log j)/j^2+O(j^{-2})$，其中 $\Delta y_j=y_j-y_{j-1}$。
+对余尾求和得 $T_j-\bar T_j=(c^2/r)(\log j)/j+O(1/j)$，故 $e_j$ 中的对数修正确有必要。
+由于 $\sum e_j<\infty$，$f^\pm_j\asymp f_j$。差分不等式从 $j$ 求和至无穷，所得
+$f^\pm_j$ 分别在 $\beta\sum_{k\ge j-d}x_{*,k}^{1-p} f^\pm_k$ 的两侧。
+取足够大的 $b>i+d$，先在 $b-d,\ldots,b-1$ 将 $f^\pm$ 各乘一个正常数以夹住 $v$。
+在 $E=[b,\infty)\cap\NN$，乘回 $x_{*,j}$ 后的尾部算子为 $\beta P_E^\mathsf{T}$，
+其 $\ell^1$ 范数至多 $\beta$。各比较列均可和，且来自有限边界的源项已有序。
+应用正算子 $\sum_{m\ge0}(\beta P_E^\mathsf{T})^m$，得到 $\mu_j\asymp x_{*,j}f_j$。
+因此 $\mu_{j+1}/\mu_j=O(j^{-1/d})$。首次进入 $[N,\infty)$ 后计入一次占据，其后折扣总量至多 $1/(1-\beta)$，
+故 $H_N(i)\le\sum_{j\ge N}\mu_j\le H_N(i)/(1-\beta)$，且该尾和与首项等阶。
+
+定义
+\[
+ A_{d,k}=\frac{1}{k(d-k)}\binom{k-1+k/d}{k-1}\quad(1\le k<d),\qquad
+ U_d=\frac{s(d+1/2)}{2d}.
+\]
+用 Lagrange 反演 \cite{dlmf}，若 $z=\zeta(1-z)^{-1/d}$，则
+\[
+ \log(z/\zeta)=\sum_{k=1}^{d}\frac{1}{dk}
+        \binom{k-1+k/d}{k-1}\zeta^k+O(\zeta^{d+1}).
+\]
+这里 $\zeta=\zeta_j=[\beta(1-(d-1)/(2j))/\bar T_j]^{1/d}$。写 $c=\beta(d+1/2)$，则
+\[
+ \log\zeta_j=\frac{\log s-\log j}{d}
+ -\frac{c\log j/r+C_{p,d}/r+(d-1)/2}{dj}
+ +O\bigl((\log j)^2/j^2\bigr).
+\]
+对 $k\ge1$，将 $\zeta_j^k$ 换为 $(s/j)^{k/d}$ 只产生可和误差。
+对 $k<d$ 有 $\sum_{j\le N}j^{-k/d}=N^{1-k/d}/(1-k/d)+O(1)$，而 $k=d$ 给出调和和。逐项求和给
+\begin{align}
+ \log H_N(i)={}&-\frac{\log(N!)}d+\frac Nd\log s
+   +\sum_{k<d} A_{d,k}s^{k/d} N^{1-k/d}-U_d(\log N)^2 \notag\\
+ &+\left(s+\frac{s}{d}-\frac{C_{p,d}}{rd}-\frac{d-1}{2d}\right)\log N+O(1).
+ \label{eq:hit-fixed}
+\end{align}
+$n\mapsto\log x_{*,n}$ 本身贡献 $s\log N$，反演的最后一项贡献 $(s/d)\log N$。
+
+\subsection{固定步宽的响应、跨层相位}
+
+\begin{theorem}[固定步宽的主要衰减]
+\label{thm:fixed-response}
+令 $L=\log_p(1/t)$，固定 $i$。对每个非零 $h$，
+\begin{align}
+\log\delta_t(i)={}&-L\log L+[1-\log(d(p-1))]L
+  +\sum_{1\le k<d} A_{d,k}s^{k/d}(dL)^{1-k/d}\notag\\
+ &-U_d(\log L)^2-\frac{\log L\log\log L}{\log p}+O(\log L).
+ \label{eq:fixed-response}
+\end{align}
+归一化 $h(0)=1$ 后，误差对所有方向一致。特别地，响应小于 $t$ 的任意固定正幂。
+\end{theorem}
+\begin{proof}
+$h(kd+a)=p^kh(a)$，$0\le a<d$。对每个 $n$，端点和 $H(n)$ 有限，故 $b=0$ 且 $th\le u_{th}\le u_*+th$。选择 $N=d\lceil L+\log_p\log L+C\rceil$，使 $[N,N+d)$ 上 $\delta_t$ 介于两个正常数乘 $\log L$，而 $w_t\le L^{C'}$。将 \eqref{eq:response-bounds} 停在首次越过 $N$，超调至多 $d-1$，得 $\log\delta_t(i)=\log H_N(i)+O(\log L)$。将 \eqref{eq:hit-fixed} 代入即可。
+\end{proof}
+
+方向在 $\log L$ 阶首次出现。令
+\[
+ \lambda=L+\log_p(s\log L),\quad
+ \eta_a=\lceil\lambda-\log_p h(a)\rceil-(\lambda-\log_p h(a)),
+\]
+以及
+\[
+ \Phi_h(\lambda)=\max_{a<d}
+ \left[\log_p h(a)-a/d+s(p^{\eta_a}-1)-\eta_a\right].
+\]
+式 \eqref{eq:fixed-response} 的余项可写成
+\[
+ \left[V_d-2U_d\log d-\log_p s+\Phi_h(\lambda)\right]\log L
+ -\frac{\log(d/s)}{\log p}\log\log L+O(1).
+\]
+其中 $V_d=s+s/d-C_{p,d}/(rd)-1/2$。$\Phi_h$ 连续且以 $1$ 为周期，因为 $s(p^\eta-1)-\eta$ 在 $\eta=0$ 与 $\eta=1$ 同为零。
+对每个固定的 $\lambda$，在全部 $h(0)=1$ 的方向上取 $\Phi_h(\lambda)$ 的最大值减最小值，所得恰为 $1-1/d$。
+两端分别由 $h(0)=\cdots=h(d-1)=1$ 和 $h(0)=1,h(a)=p$（$a>0$）达到。
+
+为证明相位项，先用 $\ee^{\beta^k z}-1\le\beta^k(\ee^z-1)$ 按余数类求和，得全局屏障
+\[
+ \max(x_*,\ee^{th})\le x_{th}\le K_{p,d}(x_*+\ee^{th}).
+\]
+具体地，$\sum_{j\le n+d}\ee^{th(j)}\le n+d+1+d(\ee^{p th(n)}-1)/(1-\beta)$，
+而 $n+d+1\le x_{*,n}^p$，故 $x_*+\ee^{th}$ 乘一个只依赖 $p,d$ 的常数即为上解。
+该上解的原始轮廓为 $th$，迭代后由刚性识别。取 $J=\min\{j:th(j)\ge s\log L\}$。
+在 $J\le j<J+d$ 令 $Z_j=\ee^{th(j)}/x_{*,j}$。归一时 $J=dL+O(\log\log L+1)$，因而 $Z_j$ 有正常数下界。
+第 $j$ 行保留全部旧权并将末项提高到 $\ee^{p th(j)}$，得到
+$(1+w_t(j))^p\ge1+Z_j^p-P(j,j+d)$。由 $P(j,j+d)=O(1/J)$ 和屏障上界，$w_t(j)\asymp Z_j$。
+屏障又给 $w_t(J-1)=O(1)$。由于 $w_t$ 非降且 $w_t(n)\le\beta w_t(n+d)$，
+逐余数类求几何和即得 $\sum_{n<J}w_t(n)=O(1)$。
+
+精确软方程也可写 $w_t(n)=\beta c_n Pw_t(n)$，其中
+$c_n=pw_t(n)/[(1+w_t(n))^p-1]\in(0,1]$、$-\log c_n\le(p-1)w_t(n)$。
+记 $\tau=\tau_{[J,\infty)}$、$K_j=\E_i[\beta^\tau\one_{\{X_\tau=j\}}]$，按该权归一化并固定出口 $j$。
+到达任一 $n<J$ 后，每再返回一次，强马尔可夫分解给出的条件返回因子为
+$\E_n[\beta^{\tau_n^+}\one_{\{\tau_n^+<\tau\}}]\le\beta$，因为从 $n$ 到同一出口的剩余权在分子分母中抵消。
+故各 $n$ 的条件访问次数期望至多 $1/(1-\beta)$。用 Jensen 不等式及 $\sum_{n<J}w_t(n)=O(1)$，
+得到条件期望 $\E[\prod_{k<\tau}c_{X_k}\mid j]$ 夹在同 $j$ 无关的正常数与 $1$ 之间。
+
+令 $\mu_\ell^{<J}$ 只计 $\tau$ 以前的折扣占据。对 $J\le j<J+d$ 有
+\[
+ K_j=\beta\sum_{\ell=j-d}^{J-1}\mu_\ell^{<J}P(\ell,j),\qquad
+ 0\le\mu_\ell-\mu_\ell^{<J}\le H_J(i)/(1-\beta).
+\]
+因为 $\mu_{n+1}/\mu_n=O(n^{-1/d})$ 且 $H_J\asymp\mu_J$，对 $\ell=j-d\le J-1$ 有
+$\mu_\ell^{<J}=\mu_\ell[1+O(J^{-1/d})]$。在无停止的占据方程中，
+$\ell>j-d$ 的和相对第一项为 $O(J^{-1/d})$，因 $P(\ell,j)=x_{*,j}/S_{\ell+d}$ 随 $\ell$ 非增。
+故 $K_j\asymp\mu_j\asymp H_j(i)$。将软方程停在 $\tau$，按出口对 $K_j w_t(j)$ 求和，再用固定 $i$ 处 $\delta_t(i)\sim w_t(i)$，
+便有
+\[
+ \log\delta_t(i)=\max_{J\le j<J+d}
+       [\log H_j(i)+th(j)-s\log j]+O(1).
+\]
+每个余数 $a$ 对应 $j=d\lceil\lambda-\log_p h(a)\rceil+a$。写 $j=d(L+v)$，
+则 $v=\log_p(s\log L)-\log_p h(a)+\eta_a+a/d$。由 Stirling 公式，首达展开中线性主项的改变量为
+$-v[\log L+\log(d/s)]+o(1)$，分数幂项的改变量为 $o(1)$，而 $th(j)=sp^{\eta_a}\log L$。代入 \eqref{eq:hit-fixed} 即得闭式。极差由
+$x\mapsto \log_p x+s(p^{\lceil\lambda-\log_p x\rceil-(\lambda-\log_p x)}-1)
+-\lceil\lambda-\log_p x\rceil+(\lambda-\log_p x)$ 连续非降且放大 $x$ 至 $px$ 后加一得到。
+
+逐格情形 $d=1$，取 $h(n)=p^n$，另有简单的相对首项。令
+\[
+ m=\left\lceil L+\log_p(s\log L)\right\rceil,\quad Z=\ee^{tp^m}/x_{*,m},
+ \quad B(z)=(1+z)^\beta-1,\quad q_j=P(j,j+1).
+\]
+则对于固定 $i$，对全部相位一致，
+\begin{equation}
+ \delta_t(i)=H_{m-1}(i) B\bigl(q_{m-1}B(Z^p)\bigr)\,[1+O(1/m)].
+ \label{eq:one-step}
+\end{equation}
+确实，屏障给 $c\le Z\le Cm$。在 $j\ge m+1$，该行全部非末项与末项之比至多
+$C[(j+1)^{s+1}\ee^{-p tp^j}+\ee^{-(p-1)tp^j}]=O(m^{-p})$。
+沿端点折扣回算，$x_{th,m+1}=\ee^{tp^{m+1}}[1+O(m^{-p})]$。因此第 $m$ 行的末项
+$q_mw_t(m+1)=Z^p[1+O(m^{-p})]-q_m=Z^p[1+O(1/m)]$。
+一般地，对大的 $n$，第 $n$ 行除末项外的和至多为
+$q_n\sum_{j\le n}w_t(j)\le q_nw_t(n)/(1-\beta)$，其中 $q_n=O(1/n)$。
+从 $w_t(n)\le\beta Pw_t(n)$ 吸收这部分，得
+$w_t(n)=O(q_n w_t(n+1))$ 和 $Pw_t(n)=q_nw_t(n+1)[1+O(1/n)]$。
+凹函数 $B$ 满足 $B(0)=0$，故自变量的相对 $O(1/m)$ 误差传入函数值至多同阶。
+在第 $m,m-1$ 行依次应用，得到式中的两次 $B$，且 $w_t(m-1)=O(1)$。
+再前一行有 $w_t(m-2)=O(1/m)$，所以 $\sum_{j<m-1}w_t(j)\le w_t(m-2)/(1-\beta)=O(1/m)$。
+上述条件访问次数界遂给这一段首达权的相对误差 $O(1/m)$，固定 $i$ 处也有
+$\delta_t(i)/w_t(i)=1+O(1/m)$。这就证明了 \eqref{eq:one-step}。

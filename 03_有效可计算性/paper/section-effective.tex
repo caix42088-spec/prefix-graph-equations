@@ -1,0 +1,159 @@
+\section{有效求值与参数的有效互换}\label{sec:effective}
+
+本节的公共输入为 $p>1$ 的 Cauchy 名和非降映射 $\ph$ 的逐点取值，承诺正解存在。实数名须能对每个 $s$ 给出误差小于 $2^{-s}$ 的有理数，数列名还须对坐标一致。对收敛列 $v_m\to v$，一个模量是满足 $m\ge M(s)\Rightarrow |v_m-v|<2^{-s}$ 的任意函数 $M$。记 $\mathrm{MCT}$ 为求有界非降有理数列的极限，$\mathrm C_{\mathbb N}$ 为从给出补集枚举的非空自然数集中选取一项，$\mathrm{LS}$ 为求有界有理数列的上极限。有界性作为承诺，无须输入数值界。以下用通常的 Weihrauch 归约，调用一次目标问题，前后处理对原输入一致可计算。单调有界的可计算数列可有不可计算极限，这些问题的归约框架见 \cite{specker,brattka}。
+
+\subsection{最小解的计算度}
+
+\begin{theorem}\label{thm:effective-min}
+求 $u_*(0)$、求整个 $u_*$ 和求零初值迭代或有限前缀截断在原点的收敛模量，均等价于 $\mathrm{MCT}$。下界在 $p=2$、$\ph$ 严格递增、$\ph(n)>n$、$\ph(n)\le 2^{401}(n+1)^4$ 且原点端点指数等于 $2$ 时仍成立。
+
+在 $\ph$ 严格递增、$\ph(n)>n$ 对所有 $n$ 成立且原点端点指数 $\rho_0<p$ 的承诺下，同一组问题均等价于 $\mathrm C_{\mathbb N}$，且每个可计算实例的最小解都可计算。此下界可固定 $p=2$ 并取 $\rho_0=1$ 或 $3/2$。
+\end{theorem}
+
+\begin{proof}
+写 $w_m=F^m0$、$D_m=u_*-w_m$。有限树给出 $w_m$ 的计算，且 $w_m\uparrow u_*$。在 $[0,N]$ 将端点改为 $\min(\ph(i),N)$，所得算子在上确界范数下为 $\beta$ 压缩，零和常数 $\log(N+1)/(p-1)$ 分别是下解和上解。其不动点可算，随 $N$ 单调增加到 $u_*$，因为每棵有限迭代树终会完整包含于截断中。知道极限后，搜索误差严格小于指定精度的阶段即得模量。反向可取 $M(s+1)$ 项再以误差小于 $2^{-s-1}$ 求值。为将全体坐标归约至一次 $\mathrm{MCT}$，枚举所有 $q<u_*(i)$ 的有理下割，将编码 $e=\langle i,q\rangle$ 的权重 $4^{-e-1}$ 各加入一次。其和的四进制数字只有 $0,1$，余尾至多为当前位权的 $1/3$，由和的 Cauchy 名可以判读每一位，进而恢复各坐标。
+
+$D_0=u_*$ 非降，而 $\exp(pD_{m+1}(i))$ 是以 $\exp w_m(j)$ 为权的 $\exp D_m(j)$ 的前缀平均。归纳得每个 $D_m$ 非降。$w_m$ 也非降，故端点的权重份额至少为 $1/(1+\ph(i))$。Jensen 不等式与最大项界给出
+\[
+ \frac{\beta}{1+\ph(i)}D_m(\ph(i))
+ \ \le\ D_{m+1}(i)\ \le\ \beta D_m(\ph(i)).
+ \tag{E1}\label{eq:effective-propagation}
+\]
+若 $g_j=\ph^j(a)\to\infty$，搜索 $\ell$ 使 $g_\ell\ge i$，则
+$D_m(i)\le\beta^{-\ell}\prod_{j=1}^{\ell}(1+g_j)D_{m+\ell}(a)$。
+因此原输入加上一个已知逃逸点的最小解值就能计算整个最小解。例如 $\ph(0)=0$ 时 $u_*(0)=0$，此时上面的传播论证需要另选逃逸锚。在全部轨道有界时，对每个 $i$ 迭代 $N\mapsto\max(N,\ph(N))$ 直到封闭，有限压缩即可求值。
+
+\emph{临界下界。}
+将 $\mathrm{MCT}$ 输入归一为 $R_0=0$、$R_k\uparrow R<1$，办法是减去首项，再用 $z\mapsto z/(1+z)$。输入有界保证 $R<1$，故求极限后可反解。令 $t_k=R_k-R_{k-1}+1/[k(k+1)]$，$\theta=3/4$，$a_1=100$、$Q_1=t_1$。对 $k\ge2$ 置
+\[
+ d_k=\min\{Q_{k-1}+t_k,(1-\theta)a_{k-1}\},\qquad
+ Q_k=Q_{k-1}+t_k-d_k,\qquad a_k=\theta a_{k-1}+d_k .
+\]
+于是 $\theta a_{k-1}\le a_k\le a_{k-1}$。若 $d_k=(1-\theta)a_{k-1}$，则 $a_k=a_{k-1}$，否则 $d_k\ge t_k$，故归纳有 $a_k\ge1/[k(k+1)]$。对每个 $m\ge1$，递推给出
+\[
+ \tfrac14\sum_{k=1}^m a_k+\tfrac34a_m=100+\sum_{k=1}^m t_k-Q_m .
+\]
+右端有界，故 $\sum a_k<\infty$。若 $Q_k$ 最终恒正，$a_k$ 将最终保持为一个正的常数。因此 $Q_k$ 无限次为零。自每个零点起，$Q_k$ 至多为以后到达的 $t_j$ 总和，故 $Q_k\to0$。令 $m\to\infty$ 得
+$A=\sum_{k\ge1}a_k=4(101+R)$。
+
+令 $B_k=2^ka_k$、$L_k=2^{\lceil B_k\rceil}$、$L_0=1$、$g_0=0$、$g_k=\sum_{j=1}^k L_j$。下式使原点的端点轨道依次经过 $g_k$，
+\[
+ \ph(0)=g_1,\qquad
+ \ph(g_{k-1}+t)=g_{k+1}-L_k+t\quad(1\le t\le L_k,\ k\ge1).
+ \tag{E2}\label{eq:effective-filling}
+\]
+由 $3B_k/2\le B_{k+1}\le2B_k$、$B_1=200$ 得 $2L_k\le L_{k+1}\le L_k^2$。层内步长为 $1$，从 $g_{k-1}$ 到 $g_{k-1}+1$ 的像之差为 $L_{k+1}-L_k+1$，此式也覆盖 $g_0=0$。故 $\ph$ 严格递增、$\ph(n)>n$ 且 $\ph(g_{k-1})=g_k$。由 $B_k\ge2^k/[k(k+1)]$、$a_k\le100$ 及 $1+g_k\le2L_k$，有
+$B_k\log 2\le\log(1+g_k)\le(B_k+2)\log 2$。
+因此 $\rho_0=\limsup_k[\log(1+g_k)]^{1/k}=2$。
+端点和 $H(i)=\sum_{k\ge1}2^{-k}\log(1+\ph^k(i))$ 在原点有限，任意 $i$ 都小于某个 $g_j$，故 $H(i)$ 也有限。非降函数 $H$ 满足 $FH\le H$，故 $u_*\le H$。对于第 $k\ge2$ 层，$\ph(n)\le2L_{k-1}^4\le2(n+1)^4$，首层和原点用 $g_2\le2^{401}$。
+
+令 $z_0=0$、$z_k=g_{k-1}+1$。行 $z_{k-1}$ 中进入第 $k$ 层的末尾有 $r_k=L_k-L_{k-1}+1$ 项。它们在任一非降权下的总份额至少为 $\alpha_k=r_k/(1+g_k)$。对 $k\ge2$，
+$1-\alpha_k\le kL_{k-1}/L_k\le k2^{1-B_k/3}$。由 $B_k\ge200(3/2)^{k-1}\ge100(k+1)$，后一项至多为 $k2^{-k-3}$。首行有 $L_1$ 个末项，$1-\alpha_1=1/(1+L_1)<2^{-200}$。故 $\sum_k(1-\alpha_k)\le2^{-200}+3/16<1/2$，进而 $\prod_k\alpha_k>1/2$。按 \eqref{eq:effective-propagation} 对这些末项使用 Jensen 下界，迭代 $m$ 步得 $D_m(0)\ge 2^{-m-1}u_*(z_m)$。另一方面 $2u_*(z_{k-1})\ge\log r_k+u_*(z_k)$ 且 $\log r_k\ge (B_k-1)\log 2$。上界沿端点用 \eqref{eq:effective-propagation} 及 $u_*\le H$，即 $D_m(0)\le2^{-m}H(g_m)$。合并为
+\[
+ \tfrac{\log 2}{2}\biggl(\sum_{k>m}a_k-2^{-m}\biggr)
+ \le D_m(0)\le
+ (\log 2)\biggl(\sum_{k>m}a_k+2^{1-m}\biggr).
+ \tag{E3}\label{eq:effective-critical}
+\]
+给出 $u_*(0)$ 即能搜索同时使 $D_m(0)$ 与 $2^{-m}$ 很小的 $m$，左界恢复 $A$ 及 $R$。反向给出 $R$，由 $A=4(101+R)$ 和 $a_k$ 的部分和可有效控制右界。取可计算的有理近似 $R_k$ 时，两向规约说明每个非负左可枚举实数的计算度均可作为根值的计算度。
+
+具体取 $R=\sum_{e\in K}4^{-e-1}$，$K$ 为标准二进制编码图灵机的停机集，第 $k$ 阶段模拟编号 $e<k$ 的机器各 $k$ 步，累加已停机项得到 $R_k$。有限模拟耗时为 $k$ 的多项式，$R_k$ 的分母整除 $4^k$。记 $\Delta_0=1$、$\Delta_k=4^{2k}\prod_{j=1}^k j(j+1)$。$4^k$、$k(k+1)$ 和 $4\Delta_{k-1}$ 均整除 $\Delta_k$，故归纳得 $a_k,Q_k$ 的分母均整除 $\Delta_k$。这些有理数有界，位长为 $O(k\log(k+1))$。
+
+给二进制输入 $n$，记 $\ell=\lceil\log_2(n+2)\rceil$。原点和首层只涉及固定大小的数。若 $n$ 在第 $k\ge2$ 层，$B_{k-1}\le\log_2 n$ 与 $B_{k-1}\ge200(3/2)^{k-2}$ 给 $k=O(1+\log\ell)$。按层找到 $n$ 后只需再算一个宽度，$L_{k+1}\le L_{k-1}^4\le n^4$ 使全部整数宽度和端点只有 $O(\ell)$ 位。因此构造给出二进制多项式时间可计算的 $\ph$，其根值仍不可计算。
+
+\emph{严格次临界。}
+若 $\rho_a<p$，存在有理 $1<r<p$、整数 $C\ge1$ 使 $\log(1+g_k)\le Cr^k$ 对所有 $k\ge1$ 成立。固定这两个常数即可利用
+$D_m(a)\le C(r/p)^{m+1}/(1-r/p)$ 求值。统一算法先在 $p$ 的名字下枚举已证 $1<r<p$ 的有理 $r$ 与全部整数 $C\ge1$ 的配对，按枚举次序编号。对这些编号并行搜索严格反例 $\log(1+g_k)>Cr^k$。这个严格比较可以半判定，故合格编号构成非空余可枚举集合。一次 $\mathrm C_{\mathbb N}$ 给出证书。在定理的承诺下取逃逸锚 $a=0$，由 \eqref{eq:effective-propagation} 的传播界，同一证书足以计算所有坐标。
+
+反向给有界非降整数序列 $(M_k)_{k\ge0}$，其稳定值问题等价于 $\mathrm C_{\mathbb N}$，因为可剔除后来被超过的时刻，反向则记录每轮最小的未淘汰候选。取 $p=2$、$g_0=0$、$L_0=1$，使用 \eqref{eq:effective-filling} 的填充式。对每个 $k\ge1$，若 $M_k=M_{k-1}$ 则取 $L_k=L_{k-1}$，若 $M_k>M_{k-1}$ 则取 $L_{k-1}$ 与
+$2^{8\cdot 2^k\prod_{1\le j<k}(1+g_j)}$ 的最大值，随后置 $g_k=g_{k-1}+L_k$。宽度非降已足以使每处跨层增量至少为 $1$。宽度最终恒定为 $L$，故在尾部 $\ph(n)=n+L$，$\rho_0=1$ 且 $H(0)<\infty$。发生增长时，第 $g_{k-1}$ 行包含整层 $L_k$ 个点，故 $u_*(g_{k-1})\ge(\log L_k)/2$。沿前 $k-1$ 个端点用 \eqref{eq:effective-propagation} 得
+\[
+ D_{k-1}(0)\ge \frac{2^{-k}\log L_k}{\prod_{1\le j<k}(1+g_j)}
+ \ge 8\log 2 .
+\]
+$k=1$ 时乘积为 $1$，上式直接检验首步增长。由根值搜索 $D_m(0)<1$，此后若还有 $k>m$ 增长，就与 $D_{k-1}(0)\le D_m(0)$ 矛盾，故 $M_m$ 是稳定值。若每步宽度还取与 $2^{\lceil(3/2)^k\rceil}$ 的最大值，最后一次增长的宽度终会被此基线超过，此后 $\rho_0=3/2<2$，同一解码仍然适用。
+\end{proof}
+
+\subsection{基准轮廓与两个换算方向}
+
+\begin{theorem}\label{thm:effective-conversion}
+求基准 $b$、从给定的精确对数解 $u$ 提取相对轮廓 $h$、由给定的 $h\in\mathcal H$ 重建 $u_h$ 构成三个求值问题。在公共输入以外再给整个 $u_*$ 的名字时，三项的统一最坏计算度均为 $\mathrm{MCT}$。再给 $b$ 的名字后，两个方向都可计算。若省略 $u_*$，三项的统一最坏计算度均为 $\mathrm{LS}$。每项下界只需输出根坐标，且都可固定 $p=2$ 并取严格递增且 $\ph(n)>n$ 的图。
+\end{theorem}
+
+\begin{proof}
+\emph{上归约。}
+给出 $u_*$ 时，$\beta^k u_*(\ph^k(n))\downarrow b(n)$。给解 $u$，由其相对 $u_*$ 的差非降，有
+$\beta^k(u-u_*)(\ph^k(n))\uparrow h(n)$。给 $h$，由第~\ref{sec:foundation}~节的夹逼构造，
+$F^k(u_*+h)\downarrow u_h$。对下降的一侧取负号，即可把各坐标的单侧近似按前述四进制编码合并为一次 $\mathrm{MCT}$。若还给出 $b$，提取时的另一侧为 $\beta^k u(\ph^k(n))-b(n)\downarrow h(n)$，重建时用 $F^k(b+h)\uparrow u_h$，均可搜索夹宽。
+
+只给图和 $p$ 时，$u_*(n)\le q$ 等价于 $\forall m\,w_m(n)\le q$。另有
+\[
+ q\le b(n)\quad\Longleftrightarrow\quad
+ \forall k\ \forall l\ge1\ \exists m\quad
+       \beta^k w_m(\ph^k(n))>q-2^{-l}.
+\]
+这是因为 $b(n)=\inf_k\sup_m\beta^k w_m(\ph^k(n))$。固定 $k$，对每个 $l$ 使用严格松弛 $2^{-l}$，便包含了等号情形。严格比较的有限精度见证可并入存在量词，而 $u_*(n)\le q$ 的反例可以枚举。因此这两个切集共同给出一列相对于公共输入的 $\Pi^0_2$ 谓词。
+
+为说明只需\emph{一次} $\mathrm{LS}$，对第 $e$ 个谓词 $\forall a\exists t\,R(e,a,t)$ 枚举集合 $V_e$，每验证完前 $j$ 个见证便加入 $j$，于是谓词为真当且仅当 $V_e$ 无限。并行考察有限二进制串 $\sigma$ 与整数 $j\ge|\sigma|$，若每个 $\sigma_e=1$ 的 $V_e$ 均已出现至少 $j$ 项，就为这对 $(\sigma,j)$ 输出一次 $\sum_{e<|\sigma|}\sigma_e4^{-e-1}$。空串保证无穷输出。对固定的 $|V_e|<\infty$，错误位 $\sigma_e=1$ 只能出现在 $|\sigma|\le j\le|V_e|$ 的有限多对中。故对每个长度 $d$，足够晚的输出在前 $d$ 位没有错误的 $1$，其后位权之和至多 $4^{-d}/3$。另一方面，取 $\sigma$ 为长 $d$ 的真值前缀，它对应无穷多个可输出的 $j$。令 $d\to\infty$，上极限恰为 $\sum_{e:\,|V_e|=\infty}4^{-e-1}$。从各位读出两个切集，求得 $u_*,b$，再用夹逼即可。
+
+\emph{把上极限写入基准。}
+给任意有理数列 $s_k\in[4,5]$，记 $s=\limsup s_k$。置
+\[
+ N_0=0,\quad N_{k+1}=2^{\lceil 2^k s_k\rceil},\quad
+ D_k'=N_{k+1}-N_k,\quad
+ \ph(N_k+t)=N_{k+1}+t\quad(0\le t<D_k').
+ \tag{E4}\label{eq:effective-offset}
+\]
+因 $4\le s_k\le5$，相邻端点的幂指数之差至少为 $3\cdot2^k$，所以 $D_{k+1}'\ge D_k'$，首块宽度为 $D'_0=N_1$。从一块末项到下一块首项的像之差为 $D_{k+1}'-D_k'+1$，故图严格递增且 $\ph(n)>n$。固定偏移 $t$ 在以后每块都合法，$\ph^m(N_k+t)=N_{k+m}+t$。
+
+给定 $n$，计算 $\ph(n)$ 只需读取有限多项 $s_k$。为证明存在性并估计 $b$，令 $S_k=\sup_{j\ge k}s_j$、$M_{k+1}=2^{2^k S_k+1}$。由 $4\le S_k\le5$ 及 $S_{k+1}\le S_k$ 得 $M_{k+1}$ 非降、$N_{k+1}\le M_{k+1}$ 及 $M_{k+2}\le M_{k+1}^2$。原变量上解取 $W(N_k+t)=2M_{k+1}^2(t+1)$。第 $(k,t)$ 行在下一块之前共有 $N_{k+1}$ 项，每项的偏移加一至多为 $N_{k+1}$，故其总和至多 $2M_{k+1}^4$。下一块的前 $t+1$ 项至多 $2M_{k+2}^2(t+1)^2$，两项之和至多 $W(N_k+t)^2$。因此有解。沿原点端点 $N_k$ 使用此上界及 $S_k\downarrow s$，得 $b_0=b(0)\le2s\log 2$。
+
+反向先由 $u_*\ge b$ 及单调性得 $x_*(N_k+t)\ge\exp(2^kb_0)$。若下界还乘有 $C(t+1)^\alpha$，$0\le\alpha\le1$，行中只留下一块前 $t+1$ 项，利用 $\sum_{j=1}^{t+1}j^\alpha\ge(t+1)^{1+\alpha}/2$，新乘因子为 $\sqrt{C/2}(t+1)^{(1+\alpha)/2}$。由 $(C,\alpha)=(1,0)$ 迭代取极限，得乘因子 $(t+1)/2$。根行 $N_k$ 包含本块，故
+\[
+ u_*(N_k)\ge 2^{k-1}b_0+\tfrac12\log\!\bigl(D_k'(D_k'+1)/4\bigr).
+\]
+由 $N_{k+1}/2\le D_k'\le N_{k+1}$，有 $\log D_k'=2^k s_k\log 2+O(1)$。将上式除以 $2^k$ 再取上极限，得 $b_0\ge b_0/2+s\log 2$。沿固定偏移 $t$，上解给出折扣极限上界 $2^{k+1}s\log 2$，而 $b(N_k+t)\ge b(N_k)=2^kb_0$，两者相等。于是
+\[
+ b(N_k+t)=2^kb_0,\qquad b_0=2(\log 2)\limsup_k s_k .
+ \tag{E5}\label{eq:effective-limsup}
+\]
+该族的端点和发散，因为折扣后的对数下标沿端点有正常数下界。任一有界有理输入可先用 $z\mapsto4+(1+z/(1+|z|))/2$ 送入 $(4,5)$。其有界性保证像列的上极限也在该开区间内，故可反解。
+
+若 $s_k\downarrow s$，可在 $W$ 中直接取 $M_{k+1}=N_{k+1}$，因为 $N_{k+2}\le N_{k+1}^2$。对首块有 $\ph(n)=N_1+n\le32+n$，其余块有 $\ph(n)=N_{k+1}+t\le N_k^2+t$，故总有 $\ph(n)\le32(n+1)^2$。这个 $W$ 由输入列一致可计算。$F^m\log W$ 下降到不动点，该点夹在 $u_*$ 与 $\log W$ 之间。两界沿每条固定偏移的端点轨道有相同折扣极限，由第~\ref{sec:foundation}~节的唯一性，此点为 $u_*$。配合 $w_m\uparrow u_*$ 可从 $(s_k)$ 一致计算所需的整个 $u_*$。任意 $\mathrm{MCT}$ 输入减去首项得非负非降列 $(z_k)$，再取 $s_k=5-z_k/(1+z_k)$。由 \eqref{eq:effective-limsup} 取极限并反解，即得已给 $u_*$ 时的下归约。
+
+\emph{两个方向的根值。}
+令 $c_0=12\log 2$。对 $c\ge c_0$ 定义
+\[
+ G_c(N_k+t)=2^k c,\qquad W_c(N_k+t)=2\exp(2^kc)(t+1).
+\]
+$G_c$ 是对数下解。由于 $2\log N_{k+1}\le 2^k c$，下一块之前的行和至多为
+$2\exp(2^kc)N_{k+1}^2\le2\exp(2^{k+1}c)$。下一块的部分和至多为 $2\exp(2^{k+1}c)(t+1)^2$，两段相加至多为 $W_c(N_k+t)^2$。$G_c$ 与 $\log W_c$ 有相同端点极限，故上下迭代唯一确定解 $U_c$，且 $0\le U_c(N_k)-2^kc\le\log 2$。利用 $N_k=\ph^k(0)$，此算法可由图和 $c$ 的名字一致求得 $U_c$。
+
+在提取规约中，由 $(s_k)$ 一致计算输入解 $U_{c_0}$，其输出根为 $c_0-b_0$。在重建规约中，由同一输入列一致计算相对参数 $G_{c_0}$，所得为 $U_{c_0+b_0}$，其根也足以恢复 $b_0$。事实上 $f(c)=U_c(0)$ 可相对于该图一致计算，并且严格递增。若 $c_2>c_1$，则由比较 $U_{c_2}\ge U_{c_1}$，并在 $2^k(c_2-c_1)>\log 2$ 的 $N_k$ 处严格。各行权重为正，严格不等式沿 $0,N_1,\ldots,N_k$ 反向传回原点。给 $y=f(c_0+b_0)$ 后，枚举长度小于 $2^{-l}$ 且 $f(a)<y<f(b')$ 的有理区间 $(a,b')\subset(c_0,\infty)$。由 $b_0>0$ 及严格单调性，这样的区间存在，两个严格比较可半判定，故可找回 $c_0+b_0$。结合 \eqref{eq:effective-limsup}，一般有界输入给出 $\mathrm{LS}$ 下界，非增输入给出附带 $u_*$ 的 $\mathrm{MCT}$ 下界。
+
+例如，取可计算的非增列 $s_k$，其极限为 $5-\sum_{e\in K}4^{-e-1}$。在这一张可计算严格图上，$u_*,U_{c_0},G_{c_0}$ 都可计算，这三个求值问题的输出根值均有停机集的图灵度。另取前述无限性编码，以 $V_e$ 遍历可枚举集，把每个输出有理数加 $4$ 作为新的 $s_k$。所得另一张可计算严格图满足 $b(0)\equiv_T\mathbf 0''$，因为可枚举集的无限性是 $\Pi^0_2$ 完备谓词。
+\end{proof}
+
+\begin{proposition}\label{prop:effective-mass}
+记 $P(i,j)=\exp(u_*(j)-p u_*(i))$，$T(d)=F(u_*+d)-u_*$。以 $J_i$ 表示对每个合法轮廓 $h$ 都满足 $h(j)=p h(i)$ 的所有 $j\le\ph(i)$，记 $q_i=\sum_{j\in J_i}P(i,j)$。若给定可计算的非负非降函数 $W$，满足
+\[
+ W(i)\ge\beta[W(\ph(i))-\log q_i],\qquad
+ \lim_m\beta^m W(\ph^m(i))=0,
+\]
+则由公共输入和 $u_*,W$ 即可双向换算，第 $m$ 步的误差上界均为 $\beta^mW(\ph^m(i))$。特别地，若给出正下界 $\delta$ 的名字并承诺所有 $q_i\ge\delta$，可取常数 $W=-\log\delta/(p-1)$。
+\end{proposition}
+\begin{proof}
+端点属于 $J_i$，故 $q_i>0$。保留 $J_i$ 的项得
+$h(i)+\beta\log q_i\le T(h)(i)\le h(i)$。对每个不在 $J_i$ 的行内点取一个能严格分离它与端点的轮廓，有限求和再放大，便使这些点在指数和中的相对份额趋于零，所以差值 $h(i)-T(h)(i)$ 的上确界恰为 $-\beta\log q_i$。对 $T(h-W)$ 同样保留 $J_i$，用 $W(j)\le W(\ph(i))$ 得 $h-W\le T(h-W)$。沿每条端点轨道，$u_*+h-W$ 与 $u_*+h$ 的折扣极限都为 $b+h$，因为折扣后的 $W$ 趋于零。由轮廓唯一性，$T^m(h-W)$ 与 $T^m h$ 夹住 $u_h-u_*$。取一次 $T$ 后差至多是该有限行最大差的 $\beta$ 倍，迭代即得所给上界。提取时直接用 $0\le h-(u_h-u_*)\le W$ 沿端点缩放。两向均可搜索使该可计算误差上界严格小于指定精度的 $m$。
+\end{proof}
+
+\begin{proposition}\label{prop:effective-fixedgraph}
+以 $\ph,p,u_*$ 为公共数据，在任意给定的辅助预言机下，整个提取映射和整个重建映射的可计算性等价。有可计算的 $\ph,p,u_*$ 使两映射均可计算而 $b(0)$ 不可计算。
+\end{proposition}
+\begin{proof}
+给定重建算法与 $u$，唯一对应的 $h$ 落在有效紧盒 $\prod_n[0,u(n)]$，因为 $0\le h\le g_u\le u$。非负、非降及齐次条件有效闭，重建结果等于 $u$ 也是该子空间的有效闭条件。逐坐标搜索短有理开区间，使其坐标逆像与已经枚举出的不可行开集覆盖全盒，即能恢复唯一点。各盒均是有效紧立方体 $[0,1]^{\NN}$ 在逐坐标乘以已知上端点下的可计算像，故有限基本开覆盖可半判定，即使某个区间退化为单点。反向使用 $\prod_n[0,u_*(n)+h(n)]$、有效闭的解方程及所给提取算法。这里使用对向映射在整个定义域上的算法。
+
+例取 $p=2$ 和 $[4,5]$ 内可算的非增有理数列 $s_k\downarrow s$，其中 $s$ 不可算。从第 $0$ 块起依次排列长度为 $2^{e_k}$ 的块，$e_k=\lceil 2^ks_k\rceil$。在第 $k$ 块令 $\ph$ 恒等于下一块前 $2^{2e_k-e_{k+1}}$ 个点的末点。由 $e_k<e_{k+1}\le2e_k$，该项数在 $1$ 与下一块宽度之间。所得 $\ph$ 非降且块内恒定。写 $v_k=e_k\log 2$。解在块内恒定且每行含自身全块，故 $u_*\ge v$。以 $\exp v$ 计，本块和下一块可见部分的质量都等于 $\exp(2v_k)$，而旧块连同本块至多 $2\exp(2v_k)$。从而 $v+\log 3$ 是上解，$v$ 是下解，夹宽经 $m$ 次迭代为 $2^{-m}\log 3$。故 $u_*$ 可算。原点的第 $k$ 个端点在第 $k$ 块，$2^{-k}v_k\to s\log 2$，从而 $b(0)=s\log 2$。
+
+每个齐次 $h$ 也在块内恒定，所以下一块的可见部分属于 $J_i$。其 $P$ 质量至少为 $\exp(2v_k-2(v_k+\log 3))=1/9$。命题~\ref{prop:effective-mass}~给出两个换算方向共同的误差界 $2^{-m}\log 9$。
+\end{proof}

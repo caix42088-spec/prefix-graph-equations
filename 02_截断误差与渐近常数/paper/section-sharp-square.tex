@@ -1,0 +1,232 @@
+\section{平方倍增模型的锐截断常数}\label{sec:sharp-square}
+
+IMC 2026 第 9 题由 Ilya I.~Bogdanov 和 Aleksandr Kuznetsov 提出，
+要求由 \(a_n^2=\sum_{j=1}^{2n-1}a_j\)（所有 \(n\ge1\)）推出 \(a_n\ge2n-1\)。
+线性列 \(2n-1\) 自身实现等号。参见原题及主办方解答~\cite{imc}。
+有限问题要求 \(a_1,\ldots,a_{2N-1}\) 均为正数，并满足
+\[
+ a_n^2\ \ge\ \sum_{j=1}^{2n-1}a_j\qquad(1\le n\le N).
+\]
+记 \(I_N(n)\) 为取遍这些向量时第 \(n\) 项的下确界，\(b_n=2n-1\)。
+原研究笔记对固定的 \(n\ge2\) 得到 \(b_n-I_N(n)=\Theta_n(N^{-2})\)，并将三次因子
+\(b_n^3-b_n\) 前的候选常数夹在 \(\pi^2/96\) 和 \(\pi^2/24\) 之间（见~\cite{prior}）。
+
+\begin{theorem}\label{thm:square-cutoff}
+存在与 \(n\) 无关的常数 \(\kappa>0\)。对每个固定的 \(n\ge2\)，
+\begin{equation}\label{eq:square-constant}
+ \boxed{\displaystyle
+ \lim_{N\to\infty}N^2\bigl[b_n-I_N(n)\bigr]=(b_n^3-b_n)\kappa .}
+\end{equation}
+更强地，对于任意整数列 \(m_N\ge2\) 且 \(m_N/N\to0\)，有
+\[
+ \sup_{2\le n\le m_N}
+ \left|\frac{N^2[b_n-I_N(n)]}{b_n^3-b_n}-\kappa\right|\longrightarrow0.
+\]
+其中 \(I_N(1)=1\)。为写出 \(\kappa\)，令 \(f\) 是正连续剖面
+\begin{equation}\label{eq:square-continuum}
+ f(x)^2=\int_0^{\min(2x,1)}f(y)\,\dd y,\qquad
+ 0<x\le1,\qquad f(x)/x\longrightarrow 2\quad(x\downarrow0)
+\end{equation}
+的唯一解，取 \(B=f(1)\)、\(h(x)=1-f(x)/(2x)\)。则
+\begin{equation}\label{eq:square-flux-constant}
+ \boxed{\displaystyle
+ \kappa=
+ \frac{\frac14+\frac{B^2}{32}
+       +\frac12\displaystyle\int_0^1 \frac{h(x)^2}{x^3}\,\dd x}
+      {4\bigl(\log 2-\frac14\bigr)} .}
+\end{equation}
+\end{theorem}
+
+\subsection{有限不动点与连续剖面}
+
+令 \((T_Nv)_n=\sqrt{\sum_{j\le \min(2n-1,N)}v_j}\)。
+从全 \(1\) 向量迭代 \(T_N\) 时，每项单调增加并由 \(b_n\) 控制，所以极限是正不动点。
+比较两个正向量时，\(T_N\) 将逐项比值的上界由 \(r\) 压到 \(\sqrt r\)。
+因此正不动点唯一，且位于任意正上解之下。
+任何有限合法向量的前 \(N\) 项都是上解。反过来，将不动点乘 \(1+\varepsilon\)
+时，各平方约束至少多出 \(\varepsilon(1+\varepsilon)\) 的余量。
+将末段各项固定为同一个足够小的正数。保留这段常量后，原不动点是下解，
+放大后的向量是上解，迭代在二者之间得到一组满足前 \(N\) 条等式的正数。
+令 \(\varepsilon\downarrow0\)，得到不动点各项恰为 \(I_N(n)\)。
+因此把有限约束改成等式时，所得下确界也相同。
+
+对 \(0<\theta<\pi\)，记 \(s_\theta(n)=\sin(b_n\theta)/\sin\theta\)。
+通过余弦差望远镜求和，
+\begin{equation}\label{eq:square-sine-sum}
+ \sum_{j=1}^{m}\sin((2j-1)\theta)=\frac{\sin^2(m\theta)}{\sin\theta}.
+\end{equation}
+所以 \(s_\theta(n)^2=\sum_{j\le b_n}s_\theta(j)\)。
+取 \(\theta=\pi/(2N)\)，前 \(N\) 项为正，后续至 \(2N-1\) 的项为负。
+有限求和将后者删去，因此 \(s_\theta\le T_Ns_\theta\)，比较给出 \(s_\theta(n)\le I_N(n)\le b_n\)。
+令 \(x_n=(n-\frac12)/N\)。由
+\(s_\theta(n)=1+2\sum_{j=1}^{n-1}\cos(2j\theta)\) 及 \(1-\cos u\le u^2/2\)，得到
+\begin{equation}\label{eq:square-uniform-cubic}
+ 0\le 1-I_N(n)/b_n\le \frac{\pi^2}{6}x_n^2 .
+\end{equation}
+
+在第 \(n\) 个网格小区间内置 \(f_N=I_N(n)/N\)，并置 \(f_N(0)=0\)。
+端点 \(2x_n=(2n-1)/N\) 落在网格边上，因此 \(f_N(x_n)^2\) 恰为
+从 \(0\) 到 \(\min(2x_n,1)\) 的 \(f_N\) 积分。
+函数 \(J_N(x)=[\int_0^{\min(2x,1)}f_N]^{1/2}\) 一致有界，
+满足 \(|J_N(x)-J_N(y)|\le2\sqrt{|x-y|}\)，因为 \(0\le f_N\le 2\)。
+各格内 \(f_N=J_N(x_n)\)，故 \(\|f_N-J_N\|_\infty=O(N^{-1/2})\)。
+紧性定理给出一致收敛的子列，其极限满足 \eqref{eq:square-continuum} 的积分方程。
+由 \eqref{eq:square-uniform-cubic}，极限满足
+\begin{equation}\label{eq:square-h-bound}
+ 0\le h(x)\le \frac{\pi^2}{6}x^2\qquad(0<x\le1).
+\end{equation}
+极限在原点右侧为正，并因积分方程输出非降而处处为正。
+
+若 \(f,\widetilde f\) 都满足 \eqref{eq:square-continuum}，则
+\(r=\sup_{0<x\le1} f(x)/\widetilde f(x)\) 有限。
+由方程，逐点有 \(f/\widetilde f\le\sqrt r\)，所以 \(r\le1\)。
+互换两者得到唯一性。于是全列 \(f_N\) 一致收敛到 \(f\)。
+由方程，\(f\) 在 \([1/2,1]\) 等于 \(B\)，且 \(B^2=\int_0^1 f\)。
+
+\subsection{对数尺度上的三次缺口}
+
+把 \(f\) 在 \(x>1\) 处延拓为零，并继续定义 \(h(x)=1-f(x)/(2x)\)。
+令 \(G(t)=e^{-2t}h(e^t)\)，\(Z=\log 2-E\)，其中 \(E\) 服从速率为 \(4\) 的指数分布。
+记 \((Pg)(t)=\E\,g(t+Z)\)，\(\mu=\E Z=\log 2-\tfrac14>0\)。
+\(Z\) 的密度为 \(\tfrac14 e^{4z}\mathbf1_{\{z\le\log 2\}}\)，所以
+\[
+ (PG)(\log x)=\frac{1}{4x^4}\int_0^{2x}y\,h(y)\,\dd y.
+\]
+由 \eqref{eq:square-continuum}，当 \(x\le1\) 时，
+\[
+ (1-h(x))^2=1-\frac{1}{2x^2}\int_0^{2x}y\,h(y)\,\dd y.
+\]
+当 \(x>1\) 时则 \(h(x)=1\)，且积分为 \(2x^2-B^2/2\)。
+故 \(G=PG+q\)，其中
+\begin{equation}\label{eq:square-source}
+ q(\log x)=
+ \begin{cases}
+ \dfrac{h(x)^2}{2x^2},&0<x\le1,\\[4pt]
+ \dfrac{1}{2x^2}+\dfrac{B^2}{8x^4},&x>1.
+ \end{cases}
+\end{equation}
+因此 \(G,q\) 有界，\(G(+\infty)=0\)，\(q(-\infty)=0\)，且
+\[
+ \int_{\mathbb R}q(t)\,\dd t=\frac14+\frac{B^2}{32}
+   +\frac12\int_0^1 h(x)^2\,\frac{\dd x}{x^3}.
+\]
+
+需要证明的是 \(G\) 在负无穷处本身收敛。对每个固定的位移 \(a\)，
+迭代 \(G=PG+q\) 共 \(k\) 次。有限个 \(P^j q\) 都在负无穷趋零。
+若 \(p_k\) 为 \(k\) 个独立 \(Z\) 的和的密度，则
+\[
+ \limsup_{t\to-\infty}|G(t+a)-G(t)|
+ \ \le\ \|G\|_\infty\,\|p_k(\cdot-a)-p_k\|_{L^1}.
+\]
+\(p_k\) 是形状 \(k\)、速率 \(4\) 的 Gamma 密度的平移与反射。
+它单峰，所以右侧的 \(L^1\) 距离至多 \(2|a|\,\|p_k\|_\infty\)。
+对 \(k\ge2\)，其峰值为 \(4e^{-(k-1)}(k-1)^{k-1}/(k-1)!=O(k^{-1/2})\)。
+令 \(k\to\infty\)，得到 \(G(t+a)-G(t)\to0\)。
+
+置 \(J(t)=\E\int_0^Z G(t+u)\,\dd u\)，其中积分按有向区间理解。
+对任意 \(v<t\)，换序积分得
+\(J(t)-J(v)=\int_v^t(PG-G)(s)\,\dd s\)。
+由 \(G(+\infty)=0\) 和 \(\E|Z|<\infty\)，\(J(+\infty)=0\)，从而
+\(J(t)=\int_t^\infty q(s)\,\dd s\)。
+由前一段的局部平移估计和支配收敛，
+\(J(t)-\mu G(t)=\E\int_0^Z[G(t+u)-G(t)]\,\dd u\to0\)
+当 \(t\to-\infty\)。这给出
+\[
+ \lim_{t\to-\infty}G(t)=\frac{\int_{\mathbb R}q(t)\,\dd t}{\mu}=4\kappa.
+\]
+特别地，\(f(x)=2x-8\kappa x^3+o(x^3)\)，所有趋近原点的子列共享同一个三次系数。
+
+\subsection{从剖面传回离散下标}
+
+固定 \(0<\varepsilon<\kappa\)，取
+\(\theta_\pm=\sqrt{6(\kappa\pm\varepsilon)}/N\)。
+在中心点 \(x_n\) 上，
+\[
+ \frac{s_{\theta_\pm}(n)}{N}
+ =\frac{\sin(2x_n\sqrt{6(\kappa\pm\varepsilon)})}{\sqrt{6(\kappa\pm\varepsilon)}}+o(1).
+\]
+右侧主函数在 \(x\downarrow0\) 时为 \(2x-8(\kappa\pm\varepsilon)x^3+O(x^5)\)。
+取足够小的固定 \(\delta>0\)，令 \(J_N=\lceil\delta N\rceil\)。
+对 \(J_N\le n\le2J_N\)，中心点落在 \([\delta/2,3\delta]\) 内。
+在此固定区间，两条主函数分别与 \(f\) 有严格的、量级为 \(\varepsilon x^3\) 的间隔。
+由 \(f_N\to f\) 一致，故对于充分大的 \(N\)，
+\[
+ s_{\theta_+}(n)\le I_N(n)\le s_{\theta_-}(n)
+ \qquad(J_N\le n\le 2J_N).
+\]
+把 \(\delta\) 取到使 \(2J_N\le N\) 且正弦族在 \(n\le2J_N\) 上为正。
+对 \(n<J_N\)，三列都满足同一未裁剪等式，所用下标至多为 \(2J_N\)。
+若下界与 \(I_N\) 的比值最大值 \(r>1\)，它必在 \(n<J_N\) 达到，
+但该行等式推出 \(r\le\sqrt r\)，矛盾。反向比较 \(I_N\) 与上界同理。
+所以夹逼一直成立至 \(n=1\)。
+
+最后，对所有 \(n\ge2\)，利用余弦表示式并作 Taylor 展开，
+\[
+ \frac{N^2[b_n-s_{\theta_\pm}(n)]}{b_n^3-b_n}
+ =\kappa\pm\varepsilon+O_\kappa((n/N)^2).
+\]
+余项的一致性来自 \(\sum_{j<n}j^4\le n^2\sum_{j<n}j^2\)。
+只要 \(m_N/N\to0\)，最终 \(m_N<J_N\)。
+令 \(N\to\infty\) 再令 \(\varepsilon\downarrow0\)，即得定理~\ref{thm:square-cutoff}。
+
+\subsection{常数的可复验区间}
+
+式 \eqref{eq:square-flux-constant} 也可由连续剖面的逐次积分定义。
+令 \(f_0(x)=\min(2x,1)\)，从 \(f_0\) 出发反复应用积分式的平方根算子得 \(f_j\)。
+由 \eqref{eq:square-h-bound} 及平台性质，\(f\le f_0\le 2 f\)，且 \(f_0\) 为上解。
+令 \(\eta_j=2^{2^{-j}}-1\)，比值比较给 \(f\le f_j\le(1+\eta_j)f\)。
+将 \(f_j\) 代入式 \eqref{eq:square-flux-constant} 得 \(\kappa_j\)，有
+\[
+ |\kappa_j-\kappa|
+ \le\frac{\eta_j\bigl(17/16+\log(1/\eta_j)\bigr)}{4(\log 2-1/4)}.
+\]
+确实，\(h_j=1-f_j/(2x)\) 满足 \(0\le h-h_j\le\eta_j\) 和 \(h\le 2x^2\)。
+用 \(\min(4x^4,4\eta_jx^2)\) 控制平方差，在 \(\sqrt{\eta_j}\) 处分开积分，
+平台平方项另贡献至多 \(\eta_j/16\)。因此该迭代的误差是 \(O(j2^{-j})\)。
+
+数值认证从 \eqref{eq:square-flux-constant} 出发。取正的分片线性候选 \(\widetilde f\)，
+在最靠近零的小区间取 \(2x\)。若对所有 \(0<x\le1\) 验得 \(0<a\le b\) 且
+\[
+ a\le\frac{\int_0^{\min(2x,1)}\widetilde f(y)\,\dd y}{\widetilde f(x)^2}\le b ,
+\]
+则 \(a\widetilde f\le f\le b\widetilde f\)。这是因为 \(a\widetilde f\) 为积分算子的下解，
+\(b\widetilde f\) 为上解，逐项比值比较与前述平方根压缩相同。
+网格在乘二以后仍与网格对齐，分子和分母在每个网格区间内都是二次多项式。
+在 Bernstein 基中逐项比较三对系数，即可用整数运算在整个区间上核验残差。
+代入 \(u=1/x\) 后，线性候选给出的 \(h\) 界在各格内是 \(u\) 的仿射函数，
+其平方乘 \(u/2\) 可精确积分。原点小区间由 \eqref{eq:square-h-bound} 控制，
+\(\log 2\) 则由 \(2\sum_{k\ge0}3^{-(2k+1)}/(2k+1)\) 的几何尾界控制。
+随附脚本包含所有向外取整。另用均匀网格作独立认证。
+积分平方根算子保持递增凹性。对凹的输入 \(v\)，由
+\(v(y)^2\ge2v'_+(y)\int_0^y v\) 得到平方根输出的导数在未截断段非增。
+从凹的 \(f_0\) 迭代，故 \(f\) 也凹。
+用曲率测度 \(-\dd f'\) 在每个区间积累梯形差。
+一格 \([a,b]\) 内，位于 \(s\) 的单位斜率下跳贡献 \((s-a)(b-s)/2\)，
+由此对网格前缀 \([0,y]\) 的梯形差可用
+\(\tfrac{1}{8}(\text{格宽})^2[f'_+(0)-f'_-(y)]\) 控制。
+设网格有 \(M\ge4\) 等分，格宽 \(\Delta=1/M\)。
+在 \(0<y<1/2\) 上，微分积分方程并用 \(f(y)\le2y\)，由
+\eqref{eq:square-h-bound} 得
+\[
+ f'(y)=\frac{f(2y)}{f(y)}\ge2(1-h(2y)),\qquad
+ 2-f'(y)\le \frac{4\pi^2}{3}y^2 .
+\]
+对 \(y\ge1/2\)，同一上界也适用于 \(2-f'_-(y)\)，因为 \(f\) 非降且
+\(4\pi^2 y^2/3\ge2\)。另一方面，
+\[
+ \int_0^y f(x)\,\dd x
+   = f(y/2)^2
+   \ge (1-\pi^2/24)^2y^2 > y^2/\pi\qquad(0<y\le1).
+\]
+最后一个严格不等式用 \(3<\pi<22/7\) 即可核对。
+由于 \(f'_+(0)=2\)，梯形差至多为 \(\pi^2\Delta^2y^2/6\)。
+因此对每个非零网格端点 \(y\)，梯形和在积分的 \(1-r\) 倍与积分之间，其中
+\(r=\pi^3/(6M^2)<11/(2M^2)\)。
+将积分方程在网格点的积分换成梯形和并取平方根，得正网格上的单调算子。
+它具有平方根齐次性，故 \((1-r)f(i/M)\) 与 \(f(i/M)\) 分别给出下、上解。
+同一比值压缩表明其正不动点 \(q_i\) 唯一，且
+\((1-r)f(i/M)\le q_i\le f(i/M)\)。
+程序以有理因子 \(11/(2M^2)\) 实现此夹逼，凹性再给网格之间的弦与延长线包围。
+
+\input{section-square-certificate}
+例如 \(n=2\) 时，\(N^2[3-I_N(2)]\to24\kappa\approx6.13779103\)。

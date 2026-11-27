@@ -1,0 +1,236 @@
+\section{任意前缀端点的存在判据与正解分类}
+\label{sec:nonmonotone}
+
+本节允许任意映射 $\ph:\NN\to\NN$。仍取 $p>1$、$\beta=1/p$，令
+\[
+ (Fv)(i)=\beta\log\sum_{j=0}^{\ph(i)}\ee^{v(j)}.
+\]
+若 $u=Fu$，则 $u(i)$ 随 $\ph(i)$ 非降，因为 $\ee^{pu(i)}$ 是同一个正数列在端点 $\ph(i)$ 的前缀和。以下分别用这个次序给各行排序，并找出每个深度取得最大解值的可达点。
+
+\subsection{行内排序与路径判据}
+
+对 $j\le\ph(i)$ 定义
+\[
+ R_i(j)=\#\{l\le\ph(i):(\ph(l),l)\ge_{\rm lex}(\ph(j),j)\}.
+\]
+这里的字典序先比较像，再比较下标。因此每行的秩恰好遍历 $1,\ldots,1+\ph(i)$。令 $V_R(i)$ 为从 $i=i_0$ 出发的所有有限合法路径的得分上确界，路径得分为
+\[
+   \sum_{t=0}^{L-1}\beta^{t+1}\log R_{i_t}(i_{t+1}).
+\]
+
+\begin{theorem}[按像排序的存在判据]\label{thm:nonmonotone-existence}
+正解存在当且仅当 $V_R$ 逐点有限。此时存在最小对数解 $u_*$，且对一切 $q>1$，
+\begin{equation}
+ V_R(i)\le u_*(i)\le qV_R(i)+\frac{\log\zeta(q)}{p-1}.
+ \label{eq:nonmonotone-zeta}
+\end{equation}
+当 $\ph$ 非降时，$R_i(j)=1+\ph(i)-j$，与定理~\ref{thm:paths} 一致。
+\end{theorem}
+\begin{proof}
+任意正解满足 $x_0^p\ge x_0$、$x_i^p\ge x_0$，故 $u=\log x\ge0$。一行中按定义计入 $R_i(j)$ 的点都满足 $u(l)\ge u(j)$，于是
+$pu(i)\ge\log R_i(j)+u(j)$。沿路径迭代即得 $u\ge V_R$。
+反之，逐点有限的路径值满足 $pV_R(i)\ge\log R_i(j)+V_R(j)$。令
+$c_q=\log\zeta(q)/(p-1)$，逐行按秩求和得
+\[
+ \sum_{j\le\ph(i)}\ee^{qV_R(j)+c_q}
+ \le \ee^{pqV_R(i)+c_q}\sum_{r=1}^{1+\ph(i)} r^{-q}
+ \le \ee^{p(qV_R(i)+c_q)}.
+\]
+所以 $F^n0$ 单调上升并受 $qV_R+c_q$ 控制。逐行只有有限项，可对迭代取极限得到精确解。每个精确解都控制这些迭代，故此极限是最小对数解。
+\end{proof}
+
+\begin{proposition}[处处前进时旧秩仍可失效]\label{prop:nonmonotone-old-rank}
+对每个 $p>1$，存在处处满足 $\ph(n)>n$ 的可解图，使空间秩 $1+\ph(i)-j$ 的路径得分从某点出发无界。
+\end{proposition}
+\begin{proof}
+取整数 $b_0\ge2$ 使 $b_0^{p-1}\ge3$，递推 $b_{k+1}=\lceil b_k^p\rceil$。
+规定 $\ph(b_k)=2b_{k+1}$，其余点取 $\ph(n)=n+1$。
+从 $b_0$ 沿 $b_k\to b_{k+1}$ 前进，每步的折扣空间秩贡献至少为
+$p^{-k-1}\log b_{k+1}\ge\log b_0$。
+
+为验证可解性，置 $t=1/(p-1)$、$a=t+1=pt$。取 $w_{b_k}=(1+b_k)^a$，其余点取 $w_n=(1+n)^t$。由于 $1+b_{k+1}\ge2(1+b_k)$，对任意 $m$ 有
+\[
+ \sum_{j\le m} w_j\le \bigl[1+(1-2^{-a})^{-1}\bigr](1+m)^a.
+\]
+普通点满足 $(1+\ph(n))^a\le 2^a w_n^p$，特殊点满足 $(1+2b_{k+1})^a\le5^a w_{b_k}^p$。故存在只依赖 $p$ 的常数 $D$ 使 $Dw$ 为正超解。从零对数列单调迭代即得正解。
+\end{proof}
+
+\begin{theorem}[排序秩的最优对数系数]\label{thm:nonmonotone-sharp}
+对任意可解的端点映射都有
+\[
+ 0\le u_*(i)-V_R(i)\le\frac{1}{p-1}\log(1+V_R(i))+O_p(1).
+\]
+对每个 $p>1$，有一张可解图满足
+$2i+1\le\ph(i)\le2(i+1)^p-1$。在这张图上 $V_R(i)\to\infty$，且逐点有
+\[
+ u_*(i)=V_R(i)+\frac{1}{p-1}\log(1+V_R(i))+O_p(1).
+\]
+\end{theorem}
+\begin{proof}
+上界由 \eqref{eq:nonmonotone-zeta} 得到。当 $V_R>0$ 时取 $q=1+1/((p-1)V_R)$，使用 $\zeta(q)\le 1+1/(q-1)$。当 $V_R=0$ 时令 $q\to\infty$。
+
+令 $c=1/(p-1)$，以 $\nu_2$ 表示整数的 $2$-进赋值。取
+\[
+ N_i=2(i+1)\,2^{\lfloor(p-1)\nu_2(i+1)\rfloor},\qquad
+ \ph(i)=N_i-1,\qquad a_i=N_i^c .
+\]
+由于 $2^{\nu_2(i+1)}\le i+1$，端点满足所述的两侧界；在 $i=2^k-1$ 后端点有任意大的回落。取整还给出
+$(i+1)^c2^{\nu_2(i+1)}\le a_i\le 2^c(i+1)^c2^{\nu_2(i+1)}$。
+对任意 $v>0$，前 $N$ 个正整数中满足 $2^{\nu_2(s)}\ge v$ 的个数不超过 $N/v$。因此
+\[
+ v\,\#\{j<N:a_j\ge v\}\le 2^cN^{c+1}.
+\]
+按 $\ph$ 排序就是按 $a$ 排序。在实际长度 $N_i$ 上，上式给
+$R_i(j)a_j\le 2^cN_i^{c+1}=2^ca_i^p$。把 $a$ 乘以 $2^{c^2}$ 后沿路径迭代，得到 $V_R$ 的上界。另一方面，$N_i$ 是偶数，且 $i<N_i/2$。对 $N_i/2\le l<N_i$ 有 $N_l\ge2(l+1)>N_i$，故 $R_i(i)\ge N_i/2$。反复走自环得到
+\begin{equation}
+ \log a_i-c\log2\le V_R(i)\le\log a_i+c^2\log2 .
+ \label{eq:nonmonotone-ruler-range}
+\end{equation}
+特别地，判据保证此图可解，且 $V_R(i)\to\infty$。
+
+存在 $c_p>0$，使任意整数 $N\ge1$、任意 $0\le e\le c$ 均满足
+\begin{equation}
+  \sum_{j<N}a_j(1+\log a_j)^e
+  \ge c_p N^{c+1}(1+\log N)^{e+1}.
+  \label{eq:nonmonotone-ruler-moment}
+\end{equation}
+确实，写 $L=\log_2N\ge8$。在 $N/2<j+1\le N$ 中，满足 $\nu_2(j+1)=k$ 的点组成模 $2^{k+1}$ 的一个剩余类。对每个 $0\le k\le L/2$，点数至少为 $\lfloor N/2^{k+2}\rfloor\ge N/2^{k+3}$。每层的 $a$ 权重和至少为 $(N/2)^c N/8$。这些点上 $\log a_j\ge c\log(N/2)$，故 $(1+\log a_j)^e\ge \min(1,c/2)^c(1+\log N)^e$。把各层相加得到所需估计。对 $N<2^8$ 缩小常数即可。
+
+由 \eqref{eq:nonmonotone-ruler-range} 已有 $x_*(i)\ge 2^{-c}a_i$。若
+$x_*(j)\ge B a_j(1+\log a_j)^e$，则在 \eqref{eq:nonmonotone-ruler-moment} 取 $N=N_i$，用 $N_i^{c+1}=a_i^p$ 以及 $1+\log N_i\ge\min(1,1/c)(1+\log a_i)$，得一个与 $e$ 无关的常数 $d_p>0$ 使
+\[
+  x_*(i)\ge (Bd_p)^\beta a_i(1+\log a_i)^{\beta(e+1)} .
+\]
+从 $e=0$ 迭代，指数趋于 $c$，常数迭代 $B\mapsto (Bd_p)^\beta$ 始终有严格正的统一下界。取极限并用 \eqref{eq:nonmonotone-ruler-range} 即得所述下界。
+\end{proof}
+
+\subsection{记录轨道与全部正解}
+
+令
+\[
+ G(t)=\max_{j\le t}\ph(j),\qquad
+ s(i)=\min\{j\le\ph(i):\ph(j)=G(\ph(i))\}.
+\]
+这样 $\ph(s^k(i))=G^k(\ph(i))$。对任意从 $i$ 出发的合法路径 $(X_k)$，归纳可得 $\ph(X_k)\le G^k(\ph(i))$。相应的参数集合为
+\[
+  \mathcal H_R=\{h:\NN\to[0,\infty):
+       \ \ph(i)\le\ph(j)\Rightarrow h(i)\le h(j),\quad h(s(i))=p h(i)\}.
+\]
+等价地，$h(i)=H(\ph(i))$，其中 $H$ 在 $\ph(\NN)$ 上非降且 $H(G(t))=pH(t)$。
+
+\begin{theorem}[记录轨道上的分类]\label{thm:nonmonotone-profile}
+设正解存在。每个精确对数解 $u$ 都有轮廓
+\[
+ \gamma_u(i)=\lim_{m\to\infty}\beta^m u(s^m(i))\in[0,u(i)],\qquad
+ \gamma_u\in\mathcal H_R .
+\]
+对任意 $h\in\mathcal H_R$，以下两式只用图和 $h$ 即可定义
+\begin{align}
+ U_h(i)&=\sup_{n\ge0}(F^nh)(i),\label{eq:nonmonotone-rebuild}\\
+ (Ch)(i)&=\inf_{m\ge0}\sup_{n\ge0}\beta^m(F^nh)(s^m(i)).
+ \label{eq:nonmonotone-closure}
+\end{align}
+$U_h$ 是逐点有限的精确解。$C$ 把 $\mathcal H_R$ 映入自身，保序且满足 $h\le Ch=C(Ch)$。映射 $u\mapsto\gamma_u$ 与 $h\mapsto U_h$ 给出全部精确对数解和 $\{h\in\mathcal H_R:Ch=h\}$ 的保序双射。
+
+写 $b=\gamma_{u_*}$，则逐点有 $\max\{b,h\}\le Ch\le b+h$。
+在 $b=0$ 的情形，整个 $\mathcal H_R$ 都是参数空间。特别地，以下逐点条件足以保证 $b=0$
+\begin{equation}
+  D(i)=\sum_{k\ge1}\beta^k\log(1+G^{k-1}(\ph(i)))<\infty .
+  \label{eq:nonmonotone-envelope}
+\end{equation}
+\end{theorem}
+\begin{proof}
+沿任意合法边 $i\to j$ 有 $pu(i)\ge u(j)$。因此 $\beta^m u(s^m(i))$ 非负且非增，其极限满足 $\gamma_u(s(i))=p\gamma_u(i)$。由于 $G$ 非降、$u$ 随 $\ph$ 非降，$\gamma_u$ 也随 $\ph$ 非降。
+
+先证明轮廓能比较精确解。沿任意合法无限路径定义
+$a_u=\lim_{k\to\infty}\beta^k u(X_k)$。对任意 $k,m$ 都有
+$u(X_{k+m})\le u(s^m(X_k))$。先令 $m\to\infty$，再用 $\gamma_u\le u$，得
+\[
+  a_u\le\beta^k\gamma_u(X_k)\le\beta^ku(X_k).
+\]
+故 $\beta^k\gamma_u(X_k)\to a_u$。若两解在某点有 $u(i)>v(i)$，由逐行和之比有
+$p(u-v)(i)\le\max_{j\le\ph(i)}(u-v)(j)$。依次选取达到最大值的点，在所得路径上
+$\beta^k(u-v)(X_k)\ge u(i)-v(i)>0$，所以 $a_u>a_v$。这说明 $\gamma_u\le\gamma_v$ 蕴含 $u\le v$。
+
+给定 $h\in\mathcal H_R$。每行的 $h$ 值都不超过 $h(s(i))=ph(i)$，且记录点达到该值。因此
+$Fh\ge h$ 且 $F(u_*+h)\le u_*+h$。
+从 $h$ 出发的迭代逐点上升，受 $u_*+h$ 控制。其极限 $U_h$ 是精确解，且
+$h\le U_h\le u_*+h$。沿记录轨道乘折扣再取极限，可得
+$Ch=\gamma_{U_h}$，以及 $h\le Ch\le b+h$。最小性给 $U_h\ge u_*$，从而 $Ch\ge b$。
+
+若 $u$ 已是精确解，则 $\gamma_u\le u$，所以 $U_{\gamma_u}\le u$。另一方面 $U_{\gamma_u}\ge\gamma_u$ 给出 $\gamma_{U_{\gamma_u}}\ge\gamma_u$，刚才的轮廓比较证明 $U_{\gamma_u}=u$。因此 $C(Ch)=Ch$，固定点与解互逆对应。两映射的保序性分别来自逐点取极限及 $F$ 的单调性。
+
+最后，若 \eqref{eq:nonmonotone-envelope} 成立，则 $D$ 随 $\ph$ 非降，且
+$D(i)=\beta[\log(1+\ph(i))+D(s(i))]$，故 $FD\le D$、$u_*\le D$。量 $\beta^kD(s^k(i))$ 正是 $D(i)$ 的第 $k$ 项后尾和，趋于零。于是 $b=0$，前述夹逼给出 $Ch=h$。
+\end{proof}
+
+\subsection{由图预先确定的参数不等式}
+
+当 $b$ 可取正值时，可以先在图上计算一组只与终点阈值有关的量，再用它们检验任意候选轮廓。记 $J=\ph(\NN)$。对 $q\in J$，令 $w_q(j)$ 在 $\ph(j)\ge q$ 时为 $0$，其余取 $-\infty$。取 $\ee^{-\infty}=0$、$\log0=-\infty$，定义
+\[
+  L_n(o;q)=(F^nw_q)(o).
+\]
+当从 $o$ 出发存在 $n$ 步合法路径使终点像至少为 $q$ 时，$L_n(o;q)$ 有限且非负；其他情形下它等于 $-\infty$。
+
+\begin{theorem}[终点阈值与临界参数区域]\label{thm:nonmonotone-threshold}
+对任意可解图及 $h=H\circ\ph\in\mathcal H_R$，
+\begin{equation}
+ (Ch)(i)=\lim_{m\to\infty}\ \sup_{n\ge0,\ q\in J}
+ \bigl[\beta^m L_n(s^m(i);q)+\beta^{m+n}H(q)\bigr].
+ \label{eq:nonmonotone-threshold}
+\end{equation}
+特别地，即使 $b>0$，当 $G$ 在 $J$ 上的逃逸轨道类数 $d$ 有限时，全部正解的参数区域是由图确定的闭半空间之交。具体地，从每个逃逸类中取一个代表 $t_r\in J$，选 $i_r$ 使 $\ph(i_r)=t_r$，令 $H_r=H(t_r)$。其中两个点同类是指它们各自迭代有限步后会合。对第 $r$ 类中的 $q$，定义 $\nu(q)=v-u$，其中 $G^u(q)=G^v(t_r)$。对 $1\le a,r\le d$ 及 $l\in\mathbb Z$，定义
+\[
+ K_{a,r,l}=\limsup_{m\to\infty}
+   \sup_{\substack{n\ge0,\ q\text{ 属第 }r\text{ 类}\\\nu(q)-m-n=l}}
+       \beta^m L_n(s^m(i_a);q),\qquad \sup\varnothing=-\infty.
+\]
+在 $\mathcal H_R$ 的坐标区域内，所需的全部附加不等式为
+\begin{equation}
+   H_a\ge b(i_a),\qquad H_a-p^l H_r\ge K_{a,r,l}
+     \quad(1\le a,r\le d,\ l\in\mathbb Z).
+   \label{eq:nonmonotone-affine}
+\end{equation}
+当只有一个逃逸类时，参数区域简化为半直线 $H_1\ge b(i_1)$。
+\end{theorem}
+\begin{proof}
+固定 $i,m,n$。每个可达叶点 $j$ 都满足
+$0\le\beta^{m+n}h(j)\le h(i)$，这是由记录轨道的支配性得到的。从每个阈值上单独保留满足 $\ph(j)\ge q$ 的叶点，给出
+\[
+ \sup_{q\in J}[\beta^m L_n(s^m(i);q)+\beta^{m+n}H(q)]
+       \le \beta^m(F^n h)(s^m(i)).
+\]
+为反向估计，用宽度 $\epsilon>0$ 对 $[0,h(i)]$ 向下分档。对每个有相应点的档底 $k\epsilon$，取满足 $\beta^{m+n}H(q)\ge k\epsilon$ 的最小 $q\in J$。至多有 $M=1+\lfloor h(i)/\epsilon\rfloor$ 个这样的阈值。对每个可达叶点，函数 $H(q)+w_q$ 在这些阈值上的最大值与 $h(j)$ 相差至多 $\epsilon p^{m+n}$。对 $M$ 个边界函数取最大值时，逐行求和有
+\[
+ F^n(\max_b v_b)\le\max_b F^n v_b+
+             \log M\sum_{j=1}^{n}\beta^j
+         \le \max_b F^n v_b+\frac{\log M}{p-1}.
+\]
+利用 $F^n(v+c)=F^nv+\beta^nc$，以上归一化上、下界的差至多为
+$\epsilon+\beta^m\log M/(p-1)$，对 $n$ 一致。取 $\epsilon=p^{-m/2}$，对 $n$ 取上确界，再令 $m\to\infty$，由 \eqref{eq:nonmonotone-closure} 得 \eqref{eq:nonmonotone-threshold}。
+
+逃逸的 $G$ 轨道严格递增，故 $\nu(q)$ 与会合时间的选取无关，且 $H(q)=p^{\nu(q)}H_r$。有界轨道上的 $H$ 恒为零。若 $L_n(s^m(i_a);q)$ 有限，必有 $q\le G^{m+n}(t_a)$。取 $k$ 使 $t_a\le G^k(t_r)$，在此不等式及 $q\le G^{m+n+k}(t_r)$ 上利用会合关系与严格递增性，得 $\nu(q)-m-n\le k$。另外
+\[
+  \beta^m L_n(s^m(i_a);q)\le \beta^m u_*(s^m(i_a))\longrightarrow b(i_a),
+\]
+因为 $w_q\le0$ 且 $F^n0\le u_*$。在 \eqref{eq:nonmonotone-threshold} 中，若 $q$ 属有界轨道，或 $l=\nu(q)-m-n\to-\infty$，相应项的上极限至多为 $b(i_a)$。其余取上极限的子列，可再取子列固定 $r$ 及整数 $l$。反过来，对每个固定的 $r,l$，相应下界由取子族得到，而 $Ch\ge b$。从而
+\[
+ (Ch)(i_a)=\max\{b(i_a),\ \sup_{r,l}(K_{a,r,l}+p^l H_r)\}.
+\]
+由于 $C$ 广延，\eqref{eq:nonmonotone-affine} 恰使 $C(h)$ 与 $h$ 在代表上相等，进而在全部点相等。坐标区域 $\mathcal H_R$ 本身由非负性及有序点上的比较给出，也是闭半空间之交。
+
+若只有一个逃逸类，$H_1\ge b(i_1)$ 使 $h-b$ 成为 $\mathcal H_R$ 中的非负轮廓。以 $b+(h-b)$ 作下边界、$u_*+(h-b)$ 作上解迭代，二者的记录轮廓都为 $h$，故 $Ch=h$。若 $b(i_1)=0$，同一结论已由定理~\ref{thm:nonmonotone-profile} 给出。
+\end{proof}
+
+\begin{proposition}[两种步宽的完整例子]\label{prop:nonmonotone-two-strides}
+置 $\ph(2n)=2n+5$、$\ph(2n+1)=2n+3$。全部正解由
+$0\le A\le B\le pA$ 中的 $(A,B)$ 唯一参数化。沿普通端点轨道，对于每个解、每个起点都有 $\lim_{k\to\infty}p^{-k}u(\ph^k(i))=0$。
+\end{proposition}
+\begin{proof}
+因为 $\ph(i)\le i+5$，式 \eqref{eq:nonmonotone-envelope} 的右侧不超过
+$\sum_{k\ge1}\beta^k\log(1+i+5k)=O_p(1+\log(i+2))$，且 $D$ 是上解，故正解存在且 $b=0$。像集是 $3,5,7,\ldots$，在这些奇数上有 $G(t)=t+4$。写 $A=H(3)$、$B=H(5)$，则
+\[
+ H(4n+3)=p^n A,\qquad H(4n+5)=p^n B.
+\]
+非降性恰好要求 $A\le B\le pA$。定理~\ref{thm:nonmonotone-profile} 现给出所有解。对每个参数有 $u_*\le D$、$U_h\le u_*+h$，且 $H(t)=O_{A,B,p}(p^{t/4})$。普通端点轨道一步后成为奇数，此后每步增加 $2$。于是 $p^{-k}h(\ph^k(i))=O_{i,A,B,p}(p^{-k/2})$，$p^{-k}D(\ph^k(i))$ 也趋于零，得所述极限。
+\end{proof}

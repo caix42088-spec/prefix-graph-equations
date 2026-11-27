@@ -1,0 +1,8 @@
+p=2, widths=[2, 4, 16, 256]: all 821 finite edges satisfy the barrier.
+p=3, widths=[2, 8, 512]: all 707 finite edges satisfy the barrier.
+p=4, widths=[2, 16, 65536]: all 71241 finite edges satisfy the barrier.
+p=3/2, widths=[4, 8, 23, 111, 1170]: all 20334 finite edges satisfy the squared barrier.
+p=2, finite prefix, width 2: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 4: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 16: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
+p=2, finite prefix, width 256: rigorous outward intervals satisfy X_k^4 >= (m H_m)^2 X_(k+1).
