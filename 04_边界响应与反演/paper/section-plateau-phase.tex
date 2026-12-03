@@ -1,0 +1,154 @@
+\subsection{全平段末位扰动的相位极限}\label{sec:plateau-phase}
+
+在定理~\ref{thm:plateau-power} 的设定下，取 $d\ge2$ 及 $H=(b_0,\ldots,b_0)$，
+其中 $b_0>0$。从 $1$ 开始计块内名次，沿最后一个单位向量 $e_d$ 扰动。
+记 $D_t=U_{H+t e_d}-U_H$、$c=c_d$、$A=\sum_{r<d}c_r=c^p-c$，
+并设 $\rho=(p c^{p-1})^{-1}=p^{-\gamma_d}$。
+
+\begin{theorem}[归一化响应的相位函数]\label{thm:plateau-phase}
+设 $p>1$。存在仅依赖于 $p,d$ 的正连续函数 $\Psi$，以 $1$ 为周期。
+对每个固定观测点 $i$，存在常数 $K_i>0$，使
+\begin{equation*}
+  t^{-\gamma_d}D_t(i)=K_i\Psi\bigl(\log_p(1/t)\bigr)+o(1)
+  \qquad (t\downarrow0).
+  \tag{5.1a}
+  \label{eq:plateau-phase-asymptotic}
+\end{equation*}
+若 $p$ 是大于等于 $2$ 的整数，则 $\Psi$ 非恒定，因而归一化响应在每个固定观测点均无单一极限。
+\end{theorem}
+
+\begin{proof}
+令 $I_m=\{dm,\ldots,dm+d-1\}$。扰动轮廓 $h_t$ 在 $I_m$ 上为
+$p^m(b_0,\ldots,b_0,b_0+t)$。只取 $0\le t\le (p-1)b_0/2$。
+对 $i\in I_m$，旧块各项的轮廓比 $p h_t(i)$ 至少低 $(p-1)b_0 p^m/2$，
+下一块至多贡献 $d$ 项。故行和 $\sum_{j\le i+d}\ee^{h_t(j)-p h_t(i)}$ 有一致上界。
+保留端点项得下解 $h_t$，在它上面加一个统一常数 $M$ 得上解。
+由单调迭代和相对轮廓分类，$h_t\le U_{H+t e_d}\le h_t+M$。
+
+写 $x_{m,r}(t)=\exp(U_{H+t e_d}(dm+r-1)-b_0p^m)$。行方程变成
+\[
+ x_{m,r}(t)^p=\sum_{j=1}^r x_{m+1,j}(t)+E_m(t),\qquad
+ E_m(t)=\sum_{j<d(m+1)}\exp\bigl(U_{H+t e_d}(j)-b_0p^{m+1}\bigr).
+\]
+由夹持有 $E_m(t)=O(\exp(-\eta p^m))$，某个 $\eta>0$ 可对 $t$ 一致选取。
+
+定义 $g(x)=(A+x)^{1/p}$，并令
+\[
+ X(s)=\lim_{N\to\infty}g^{\circ N}\!\left(\exp(p^Ns)\right)
+ \qquad(s\ge0).
+\]
+迭代随 $N$ 非降。记 $\kappa=A/(p-1)$，则 $\ee^s+\kappa\ee^{-(p-1)s}$ 是递推
+$X(s)=g(X(ps))$ 的上解，因为其 $p$ 次幂至少为 $\ee^{ps}+p\kappa$，
+而 $A+\ee^{ps}+\kappa\ee^{-p(p-1)s}\le \ee^{ps}+p\kappa$。
+这给出
+\begin{equation*}
+  \ee^s\le X(s)\le \ee^s+\kappa\ee^{-(p-1)s}.
+  \tag{5.1b}
+  \label{eq:plateau-scalar-upper}
+\end{equation*}
+在对数变量中 $g$ 的 Lipschitz 常数至多为 $1/p$，故上述迭代在对数变量中一致收敛，
+$X$ 连续并满足 $X(s)^p=A+X(ps)$。还有 $X(0)=c$。
+对 $s>0$，取足够大的 $N$ 使 $\exp(p^Ns)>c$，得 $X(s)>c$。
+
+去掉 $E_m(t)$ 后，块方程有模型向量 $(c_1,\ldots,c_{d-1},X(p^mt))$。
+真解和该模型的对数差一致有界。逐块递推时，本块的对数差最大范数至多为
+下一块对应量的 $1/p$ 加上 $O(\exp(-\eta p^m))$。来自 $E_m(t)$ 的附加误差由
+$\log(1+E_m(t)/S)\le E_m(t)$ 控制，其中下一块前缀质量 $S\ge1$。
+迭代得两者的对数差为 $O(\exp(-\eta p^m))$，特别地
+$x_{m,r}(0)=c_r\bigl(1+O(\exp(-\eta p^m))\bigr)$。将两组解相减得
+\begin{equation*}
+ D_t(dm+r-1)=\one_{\{r=d\}}f(p^mt)+O(\exp(-\eta p^m)),
+ \qquad f(s)=\log(X(s)/c).
+ \tag{5.1c}
+ \label{eq:plateau-phase-tail}
+\end{equation*}
+
+设 $R(y)=(c^p+y)^{1/p}-c$，则 $X(s)-c=R(X(ps)-c)$。
+对 $y>0$ 写 $y_n=R^{\circ n}(y)$。由凹性，$0<y_{n+1}\le\rho y_n$，
+且 $y_{n+1}/(\rho y_n)=1+O(y_n)$。尾部乘积的对数绝对可和，
+故 $L(y)=\lim_n \rho^{-n}y_n$ 存在且为正，收敛在紧集上一致。
+于是对 $s>0$，
+\[
+ \lim_{n\to\infty}\frac{f(p^{-n}s)}{(p^{-n}s)^{\gamma_d}}
+    =\frac{L(X(s)-c)}{c\,s^{\gamma_d}}.
+\]
+用 $s=p^{-\theta}$ 定义右端为 $\Psi(\theta)$。
+将 $s$ 乘 $p$ 只改变子列编号，故 $\Psi$ 以 $1$ 为周期。
+以上收敛对 $s\in[p^{-1},1]$ 一致，所以 $f(s)=O(s^{\gamma_d})$ 当 $s\downarrow0$。
+
+用基准解定义 $P_H(i,j)=\exp(U_H(j)-pU_H(i))$（$j\le i+d$）。
+写 $G_m(i,r)$ 为基准链从 $i<dm$ 首次进入 $I_m$ 的折扣权，
+并要求入口为 $dm+r-1$，折扣为每步 $\beta$。链不能向右跳过整块。
+若 $F_m$ 是从 $I_m$ 首次进入 $I_{m+1}$ 的折扣矩阵，则
+\[
+ G_{m+1}(i,\cdot)=G_m(i,\cdot)F_m,\qquad
+ F_m=B+O(\exp(-\eta p^m)),\qquad
+ B_{rj}=\one_{\{j\le r\}}\frac{c_j}{p c_r^p}.
+\]
+基准块估计给出直接跳转的主项 $B$，
+需要两步或以上的首达总权不超过第一步停留于旧前缀的概率。
+由 $Be_d=\rho e_d$，$\rho^{-m}G_m(i,d)$ 的相邻差绝对可和，
+故有有限极限 $K_i$。基准链可沿合法边首次进入某个远块的末位，
+此后逐块直接跳到末位的权为 $\rho(1+O(\exp(-\eta p^m)))$。
+除去 $\rho$ 后这些正因子的乘积严格为正，所以 $K_i>0$。
+
+对基准行应用 Jensen 不等式和 $z^\beta$ 的凹性，得到
+$D_t\ge\beta P_H D_t$ 和 $\ee^{D_t}-1\le\beta P_H(\ee^{D_t}-1)$。
+像式~\eqref{eq:response-bounds} 那样停止于首次进入 $I_m$，
+便用 $G_m$ 作用于该块上的 $D_t$ 与 $\ee^{D_t}-1$ 夹住 $D_t(i)$。
+取 $m=\lfloor\frac12\log_p(1/t)\rfloor$、$s=p^mt$，有
+$s\to0$ 及 $\exp(-\eta p^m)=o(t^{\gamma_d})$。
+由式~\eqref{eq:plateau-phase-tail}，两个停止界的主项都是 $G_m(i,d)f(s)$，
+因为 $G_m(i,d)=O(\rho^m)$ 且 $\ee^{f(s)}-1=f(s)+O(f(s)^2)$。
+利用 $\rho^ms^{\gamma_d}=t^{\gamma_d}$，即得式~\eqref{eq:plateau-phase-asymptotic}。
+
+现设 $p$ 为整数。记 $\lambda=\rho^{-1}$ 及 $Q(y)=(c+y)^p-c^p$，
+则 $R$ 是 $Q$ 在零点附近的逆分支。对 $\rho<\sigma<\sqrt{\rho}$，
+在充分小的复圆盘上有 $\lvert R(y)\rvert\le\sigma\lvert y\rvert$。
+归一化迭代的相邻差为 $O(\rho^{-n-1}\sigma^{2n}\lvert y\rvert^2)$，
+因此 $L$ 在零点解析且 $L'(0)=1$。其局部逆 $J$ 满足
+$J(\lambda z)=Q(J(z))$，并由此延拓为整函数。对每个 $y>0$，
+先以 $R$ 迭代到局部邻域，再以 $Q$ 返回，得 $J(L(y))=y$。
+
+$Q(y)\ge\lambda y$ 在正实轴上成立，故正实轴在 $Q$ 的无穷远吸引域中。
+取充分小的 $a>0$，$J$ 将正实区间 $[a,\lambda a]$ 及它周围的窄扇形带映入该域。
+由 $J$ 的函数方程把此扇形带缩向零，再借 $L(y)=y+O(y^2)$ 换回 $y$ 坐标，
+可得吸引域在零点附近含有正轴扇形。大半径及中间的正实紧区间也各有这样的扇形邻域，
+所以无穷远吸引域包含一个沿整个正轴的扇形。
+$Q$ 平移共轭于 $x^p-A$，其唯一有限临界点并非固定点，排除幂单项式。
+当 $p\ge3$，Chebyshev 多项式有 $p-1$ 个不同有限临界点，也被排除。
+当 $p=2$，其首一中心化形式为 $x^2-2$，而 $A=1$（$d=2$）或
+$A\ge 1+c_2>2$（$d\ge3$）。故由 Poincar\'e 函数的周期系数判据
+\cite[定理~2.1--2.2]{dgv-poincare}，$x^{-1/\gamma_d}\log J(x)$ 在正轴无极限。
+
+若 $\Psi$ 恒为 $C>0$，则 $L(X(s)-c)=cCs^{\gamma_d}$，
+即 $J(x)+c=X((x/(cC))^{1/\gamma_d})$。
+式~\eqref{eq:plateau-scalar-upper} 随即给出
+$x^{-1/\gamma_d}\log J(x)\to(cC)^{-1/\gamma_d}$，矛盾。
+\end{proof}
+
+\begin{corollary}[宽度四的两个认证相位]\label{cor:plateau-phase-certificate}
+取 $p=2,d=4$。定理~\ref{thm:plateau-phase} 中的标量相位值满足
+\[
+\begin{aligned}
+ \Psi(0)&\in[0.27820415630252,\ 0.27820415630253],\\
+ \Psi(1/2)&\in[0.27819962133701,\ 0.27819962133702].
+\end{aligned}
+\]
+对应 $t=2^{-k}$ 和 $t=2^{-k-1/2}$，观测点 $i$ 的子列极限分别为 $K_i\Psi(0)$
+和 $K_i\Psi(1/2)$，且前者较大。
+\end{corollary}
+
+\begin{proof}
+平方情形 $\kappa=A$。对 $s=1$ 和 $s=2^{-1/2}$ 用
+式~\eqref{eq:plateau-scalar-upper} 夹住 $X(2^7s)$，逆推七步得 $X(s)$ 的区间。
+在 $R(y)=\sqrt{c^2+y}-c$ 的迭代上，精确恒等式
+\[
+ \frac{y_{n+1}}{\rho y_n}=(1+\rho y_{n+1})^{-1}
+\]
+给出 $L(y)/(\rho^{-n}y_n)\in[1-\rho^2y_n/(1-\rho),\,1]$。
+取 $n=36$。半整数相位的分母使用 $s^{\gamma_4}=\sqrt{\rho}$。
+指数从 $s\le1$ 的 Taylor 和计算，第 $64$ 项后的余项至多为该项的 $1/64$，
+再通过重复平方取到远端尺度。用单位 $2^{-256}$ 的整数区间向外取整，
+得到所列区间。脚本见 \texttt{checks/p12-p13/verify\_phase\_limit.py}。
+\end{proof}

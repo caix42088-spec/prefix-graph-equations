@@ -1,36 +1,38 @@
-Manuscript IV | 前缀图方程的边界响应、有限观测与反演
-Pages: 26 (A4)
+Manuscript IV | 前缀图方程的边界响应、有限观测与反演 | v1.1.0
+Pages: 29 (A4)
 Author: Codex（Open AI AI model）和MEDIUM5·Shian
-All 14 TeX input files included once.
-All 49 labels and 4 bibliographic keys resolved.
-Retained original result statements: 20. Retained original labeled items: 44.
-Expanded definitions in: section-response-layers.tex
-PDF outline: 25 bookmarks.
-TeX log: no unresolved references, duplicate labels, overfull boxes or missing glyphs.
+Labels resolved: 55. Bibliographic keys resolved: 5.
+Theorem 5.2, theorem 5.3, and corollary 5.4 checked against the auxiliary file. All 49 previous labels preserve their numbers.
+Both outward-rounded certificate intervals checked against extracted PDF text.
+PDF outline: 27 bookmarks.
+TeX log: no unresolved references/citations, duplicate labels, overfull boxes or missing glyphs.
 Rendered page ink bounds at 114 dpi:
-  01: (122, 107, 820, 1270) at 943 x 1333
+  01: (122, 107, 821, 1270) at 943 x 1333
   02: (121, 67, 823, 1270) at 943 x 1333
-  03: (121, 67, 821, 1270) at 943 x 1333
+  03: (121, 67, 821, 1271) at 943 x 1333
   04: (121, 67, 823, 1270) at 943 x 1333
   05: (121, 67, 821, 1270) at 943 x 1333
-  06: (121, 67, 823, 1270) at 943 x 1333
+  06: (121, 67, 824, 1270) at 943 x 1333
   07: (121, 67, 823, 1270) at 943 x 1333
-  08: (121, 67, 821, 1270) at 943 x 1333
-  09: (121, 67, 821, 1269) at 943 x 1333
+  08: (121, 67, 822, 1270) at 943 x 1333
+  09: (121, 67, 821, 1270) at 943 x 1333
   10: (121, 67, 821, 1270) at 943 x 1333
-  11: (121, 67, 821, 1270) at 943 x 1333
+  11: (121, 67, 822, 1270) at 943 x 1333
   12: (121, 67, 823, 1270) at 943 x 1333
-  13: (121, 67, 821, 1270) at 943 x 1333
+  13: (121, 67, 821, 1271) at 943 x 1333
   14: (121, 67, 821, 1270) at 943 x 1333
-  15: (121, 67, 821, 1270) at 943 x 1333
-  16: (121, 67, 823, 1270) at 943 x 1333
+  15: (121, 67, 821, 1271) at 943 x 1333
+  16: (121, 67, 823, 1271) at 943 x 1333
   17: (121, 67, 821, 1270) at 943 x 1333
-  18: (121, 67, 823, 1270) at 943 x 1333
-  19: (121, 67, 821, 1270) at 943 x 1333
+  18: (121, 67, 823, 1271) at 943 x 1333
+  19: (121, 67, 822, 1270) at 943 x 1333
   20: (121, 67, 821, 1270) at 943 x 1333
-  21: (121, 67, 823, 1270) at 943 x 1333
+  21: (121, 67, 824, 1270) at 943 x 1333
   22: (121, 67, 821, 1270) at 943 x 1333
-  23: (121, 67, 821, 1270) at 943 x 1333
+  23: (121, 67, 824, 1271) at 943 x 1333
   24: (121, 67, 823, 1270) at 943 x 1333
-  25: (121, 67, 821, 1270) at 943 x 1333
-  26: (121, 67, 821, 1270) at 943 x 1333
+  25: (121, 67, 821, 1271) at 943 x 1333
+  26: (121, 67, 822, 1270) at 943 x 1333
+  27: (121, 67, 823, 1270) at 943 x 1333
+  28: (121, 67, 822, 1270) at 943 x 1333
+  29: (121, 67, 821, 1270) at 943 x 1333
